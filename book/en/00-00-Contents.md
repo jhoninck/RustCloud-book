@@ -8,9 +8,9 @@
 - [03 — The Origin of Rust](03-Origin-of-Rust.md)
 - [04 — Rust and the Technology Leaders](04-Rust-and-the-Technology-Leaders.md)
 - [05 — Rust and AI-Assisted Coding](05-Rust-and-AI-Assisted-Coding.md)
-- [06 — Software Quality Before AI](06-AI-assisted-fine-tuning)
+- [06 — Software Quality Before AI](06-AI-assisted-fine-tuning.md)
 - [07 — The Software Ecosystem](07-Software-Eco-System.md)
-- [08 — Ready for Government Use](08-Ready-for-government-use)
+- [08 — Ready for Government Use](08-Ready-for-government-use.md)
 
 ## Part II — RustCloud Architecture
 
