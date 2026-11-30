@@ -66,10 +66,69 @@ The following is a research inventory, not an approved bill of materials. Projec
 | [Turso Database](https://github.com/tursodatabase/turso) | Embedded SQL in Rust | SQL compatibility, transaction semantics, recovery and migration |
 | [Kanidm](https://github.com/kanidm/kanidm) | Identity and authentication | OIDC interoperability, operational model and persistence dependencies |
 | [Loco.rs](https://github.com/loco-rs/loco) | Rust application framework | Does it simplify a defined application service, or duplicate our chosen stack? |
+| [Dioxus](https://github.com/DioxusLabs/dioxus) | Shared Rust UI development for web, desktop and mobile | Does it meet native-client, sync, accessibility and platform integration needs? |
+| [Tauri](https://github.com/tauri-apps/tauri) | Rust-backed desktop/mobile application shell | Which UI stack, permissions and native plugins are required? |
 
-Other candidates—such as the Rust-based Stalwart mail platform, Dioxus UI framework, Axum backend framework and Candle AI tooling—deserve the same process, but will not be declared mandatory here.
+Other candidates—such as the Rust-based Stalwart mail platform, Axum backend framework and Candle AI tooling—deserve the same process, but will not be declared mandatory here. **Desktop and mobile are first-class product surfaces, not optional wrappers around a website; Dioxus and Tauri therefore need direct evaluation in this chapter.**
 
-## 11.5 Office documents: the ibisOffice opportunity
+## 11.5 Desktop and mobile clients: a first-class requirement
+
+An SME may begin using RustCloud through a browser, but its staff will not work exclusively in browser tabs. They expect a dependable file-sync client on a Windows or macOS laptop, a usable application on Linux, and secure access from Android and iPhone devices. A technician opening a service manual on site, a salesperson drafting an offer on a train and an office employee editing files during an internet outage all depend on the *client experience*.
+
+For this reason, **a desktop and mobile client strategy is a critical acceptance condition for the platform**. An attractive server-side application that cannot deliver reliable everyday access is not a credible replacement for an established business cloud product. The desktop and mobile clients belong to the **application layer**, using the **application service interface** described in Chapter 9. They must not be coupled directly to a particular database schema, object-storage engine or hypervisor API.
+
+### Dioxus: the leading Rust-first UI candidate
+
+[Dioxus](https://github.com/DioxusLabs/dioxus) is a Rust framework designed to build user interfaces for **web, desktop and mobile**. Its documentation describes a shared Rust component model and targets including Android and iOS. It is consequently a strong candidate for RustCloud's common user-interface layer.
+
+A shared codebase could bring practical benefits: common navigation, file-selection controls, workflow forms, approval screens, accessibility conventions, localization and client-side validation. A change to a quotation-approval component could be developed once and adapted to the browser, desktop application and phone interface.
+
+However, **cross-platform support is not the same as identical functionality across operating systems**. Desktop filesystem access, Android permissions and iOS background-execution restrictions are different problems. Dioxus itself does not automatically provide a reliable OneDrive-like synchronization client, safe offline conflict handling, mobile file-provider integration or enterprise deployment policies. Those capabilities must be designed, integrated and tested separately.
+
+The Dioxus documentation notes platform-specific toolchains and packaging requirements, including macOS/Xcode for iOS development. Its bundling documentation also describes native-platform build constraints. We must verify the exact supported tooling and platform behavior at the pinned release used for a prototype, rather than assuming a single build command produces all distributable binaries.
+
+### Tauri as an alternative to evaluate, not an automatic selection
+
+[Tauri](https://github.com/tauri-apps/tauri) is another relevant approach. It uses a Rust-backed application shell around webview-based user interfaces and supports Windows, macOS, Linux, Android and iOS. It may offer useful native operating-system integration and a permissions/capability model. But its UI stack often involves web technologies and its mobile integration may involve platform-specific Swift/Kotlin interfaces. That makes it a different architectural trade-off from a Rust-first Dioxus component strategy.
+
+We should not select a client framework on the basis of the word *Rust* alone. The comparison must include executable size, update mechanisms, security, accessibility, offline reliability, platform packaging, developer experience, supported peripherals and the amount of non-Rust code required.
+
+| Client concern | Required behavior | Evidence needed before adoption |
+|---|---|---|
+| **Windows / macOS / Linux desktop** | Consistent file and business-app access | Installers, signing, supported OS versions, update and rollback tests |
+| **Android / iOS** | Secure account access, files, approvals, notifications | Device tests, file integration, permissions, battery and background limitations |
+| **Browser** | No-install access to core services | Compatibility, accessibility, session protection and responsive layout |
+| **Offline operation** | View permitted cached data and queue supported changes | Conflict tests, encryption, retry behavior and user-visible sync status |
+| **File synchronization** | Correct uploads, downloads, renames, deletes and selective sync | Stress tests, conflict cases, interrupted transfers and cross-device integrity |
+| **Authentication** | Central identity with secure device-specific sessions | OIDC/OAuth flows where applicable, secure key/token storage, revocation tests |
+| **Updates and fleet policy** | Predictable managed client deployments | Signed releases, update channels, rollback, MDM/enterprise distribution checks |
+| **Accessibility and languages** | Usable EN/NL/FR clients and assistive-technology support | Keyboard, screen-reader, mobile accessibility and translation review |
+
+### A common API, not direct storage access
+
+Desktop and mobile applications should communicate with versioned, authenticated business/application APIs. Clients may need a standard protocol such as WebDAV for interoperability with existing sync tools, but **we must validate the exact required semantics and test against real clients**. The client should never be given privileged access to Turso internals, RustFS administration or Cloud Hypervisor management.
+
+A proposed shared Rust client library might contain API request models, authorization handling, retry policy, checksums and synchronization state transitions. UI frameworks could reuse this library. This is a *candidate design*, not a commitment to building a complete sync engine from scratch: existing protocol libraries and client components should be assessed first.
+
+### Desktop synchronization is a product, not just a feature
+
+A simple graphical file list is not enough. Desktop users expect selectively synchronized folders, understandable conflict resolution, reliable restart after power loss, clear error messages, progress reporting, and controls for disk limits and bandwidth. Mobile users expect previews, controlled local caching, file sharing through operating-system facilities and predictable behavior when the app is suspended.
+
+The most serious risks are **silent file loss** and **false claims of synchronization success**. Tests must cover concurrent edits, renamed folders, duplicate filenames, large files, changing permissions, lost connections, storage exhaustion, and a client switching between local and remote connectivity. An offline client must not bypass access revocation merely because it has cached data; cache policy, device-loss response and remote wipe expectations require explicit product decisions.
+
+### GDPR and security follow the user onto the device
+
+Local-first processing does not remove client-side privacy responsibilities. A laptop or phone may contain cached personal data, thumbnails, notifications and authentication tokens. We must assess encrypted local storage, OS keychains/keystores, secure transport, multi-account isolation, session expiry, device revocation, log redaction and safe handling of lost devices.
+
+**The marketplace must apply the same quality gates to a desktop or mobile contribution as to a backend contribution.** A marketplace plugin that adds a mobile button but weakens token handling or leaks document previews is not acceptable. Independent UAT should include actual devices and accessibility checks, not just browser screenshots.
+
+### Client acceptance experiment
+
+Before declaring a UI framework selected, build a **small cross-platform proof of concept** that exercises one complete business capability—such as viewing a document and approving a prepared Bobex quotation—through an authenticated API. Demonstrate the browser, one desktop OS, Android and iOS where build/test hardware is available; record unsupported targets explicitly. Test offline transition, recovery, secure storage, accessibility and update packaging. Only then decide whether Dioxus is sufficient alone or needs other platform-specific components.
+
+**Decision deferred:** Dioxus is the leading Rust-first client candidate, but it is not production-approved merely because it builds on multiple platforms. The client contract and acceptance tests come first.
+
+## 11.6 Office documents: the ibisOffice opportunity
 
 Business users expect spreadsheets, presentations and word-processing documents to survive editing. The difficult problem is not simply opening a file. It is preserving structure, formulas, layout, comments, fonts, embedded media and interoperability with people outside RustCloud.
 
@@ -89,7 +148,7 @@ A minimal editor may be preferable to an incomplete “complete suite.” We sho
 
 **Research outcome sought:** evidence that an existing editor can be integrated, or a documented reason to postpone office editing rather than build an engine from scratch.
 
-## 11.6 Workspace applications: what Macro teaches us
+## 11.7 Workspace applications: what Macro teaches us
 
 [Macro](https://github.com/macro-inc/macro) presents an integrated workspace concept spanning tasks, channels, mail, documents and CRM. That is attractive to RustCloud because the objective is not merely to store files; it is to connect work and business processes.
 
@@ -105,7 +164,7 @@ The project identifies itself as AGPLv3 and invites separate licensing discussio
 
 A narrow pilot might test **one** workflow—an email converted into a follow-up task with a linked customer record—before considering a broader workspace integration.
 
-## 11.7 Workflow automation: evaluating Windmill
+## 11.8 Workflow automation: evaluating Windmill
 
 RustCloud's first AI-assisted sales use case requires multiple kinds of work: receiving a lead, validating it, querying authorized wholesaler feeds, retrieving historical prices, preparing a draft, and requesting approval.
 
@@ -117,7 +176,7 @@ The investigation must include task execution isolation, secrets handling, per-t
 
 An orchestration product is only valuable if it simplifies the business service without becoming a new single point of failure.
 
-## 11.8 Storage: RustFS is not the whole data model
+## 11.9 Storage: RustFS is not the whole data model
 
 [RustFS](https://github.com/rustfs/rustfs) provides an S3-compatible object-storage approach. That makes it a plausible home for large files, document revisions, attachments and other blob objects.
 
@@ -136,7 +195,7 @@ We must not assume asynchronous replication guarantees that a remote dataset is 
 
 **Research outcome sought:** an agreed storage contract and a measured durability/recovery test, not yet a final storage choice.
 
-## 11.9 Databases: can one Rust-native SQL engine serve everything?
+## 11.10 Databases: can one Rust-native SQL engine serve everything?
 
 The original question in this chapter is especially important: *Is there a Rust-native database that can serve all the products we want?*
 
@@ -159,7 +218,7 @@ In particular, replacing the persistence layer of an existing identity system su
 
 The best result may be a preferred database for **new RustCloud-owned services** while selected third-party applications continue to operate their own supported datastores.
 
-## 11.10 Identity is a security boundary, not a feature checkbox
+## 11.11 Identity is a security boundary, not a feature checkbox
 
 [Kanidm](https://github.com/kanidm/kanidm) is a Rust-based identity-management candidate supporting modern authentication and federation patterns. Identity infrastructure is too sensitive for casual adaptation.
 
@@ -169,7 +228,7 @@ A product can advertise OIDC support and still fail to integrate cleanly with an
 
 Kanidm is licensed under MPL-2.0. Any changes to its internal storage need separate performance, correctness, migration and security tests; Rust does not justify removing proven parts without evidence.
 
-## 11.11 Loco.rs: a framework, not the book translation service
+## 11.12 Loco.rs: a framework, not the book translation service
 
 One line of the original outline describes a content-management system named Loco and compares it with Ruby on Rails. Here precision matters.
 
@@ -179,7 +238,7 @@ Loco.rs may be useful for rapid development of particular application services. 
 
 Before choosing it, compare its actual conventions, dependencies, migrations, background jobs and security features with our requirements and with simpler Rust web frameworks. Framework choice should follow application design, not precede it.
 
-## 11.12 Application reuse does not mean “one universal codebase”
+## 11.13 Application reuse does not mean “one universal codebase”
 
 A tempting vision is to merge office, CRM, mail, storage, identity and workflows into one Rust program with one database. That would be easier to describe than to maintain.
 
@@ -200,7 +259,7 @@ That suggests a reusable integration contract describing, at minimum:
 
 A component which cannot honor an appropriate contract may still be useful, but it should be isolated and its limitations documented.
 
-## 11.13 Legal reality: a reusable license is not automatically a proprietary license
+## 11.14 Legal reality: a reusable license is not automatically a proprietary license
 
 RustCloud has two separate creative assets: the **book**, published under CC BY-SA 4.0, and the **software**, which requires its own license decisions. The book license does not apply to third-party source code.
 
@@ -215,7 +274,7 @@ A sound policy distinguishes:
 
 The company can own its orchestration layer, brand, customer relationships and original code without owning every open-source project on which its platform depends. Legal review is necessary before distributing complex mixed-license products.
 
-## 11.14 Security, GDPR and the supply chain
+## 11.15 Security, GDPR and the supply chain
 
 Third-party source code is not automatically secure just because it is public. Reuse adds dependencies, release practices and maintainers outside Infochain N.V.'s control.
 
@@ -225,7 +284,7 @@ The privacy review must determine what personal data a service sees, where it is
 
 These are not merely technical nice-to-haves. The public-sector ambitions established earlier in the book demand demonstrable security and governance evidence, including support for relevant GDPR, NIS2 supply-chain and product-security obligations where applicable.
 
-## 11.15 A measurable component acceptance process
+## 11.16 A measurable component acceptance process
 
 We should not promote a candidate directly from a GitHub search result to the production appliance. The minimum process is:
 
@@ -245,7 +304,7 @@ We should not promote a candidate directly from a GitHub search result to the pr
 
 This is where the RustCloud Improvement Marketplace becomes operationally meaningful: it can propose and fund integrations, but every accepted improvement must pass the same gates.
 
-## 11.16 The importance of upstream relationships
+## 11.17 The importance of upstream relationships
 
 A healthy ecosystem does not succeed by copying code into private forks and abandoning its origins. We should actively engage upstream maintainers, document reproducible bugs, contribute compatible fixes and avoid needless divergence.
 
@@ -253,7 +312,7 @@ This has a practical financial benefit. Every patch accepted upstream is one few
 
 Our marketplace could encourage contributors to submit improvements upstream when feasible. RustCloud can still add value through packaging, cross-application workflows, verification, deployment and support.
 
-## 11.17 The first reusable-component experiment
+## 11.18 The first reusable-component experiment
 
 Rather than launch a catalog of dozens of applications, choose **one narrow, visible integration** whose success can be measured. A good example comes from the proposed Bobex quotation workflow:
 
@@ -268,7 +327,7 @@ The exercise would show whether several reusable capabilities can cooperate acro
 
 Success criteria should cover correctness, privacy, integration effort, maintainability, test coverage, recovery and real user acceptance—not just a successful demonstration.
 
-## 11.18 Questions we deliberately leave open
+## 11.19 Questions we deliberately leave open
 
 This chapter has named promising candidates, but it has not approved any of them for production. We still need to answer:
 
@@ -278,11 +337,12 @@ This chapter has named promising candidates, but it has not approved any of them
 4. Which licenses are compatible with our intended distributions and commercial model?
 5. Which components can be safely maintained by our expected team and community?
 6. Which components handle customer data, and what evidence supports their security and GDPR controls?
-7. How do we replace a component if its development stops or its terms change?
+7. Which components provide tested desktop and mobile experiences, including offline behavior and file synchronization?
+8. How do we replace a component if its development stops or its terms change?
 
 Only then can we justify a formal selection.
 
-## 11.19 Conclusion — Curate before we code
+## 11.20 Conclusion — Curate before we code
 
 RustCloud should not compete with open-source developers by rewriting their achievements. Its opportunity is to **discover good work, connect it to meaningful business services, verify its quality and make improvements available to the wider community**.
 
@@ -305,6 +365,10 @@ We stop here with a research inventory and an evaluation process. The next step 
 - [Turso Database — embedded Rust SQL](https://github.com/tursodatabase/turso).
 - [Kanidm — identity management](https://github.com/kanidm/kanidm).
 - [Loco.rs — Rust web framework](https://github.com/loco-rs/loco).
+- [Dioxus — web, desktop and mobile Rust UI framework](https://github.com/DioxusLabs/dioxus).
+- [Dioxus platform and packaging documentation](https://dioxuslabs.com/learn/0.7/).
+- [Tauri — desktop and mobile application framework](https://github.com/tauri-apps/tauri).
+- [Tauri mobile architecture and security model](https://v2.tauri.app/blog/tauri-20/).
 - [The Rust project](https://www.rust-lang.org/).
 - [OpenAlternative — Rust project collection](https://openalternative.co/stacks/rust).
 
