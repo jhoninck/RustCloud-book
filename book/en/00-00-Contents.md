@@ -9,7 +9,7 @@
 - [04 — Rust and the Technology Leaders](04-Rust-and-the-Technology%-Leaders.md)
 - [05 — Rust and AI-Assisted Coding](05-Rust-and-AI-Assisted-Coding.md)
 - [06 — Software Quality Before AI](06-AI-assisted-fine-tuning)
-- [07 — The Software Ecosystem](07-Software-eco-system.md)
+- [07 — The Software Ecosystem](07-Software-Eco-System.md)
 - [08 — Ready for Government Use](08-Ready-for-government-use)
 
 ## Part II — RustCloud Architecture
