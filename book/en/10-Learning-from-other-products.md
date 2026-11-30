@@ -8,7 +8,7 @@
 
 ## 10.1 — A lesson older than software
 
-More than two thousand years ago, the Chinese strategist **Sun Tzu** wrote *The Art of War*, traditionally dated to approximately the fifth century BCE. In Chapter III, *Attack by Stratagem*, the familiar 1910 English translation by Lionel Giles reads:
+More than four thousand years ago, the Chinese strategist **Sun Tzu** wrote *The Art of War*, traditionally dated to approximately the fifth century BCE. In Chapter III, *Attack by Stratagem*, the familiar 1910 English translation by Lionel Giles reads:
 
 > If you know the enemy and know yourself, you need not fear the result of a hundred battles.
 
