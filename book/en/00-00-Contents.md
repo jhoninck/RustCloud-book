@@ -19,7 +19,7 @@
 - [11 — re-usable-RUST-components](11-re-usable-RUST-components.md)
 - [12 — Risks of AI as a service](12-risks-of-AI-SAAS.md)
 - [13 — The Physical AI Appliance](13-The-Physical-AI-Appliance.md)
-- 11 — Ubuntu, KVM and Cloud Hypervisor
+- [14 — Ubuntu, KVM and Cloud Hypervisor](14-Ubuntu-KVM-and-Cloud-Hypervisor.md)
 - 12 — Infrastructure as Code
 - 13 — Integrated Security and Networking
 - 14 — Storage and Database Architecture
