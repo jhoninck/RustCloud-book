@@ -15,7 +15,7 @@
 ## Part II — RustCloud Architecture
 
 - [09-Architecture layers](09-Architecture-layers.md)
-- 09 — Architecture Principles and System Overview
+- [10-Learning from other products](10-Learning-from-other-products.md)
 - 10 — The Physical AI Appliance
 - 11 — Ubuntu, KVM and Cloud Hypervisor
 - 12 — Infrastructure as Code
