@@ -20,7 +20,7 @@
 - [12 — Risks of AI as a service](12-risks-of-AI-SAAS.md)
 - [13 — The Physical AI Appliance](13-The-Physical-AI-Appliance.md)
 - [14 — Ubuntu, KVM and Cloud Hypervisor](14-Ubuntu-KVM-and-Cloud-Hypervisor.md)
-- 12 — Infrastructure as Code
+- [15 — Infrastructure as code](15-Infrastructure-as-Code.md)
 - 13 — Integrated Security and Networking
 - 14 — Storage and Database Architecture
 - 15 — Identity and Access Management
