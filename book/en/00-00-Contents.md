@@ -14,9 +14,9 @@
 
 ## Part II — RustCloud Architecture
 
-- [09-Architecture layers](09-Architecture-layers.md)
-- [10-Learning from other products](10-Learning-from-other-products.md)
-- [11-re-usable-RUST-components](11-re-usable-RUST-components.md)
+- [09 — Architecture layers](09-Architecture-layers.md)
+- [10 — Learning from other products](10-Learning-from-other-products.md)
+- [11 — re-usable-RUST-components](11-re-usable-RUST-components.md)
 - 10 — The Physical AI Appliance
 - 11 — Ubuntu, KVM and Cloud Hypervisor
 - 12 — Infrastructure as Code
