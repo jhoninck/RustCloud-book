@@ -23,7 +23,7 @@
 - [15 — Infrastructure as code](15-Infrastructure-as-Code.md)
 - [16 — Integrated Security and Networking with Ubiquity](16-Integrated-Security-and-Networking-with-UniFi.md)
 - [17 — Integrated Security and Networking without Ubiquity](17-Integrated-Security-and-Networking-without-UniFi.md)
-- 14 — Storage and Database Architecture
+- [18 — Storage and Database Architecture](18-Storage-and-Database-Architecture.md)
 - 15 — Identity and Access Management
 - 16 — Application Architecture
 - 17 — Local AI Architecture
