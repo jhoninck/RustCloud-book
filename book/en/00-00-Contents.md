@@ -39,7 +39,7 @@
 
 ## Part IV — Commercial Deployment and Growth
 
-- [28 — Crowdfunding option](28-Crowdfunding option.md)
+- [28 — Crowdfunding option](28-Crowdfunding-option.md)
 - [29 — Channel resellers](29-channel-resellers.md)
 - [30 — Osterwalder Ecosystem](30-Osterwalder-ecosystem.md)
 - [31 — Self supporting growth](31-Self-Supporting-Growth.md)
