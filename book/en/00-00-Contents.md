@@ -27,8 +27,8 @@
 - [19 — Identity and Access Management](19-Identity-and-Access-Management.md)
 - [20 — Application Architecture](20-Application-Architecture.md)
 - [21 — Local AI Architecture](21-Local-AI-Architecture.md)
-- 18 — Backup and Standby Recovery
-- 19 — Monitoring and Fleet Management
+- [22 — Backup and Standby Recovery](22-Backup-and-Standby-Recovery.md)
+- [23 — Monitoring and Fleet Management](23-Monitoring-and-Fleet-Management.md)
 
 ## Part III — Applications and the Improvement Marketplace
 
