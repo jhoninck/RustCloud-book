@@ -32,7 +32,10 @@
 
 ## Part III — Applications and the Improvement Marketplace
 
-*Chapters to follow.*
+- [24 — Custumer relationship management](24-CRM.md)
+- [25 — Tender preparation](25-tender-preparation.md)
+- [22 — Backup and Standby Recovery](22-Backup-and-Standby-Recovery.md)
+- [23 — Monitoring and Fleet Management](23-Monitoring-and-Fleet-Management.md)
 
 ## Part IV — Commercial Deployment and Growth
 
