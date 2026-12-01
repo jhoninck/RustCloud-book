@@ -26,7 +26,7 @@
 - [18 — Storage and Database Architecture](18-Storage-and-Database-Architecture.md)
 - [19 — Identity and Access Management](19-Identity-and-Access-Management.md)
 - [20 — Application Architecture](20-Application-Architecture.md)
-- 17 — Local AI Architecture
+- [21 — Local AI Architecture](21-Local-AI-Architecture.md)
 - 18 — Backup and Standby Recovery
 - 19 — Monitoring and Fleet Management
 
