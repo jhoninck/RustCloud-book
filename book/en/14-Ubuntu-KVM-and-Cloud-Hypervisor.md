@@ -1,3 +1,7 @@
+![RustCloud virtualization architecture — Cloud Hypervisor versus Proxmox and VMware](images/14/virtualization.png)
+
+*Figure 14.1 — RustCloud uses Ubuntu, Linux KVM and Cloud Hypervisor with a Rust-based management layer. Proxmox, VMware and QEMU/libvirt remain alternatives.*
+
 # Chapter 14 — Ubuntu, KVM and Cloud Hypervisor: Why Not Proxmox or VMware?
 
 **RustCloud — The Open Business Cloud**  
