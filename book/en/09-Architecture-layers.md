@@ -1,277 +1,162 @@
-# Chapter 9 — Architecture Layers
+Before we go and define any architectural components we need to define the architecture layers.
+Three layers exist
+A business layer with above that a business service layer, the users access the business service layer
+An application layer with above that the application service layer, the business components accesses these services
+An infrastructure layer with above that the infrastructure service layer, the application components access these services.
 
-*RustCloud — The Open Business Cloud*
+## Business Building Blocks: The Composable Architecture
 
-**Copyright © 2026 Infochain N.V. and respective contributors.**  
-**License:** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
+![RustCloud business building blocks: business, application, and infrastructure layers connected through governed domain capabilities](images/rustcloud-business-blocks-overview.png)
 
----
+*Figure 1 — The LEGO model: composable business capabilities across RustCloud’s three architecture layers.*
 
-## 9.1 Before Choosing Products, Define the Architecture
+### Purpose
 
-RustCloud is intended to grow into a broad, continuously improving ecosystem of business software. That ambition creates a risk: a growing collection of useful applications can become an unmanageable collection of unrelated technologies.
+RustCloud treats business capabilities as composable **Business Building Blocks (BBBs)**. Like LEGO bricks, each block has a clear purpose and standardized connections. A block can be developed, deployed, tested, secured, upgraded, or replaced independently as far as its declared contracts and dependencies permit. The whole system is assembled from blocks rather than hard-wired around one application.
 
-The way to avoid this is **not** to select products first and invent an architecture around them afterward. We begin by separating the responsibilities of the system, deciding which kinds of services each part must provide, and identifying the boundaries that must remain stable when individual products change.
+The LEGO analogy is a model of *compatibility*, not of interchangeable source code: blocks interoperate only when their business semantics, interface versions, security requirements, and operational guarantees are compatible.
 
-At this stage, we are defining a *logical architecture*. We are not choosing a hypervisor, a database, a file server, a user-interface framework, or a particular application.
+This is a **foundational architectural requirement** of RustCloud, not a claim that every element is already implemented. It applies across the three layers defined above.
 
-The architecture should answer three questions:
+### Relationship to the three layers
 
-1. **What does the organization need to accomplish?**
-2. **What software capabilities support that work?**
-3. **What technical resources allow that software to operate?**
+| Existing layer | Role of its service layer | Example building blocks |
+| --- | --- | --- |
+| **Business** | Business Services expose domain operations to people, organizations, and authorized agents. | Workspace, Document, Contract, Customer, Approval, Project |
+| **Application** | Application Services implement use cases, coordinate domain blocks, and connect external applications. | Workflow coordinator, office-editor adapter, search projection, agent tool gateway |
+| **Infrastructure** | Infrastructure Services provide transport, identity integration, storage, policy evaluation, and observability. | NATS/JetStream, OIDC integration, policy decision service, database adapters, audit storage |
 
-These questions lead to three layers: **Business**, **Application**, and **Infrastructure**. Each layer has a corresponding **service layer** that exposes its capabilities in a controlled way.
+**Dependency direction:** Business rules must not depend on NATS, a particular identity provider, an LLM, or a particular editor. Business and application layers define ports and contracts; adapters in the appropriate layer implement them. Infrastructure does not acquire authority to decide domain facts merely because it delivers messages.
 
-## 9.2 The Three-Layer Model
+### The LEGO roles
 
-```text
-                  People, organizations and partners
-                                |
-                    BUSINESS SERVICE LAYER
-              Capabilities, contracts and workflows
-                                |
-                         BUSINESS LAYER
-             Business processes, rules and outcomes
-                                |
-                   APPLICATION SERVICE LAYER
-              Stable interfaces to software functions
-                                |
-                       APPLICATION LAYER
-             Applications, integrations and AI tools
-                                |
-                 INFRASTRUCTURE SERVICE LAYER
-             Standardized access to technical resources
-                                |
-                     INFRASTRUCTURE LAYER
-              Compute, storage, network and devices
-```
+- **The brick — a Business Building Block:** an independently defined business capability with an explicit bounded context, ownership, state, invariants, and versioned public contracts.
+- **The studs — commands, events, queries, and APIs:** standardized and documented ways to interact. A `ApproveContract` command requests a transition; a `ContractApproved` event reports a transition that actually occurred. Events are immutable facts, not instructions.
+- **The assembly instructions — business processes:** policies and workflows define valid compositions. Long-running processes may use orchestration or sagas, with explicit compensation and failure handling.
+- **The transmission system — NATS and JetStream:** optional implementation choices for routing and durably distributing messages. NATS subjects do not define business meaning; schemas and bounded contexts do.
+- **The identity badge — OIDC and workload identity:** OIDC authenticates human users; services and agents require appropriately scoped workload identities and delegation. Tokens and claims do not replace domain authorization.
+- **The safety rules — deterministic guardrails:** authorization, tenant isolation, consent, data classification, approvals, rate limits, and auditability are enforced at service and command boundaries.
+- **The intelligent builder — LLM-driven agents:** agents can discover permitted capabilities, interpret context, propose actions, and invoke tools, but cannot create authoritative facts by generating event messages directly.
+- **The replaceable assemblies — application integrations:** Macro, ibisOffice, and other products are potential external capability providers connected through documented, authorized adapters, subject to technical feasibility and their own licensing terms.
 
-The diagram describes **responsibilities and interfaces**, not a requirement for six physical servers, six processes, or six separate products.
+### Domain contracts are the stable interface
 
-A *layer* contains responsibilities. A *service layer* describes how those responsibilities are made available to consumers without requiring those consumers to understand internal implementation details.
+Each business block defines its own ubiquitous language and bounded context. A shared event envelope provides consistent metadata, while each context owns the meaning and evolution of its event payloads. Cross-context integrations use explicit translation or **anti-corruption layers**; they do not assume that two applications use words such as “document,” “workspace,” or “approval” identically.
 
-The direction of dependency matters. A business workflow should be able to request a capability without having to know which application implements it. An application should be able to request storage without having to know how the storage hardware is installed.
+The distinction between commands and events is mandatory:
 
-## 9.3 The Business Layer: What the Organization Does
+1. A user, service, workflow, or agent submits a **command** to the owning business service.
+2. The service authenticates the caller and checks tenant scope, authorization, policy, and domain invariants.
+3. The aggregate performs or rejects the state transition.
+4. A successful committed transition emits one or more **domain events**, normally persisted with the state change using a transactional outbox or equivalent reliable mechanism.
+5. Subscribed consumers build projections or initiate subsequent authorized commands; they do not bypass the owning aggregate.
 
-The **Business Layer** describes the work of an organization independently of the software currently used to perform it.
+Recommended event-envelope fields include event ID, event type and version, producer/context, subject/entity ID, UTC timestamp, tenant ID, actor and delegation provenance, correlation ID, causation ID, schema reference, and payload. The [CloudEvents](https://cloudevents.io/) specification is a useful baseline; RustCloud-specific fields must be documented as extensions. Sensitive tokens and unnecessary personal data must not be copied into events.
 
-It includes:
+For example, `rustcloud.contracts.contract.approved.v1` is an event name, not a global instruction. The Contracts bounded context is responsible for defining what an approved contract means.
 
-- Business processes and their desired outcomes.
-- People, teams, customers and external participants.
-- Roles, responsibilities and approval authority.
-- Business rules, policies and contractual obligations.
-- Information that the organization needs to create, use and retain.
-- Measures of success, such as turnaround time, quality and customer satisfaction.
+### Event backbone and reliability
 
-Consider a supplier responding to a customer's request for a quotation. The business activity is not *opening a particular program*. It is evaluating a request, establishing requirements, calculating a defensible price, preparing an offer, obtaining the necessary approval and responding to the customer.
+NATS Core may support request/reply and transient notifications. **JetStream** may support durable delivery, replay, and consumer checkpoints. These are infrastructure facilities; they do not replace databases or aggregate invariants.
 
-That business process exists whether the company uses a spreadsheet, a specialized quoting system or an AI-assisted tool.
+Event consumers must expect at-least-once delivery, duplicates, reordered messages across independent streams, and delayed processing. Implementations should define stable IDs, idempotent handlers, durable outboxes, bounded retries, dead-letter or quarantine handling, replay safety, ordering requirements, and retention policies. A message being delivered is not proof that the corresponding business operation succeeded.
 
-**Boundary rule:** The Business Layer defines what must be achieved and who is accountable. It does not specify which software product, programming language or infrastructure technology must implement the work.
+NATS subject design should express tenant and context boundaries where useful, but subject naming alone must never be treated as an authorization control. Credentials and permissions must restrict who can publish or subscribe, and domain services must independently verify commands.
 
-## 9.4 The Business Service Layer: What the Organization Offers or Requests
+### Identity, authorization, and trust
 
-The **Business Service Layer** expresses business capabilities through clear, reusable service contracts.
+OIDC establishes the identity of a signed-in human through a trusted identity provider. OAuth 2.0 access tokens and separate workload credentials may be used for API and service access; authorization is evaluated independently for each requested action.
 
-Examples of business services might include:
+Every request or command must preserve enough trusted context to answer: **Who is acting? On whose behalf? In which tenant? On which resource? For what operation? Under what policy and approval?** Policies must cover both human and autonomous callers and include default-deny behavior for privileged operations.
 
-- Register a customer inquiry.
-- Prepare a quotation.
-- Approve a commercial offer.
-- Retrieve an authorized customer document.
-- Record a support request.
-- Request a report on outstanding opportunities.
+Policy enforcement points sit at business-service and agent-tool boundaries. Policy decisions may use a deterministic engine such as Cedar or OPA, but the enforcement mechanism must be testable and auditable. Agent autonomy never implies unlimited authority.
 
-Each service needs a description that business participants can understand:
+### LLMs and guarded execution
 
-| Contract element | Question to answer |
-|---|---|
-| Purpose | What business outcome does the service provide? |
-| Input | What information must be supplied? |
-| Output | What result will be returned or produced? |
-| Authority | Who may request, review or approve it? |
-| Rules | Which business policies must be respected? |
-| Evidence | What must be recorded for accountability? |
-| Failure | What happens when the service cannot be completed? |
+LLMs are optional reasoning and interaction components, not sources of business truth. They may summarize event histories, search permission-filtered context, recommend workflows, compose documents, and propose commands through published tools. All tool invocations must be checked against identity, tenant isolation, data-access policy, command authorization, and any human-approval requirements.
 
-A business service does not automatically imply a remotely accessible web API. It may be initiated through a user interface, an approved automated workflow, or an external integration. The essential point is that its **meaning and obligations remain stable** as underlying applications evolve.
+A safe agent execution loop is: **observe authorized context → plan → propose a typed command → evaluate policy → obtain approval when needed → execute via owning service → record resulting event and audit trail**. Prompt-injection defenses, tool allowlists, resource quotas, data-minimization controls, and human override are part of the execution boundary. Generated text must not be treated as an authorization decision.
 
-**Boundary rule:** The Business Service Layer describes the promise made to a business user. It should not expose internal database tables, vendor-specific functions or infrastructure configuration.
+### External applications, interoperability, and licensing
 
-## 9.5 The Application Layer: How Software Supports the Work
+Macro, ibisOffice, and similar systems may serve as workspace, collaboration, and office-editing modules only where practical interfaces and permission models support integration. They do not automatically become RustCloud Business Building Blocks merely because they expose an API; adapters must translate their behavior into explicit RustCloud contracts.
 
-The **Application Layer** contains software that performs or assists with business activities.
+A DDD adapter is **not a license-conversion mechanism**. Renaming classes, replacing event names, moving source into a service, or wrapping AGPL-licensed code does not erase AGPL obligations. RustCloud must record the license and provenance of every integrated component, assess the actual integration and distribution model, and either comply with upstream requirements, obtain suitable commercial rights, or independently implement the needed functionality. The separation of processes or APIs is not by itself a legal guarantee.
 
-It may include:
+### RustCloud Business Block Specification (RBBS)
 
-- Document and file applications.
-- Communication and collaboration tools.
-- Customer and sales applications.
-- Accounting and business-system integrations.
-- Search and knowledge-management tools.
-- AI-assisted analysis and automation.
-- Utilities and supporting software components.
+Every conforming block should publish a **machine-readable manifest** and corresponding human-readable documentation containing at least:
 
-Applications can be developed within RustCloud, integrated from an existing open-source project, or provided by a third party. Their ownership, license and technology choices may differ.
+| Contract area | Required declaration |
+| --- | --- |
+| Identity | Block name, owner, bounded context, semantic version, lifecycle status |
+| Business semantics | Purpose, aggregates/entities, invariants, terminology |
+| Interfaces | Commands, queries, APIs, event schemas, compatibility rules |
+| Security | Required scopes, resource policies, tenant boundaries, actor/delegation rules |
+| AI interoperability | Discoverable tools, input/output schemas, risk level, approval gates |
+| Operations | Dependencies, failure behavior, idempotency, observability, retention |
+| Compliance | License, source provenance, redistribution constraints, data classifications |
 
-This is especially important for an open-source ecosystem. We should not assume that one organization can or should reimplement every useful application. Nor should a useful application be rejected simply because its internal design differs from the rest of the platform.
+A block is **replaceable** only if a replacement passes contract, semantic, authorization, data-migration, and operational compatibility tests. Matching an API shape alone is not sufficient.
 
-The architecture instead asks whether the application can fulfill a defined service contract safely, reliably and maintainably.
+### Reference business flow: contract approval
 
-**Boundary rule:** The Application Layer implements software behavior. It should not unilaterally redefine business authority, and it should not require business workflows to depend on its internal data structures.
+1. A user requests approval in an editor or workspace application.
+2. Its authorized adapter calls the Contracts business service with `ApproveContract` and trusted identity context.
+3. The Contracts block verifies policy, actor authority, expected revision, and domain invariants.
+4. If valid, the state transition commits; an outbox publishes `ContractApproved.v1` through the event infrastructure.
+5. A workflow block reacts, sends notifications, and updates read models using idempotent consumers.
+6. An authorized LLM agent may produce a summary or recommend the next action, but any further state change must pass through its owning service and guardrails.
+7. Audit records correlate the command, policy decision, state transition, event, and downstream effects.
 
-## 9.6 The Application Service Layer: Protecting the Business from Product Changes
+### Ubiquitous Language Across All Three Architectural Layers
 
-The **Application Service Layer** exposes software capabilities through documented interfaces.
+![RustCloud shared business language: identities, domain commands, events, policy guardrails, and AI assistants across the architectural layers](images/rustcloud-ubiquitous-language.png)
 
-For example, the business service *Prepare a quotation* may need application capabilities to:
+*Figure 2 — Shared business terminology and governed operations connect people, applications, and AI agents.*
 
-1. Obtain the customer's request.
-2. Retrieve relevant product information.
-3. Calculate pricing according to approved rules.
-4. Produce a draft document.
-5. Request human approval.
-6. Record the result.
+**Mandatory RustCloud architecture rule — one recognizable business language across the three layers.** Within each DDD bounded context, the same business concepts and operation names **MUST** remain recognizable in the Business Layer, Application Layer, and Infrastructure Layer, including their services, interfaces, documentation, commands, events, and audit records. Technical implementation details may differ, but they must not replace or obscure the underlying business meaning.
 
-Different applications may implement those capabilities over time. The service interface provides a stable boundary so that one application can be improved, replaced or supplemented without forcing every related business workflow to be rewritten.
+DDD calls this shared vocabulary the **Ubiquitous Language**. Business experts, product owners, architects, developers, and AI-agent designers develop it together. It is not merely a glossary: it is reflected in the names of domain objects, actions, event types, interfaces, documentation, and observable behavior. A reader without a coding background should be able to trace a familiar business operation through the system and understand *what* is happening, even if they do not understand *how* the infrastructure executes it.
 
-An application-service contract should specify such matters as:
+For example, the business phrase **“approve an invoice”** remains evident from intention to execution and evidence:
 
-- Inputs and outputs, including data formats and validation.
-- Identity, authorization and tenant context.
-- Error behavior and timeouts.
-- Compatibility and versioning.
-- Event definitions and audit requirements.
-- Privacy obligations and permitted data transfers.
+| Layer or boundary | Recognizable expression | Meaning |
+| --- | --- | --- |
+| Business Layer | `Invoice.approve()` | The Invoice aggregate enforces the business rule for approval. |
+| Business Service | `ApproveInvoice` | A business-facing operation for authorized actors. |
+| Application Layer | `ApproveInvoice` use case | Orchestrates the approval request without redefining its meaning. |
+| Infrastructure Layer | `InvoiceRepository`, `InvoiceApproved` event publication | Persists the invoice and transports evidence of the committed approval. |
+| Audit and monitoring | `InvoiceApproved` with invoice ID, actor, and correlation ID | Makes the action understandable and traceable to non-developers. |
+| Authorized AI tools | `approve_invoice` tool mapped to `ApproveInvoice` | Uses the same business concept behind a policy-enforced interface. |
 
-An interface is not necessarily a network endpoint. It may be an internal Rust trait, a local protocol, a message contract or a documented web API. We will choose mechanisms later, when the product and implementation requirements are better understood.
+The layers do **not** have to expose identical code signatures, nor must an infrastructure event be emitted independently of a domain transition. The language stays aligned while responsibilities remain separate: a command requests approval, the domain validates it, and an event records that approval occurred.
 
-**Boundary rule:** Software capabilities may be exposed to other applications, but application internals should not become permanent dependencies of the whole ecosystem.
+#### Rules for readable, traceable business language
 
-## 9.7 The Infrastructure Layer: What Software Needs to Run
+1. **Name operations for business intent.** Prefer `ApproveInvoice`, `PublishDocument`, and `AssignTask` to vague labels such as `ProcessItem` or `DoAction`.
+2. **Preserve traceability across layers.** A business term in a user-facing service must map to clearly named application operations, domain behavior, infrastructure contracts, and audit evidence.
+3. **Do not leak infrastructure vocabulary into business meaning.** Terms such as subject, stream, payload, database row, token, or prompt may describe implementation, but they must not replace `Invoice`, `Approval`, `Contract`, or other domain concepts.
+4. **Respect bounded contexts.** Different domains may legitimately define a word differently. Their own ubiquitous languages remain internally consistent; mappings between contexts must be explicit, versioned, and documented through anti-corruption layers.
+5. **Use the same semantics in automation and AI.** NATS event types, agent tools, policy resources, approval screens, and logs must preserve the domain meaning so people can inspect and verify machine-initiated work.
+6. **Test language consistency.** Architecture reviews and contract tests should verify that operations, schemas, documentation, and event names correspond to the canonical vocabulary owned by each context.
 
-The **Infrastructure Layer** provides technical resources without determining business behavior.
+**Review criterion:** A non-programmer familiar with the business domain should be able to follow a documented scenario from user intention to authorized command, domain decision, resulting event, and audit trail without having to translate between unrelated technical names. The goal is business readability, not the elimination of necessary technical concepts.
 
-Its responsibilities include:
+This also completes the LEGO model: **DDD describes what each brick means; interfaces and events describe how it connects; NATS moves messages; OIDC establishes identity; guardrails control permitted actions; and LLMs assist through the same business vocabulary.** Shared language makes the assembly intelligible to human participants as well as machine consumers.
 
-- Computing resources.
-- Persistent storage and backup media.
-- Networking and connectivity.
-- Execution environments and isolation.
-- Time, identity-related platform primitives and cryptographic facilities.
-- Hardware monitoring and resource availability.
-- Operational facilities needed to maintain reliable execution.
+### Architectural invariants
 
-Infrastructure can be local, remote or distributed. The business architecture should not depend on these distinctions unless a requirement specifically calls for them—for example, a restriction on where personal data may be processed.
+The following rules apply to all conforming RustCloud blocks:
 
-**Boundary rule:** Infrastructure provides reliable technical capabilities. It must not be the place where sales approvals, customer permissions or quotation rules are hidden.
+1. **Business semantics are owned by bounded contexts**, not inferred from transport topics or LLM prompts.
+2. **Commands request; events report.** No agent or external adapter may forge domain facts.
+3. **Every state-changing command is authenticated, authorized, validated, and auditable.**
+4. **Infrastructure is replaceable behind explicit ports.** NATS, an identity provider, and an LLM model are implementation choices, not the domain itself.
+5. **Messages are handled defensively.** Consumers are idempotent and failures/replays are explicitly designed for.
+6. **Cross-context semantics are translated explicitly**, including schema versions and policy boundaries.
+7. **Compatibility is demonstrated through tests**, not assumed from common labels or APIs.
+8. **Licensing boundaries are reviewed separately from software architecture.** Technical modularity alone does not determine legal obligations.
+9. **Ubiquitous Language is mandatory across all three layers.** Within each bounded context, business terms and actions remain recognizable from business services through application orchestration and infrastructure contracts, including events, AI tools, and audit trails. Cross-context translations are explicit.
 
-## 9.8 The Infrastructure Service Layer: Stable Technical Capabilities
-
-The **Infrastructure Service Layer** offers controlled access to infrastructure capabilities.
-
-Examples include requests to:
-
-- Allocate a defined amount of computing capacity.
-- Read or store an authorized object.
-- Create a recoverable checkpoint.
-- Establish a protected connection.
-- Obtain service-health information.
-- Execute a defined workload under specified resource limits.
-
-These services need operational contracts, such as availability expectations, access controls, retention limits, resource quotas, monitoring, error handling and recovery behavior.
-
-A higher layer should not need to know the device model, location or internal configuration of the infrastructure providing the service, unless those characteristics are themselves part of the service contract.
-
-**Boundary rule:** Applications consume infrastructure through explicit interfaces and policies rather than relying on undocumented host access or hardcoded environmental assumptions.
-
-## 9.9 Cross-Cutting Requirements Are Not a Fourth Business Layer
-
-Some obligations apply across all three layers. They should be designed consistently, but we should not disguise them as a fourth layer with unclear ownership.
-
-These include:
-
-**Security.** Authentication, authorization, isolation, protection against abuse and secure operation must be enforced at the relevant boundaries.
-
-**Privacy and GDPR.** Data purposes, minimization, access, retention, lawful processing and the location of relevant processing activities must be understood from the business process down to the technical execution environment.
-
-**Accountability and auditability.** Important decisions and actions must be traceable to authorized actors and verifiable events.
-
-**Quality and maintainability.** Interfaces must be testable; failures must be observable; changes must undergo unit, integration, regression and acceptance testing appropriate to their risks.
-
-**Portability and interoperability.** The ability to exchange information or replace an implementation should be designed into the service contracts where feasible.
-
-**Operational continuity.** Each service needs an explicit understanding of what happens when an underlying component becomes unavailable.
-
-These are architectural requirements. We will later translate them into controls and acceptance tests, rather than merely attaching labels such as “secure” or “GDPR-compliant” to the platform.
-
-## 9.10 A Business Example Without Selecting a Product
-
-Return to the quotation process. At this stage, we can describe it without choosing an application:
-
-| Layer or interface | Responsibility in the quotation example |
-|---|---|
-| Business Layer | Decide whether and how to respond to a customer inquiry |
-| Business Service Layer | Offer a governed *Prepare and Approve Quotation* capability |
-| Application Layer | Provide document, information-retrieval, calculation and drafting functions |
-| Application Service Layer | Define stable interfaces for those software functions |
-| Infrastructure Layer | Provide execution, storage, connectivity and protection |
-| Infrastructure Service Layer | Expose those resources through controlled technical contracts |
-
-This decomposition helps locate change. If the quotation template changes, we should not need to alter infrastructure. If a document editor changes, we should not need to redefine who is authorized to approve a price. If storage is replaced, the quotation workflow should remain understandable and testable.
-
-The same reasoning applies to file management, customer support, internal knowledge and other business capabilities.
-
-## 9.11 What Good Layering Does—and Does Not—Guarantee
-
-Clear boundaries can support:
-
-- Replacing one implementation without redesigning the whole system.
-- Integrating open-source applications under common contracts.
-- Reusing capabilities across several business processes.
-- Isolating security-sensitive functions.
-- Testing components independently and together.
-- Making responsibilities visible to developers, maintainers and reviewers.
-
-But layering by itself does **not** guarantee good performance, low cost, security, legal compliance or effortless interoperability.
-
-Poorly designed interfaces can simply move complexity from one place to another. Excessive abstraction may make simple operations difficult to understand. Some features legitimately cross layer boundaries and require coordinated changes.
-
-The goal is therefore **useful separation of responsibilities**, not the maximum possible number of layers or interfaces.
-
-## 9.12 Questions We Must Answer Before Choosing Products
-
-A sound architecture should survive contact with real software. Before choosing technologies, we need to study the behavior and constraints of existing products.
-
-The next investigation should ask:
-
-1. Which business services are already implemented well by established open-source applications?
-2. Which application capabilities are reusable without major modification?
-3. Where do existing products expose useful, stable interfaces?
-4. Which internal assumptions make integration or replacement difficult?
-5. Which requirements are missing, and can those gaps be closed through extensions rather than rewrites?
-6. What do the products' licenses, release practices and contributor communities allow?
-7. Can a product fit within our security, privacy, testing and maintainability requirements?
-
-We should answer these questions with product evidence, not architectural enthusiasm.
-
-## 9.13 Stop Here: Learn from Existing Software
-
-This chapter has intentionally avoided choosing the technical stack. That is not an omission; it is the method.
-
-We now have a vocabulary for discussing business responsibilities, application capabilities and infrastructure services without confusing them.
-
-**The next step is to examine an existing, mature open-source platform—starting with Nextcloud.** We will study what it does, how its applications and interfaces are organized, which choices have helped its ecosystem grow, and which constraints a future RustCloud platform should understand before considering integration or replacement.
-
-Only after that study should RustCloud decide which products to adopt, which interfaces to standardize and which components genuinely need to be developed.
-
-> **Define the responsibilities first. Study existing products second. Select technologies third. Implement only after the reasons are clear.**
-
----
-
-*This chapter describes the intended architectural principles of RustCloud, not a claim that the system or its interfaces have already been implemented.*
-
-*Original text © 2026 Infochain N.V. and respective contributors. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+**Foundational principle:** RustCloud is not primarily a collection of applications. It is a composable business operating environment in which independently developed capabilities cooperate through stable business contracts, trusted identity, governed commands and events, and policy-controlled intelligence. Applications may change; business meaning and accountable control must remain coherent.
