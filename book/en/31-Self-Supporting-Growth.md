@@ -27,51 +27,39 @@ The economic flywheel only works when each cycle creates sufficient value for cu
 
 The examples below illustrate **different** growth mechanisms. They should not all be characterized as entirely bootstrapped or funded exclusively by customers.
 
-Company names and logos belong to their respective owners and are used for identification and comparative analysis only. No partnership with or endorsement of RustCloud or Infochain is implied. The external logos are displayed via linked image services; for a fully offline book build, replace them with locally stored official brand assets used in accordance with their respective brand policies.
+Company names and logos belong to their respective owners and are used for identification and comparative analysis only. No partnership with or endorsement of RustCloud or Infochain is implied. Small inline logos are loaded from external image services. For a fully offline book build, use locally stored official assets in accordance with their respective brand policies.
 
-### 31.3.1 Plausible Analytics — European privacy-led organic growth
-
-![Plausible Analytics logo](https://cdn.simpleicons.org/plausibleanalytics)
+### 31.3.1 Plausible Analytics — European privacy-led organic growth <img src="https://cdn.simpleicons.org/plausibleanalytics" alt="Plausible Analytics logo" width="36" />
 
 [Plausible Analytics](https://plausible.io/) demonstrates how a focused, privacy-conscious, open-source product can attract paying customers through trust, educational content, recommendations, and transparent operation. The company publicly reported passing US$1 million in annual recurring revenue in 2022 and has discussed building an independent, sustainable company.
 
 **Relevance to RustCloud:** European privacy concerns can be a genuine reason to adopt a product, while clear documentation and satisfied customers can reduce dependence on paid advertising. RustCloud must still prove that its customer-controlled architecture meets operational requirements; local hosting alone does not establish GDPR compliance.
 
-### 31.3.2 Nextcloud — open software with commercial services
-
-![Nextcloud logo](https://cdn.simpleicons.org/nextcloud)
+### 31.3.2 Nextcloud — open software with commercial services <img src="https://cdn.simpleicons.org/nextcloud" alt="Nextcloud logo" width="36" />
 
 [Nextcloud](https://nextcloud.com/) offers freely available, self-hostable collaboration software alongside enterprise offerings, professional support, and a partner ecosystem. It is a useful case for financing continued work through organizational customers while retaining a broadly accessible software base.
 
 **Relevance to RustCloud:** Infochain can sell supported, certified deployment and integration without treating open-source software as exclusively owned by its service provider. Customer redistribution rights and each component's applicable license remain intact.
 
-### 31.3.3 37signals / Basecamp — disciplined, profitable product growth
-
-![Basecamp logo](https://cdn.simpleicons.org/basecamp)
+### 31.3.3 37signals / Basecamp — disciplined, profitable product growth <img src="https://cdn.simpleicons.org/basecamp" alt="Basecamp logo" width="36" />
 
 [37signals](https://37signals.com/), the company behind Basecamp and HEY, is known for advocating small teams, operational simplicity, and customer-supported product development. It is not a hardware-appliance example, but it illustrates the importance of limiting organizational complexity.
 
 **Relevance to RustCloud:** Resist growing into an unmanageable ERP-style catalogue. Add a Business Building Block when real business demand justifies developing and maintaining it. Make cost, complexity, and support burden visible before committing.
 
-### 31.3.4 Proton — privacy-led community and early crowdfunding
-
-![Proton logo](https://cdn.simpleicons.org/protonmail)
+### 31.3.4 Proton — privacy-led community and early crowdfunding <img src="https://cdn.simpleicons.org/protonmail" alt="Proton logo" width="36" />
 
 [Proton](https://proton.me/) began with substantial community interest and a successful crowdfunding campaign for privacy-focused email. Its subsequent development also involved outside financing; it is therefore **not** an exclusively bootstrapped example.
 
 **Relevance to RustCloud:** A well-defined European privacy proposition can validate interest and assemble an early community before broad distribution. Crowdfunding backers, however, create delivery obligations, not simply revenue.
 
-### 31.3.5 IceWhale / ZimaBoard — hardware as the entry point
-
-![IceWhale GitHub organization avatar](https://github.com/IceWhaleTech.png?size=120)
+### 31.3.5 IceWhale / ZimaBoard — hardware as the entry point <img src="https://github.com/IceWhaleTech.png?size=120" alt="IceWhale GitHub organization avatar logo" width="36" height="36" />
 
 [ZimaBoard](https://www.zimaspace.com/) represents a hardware-led self-hosting ecosystem. Compact devices make an abstract software proposition tangible and can invite customers to begin experimenting with local infrastructure.
 
 **Relevance to RustCloud:** A customer-controlled appliance may simplify initial sales and deployment. Manufacturing, warranty, logistics, certifications, updates, and after-sales support must nevertheless be included in the economic model. An organization's avatar is used here as an identifying image, not as a verified official ZimaBoard wordmark.
 
-### 31.3.6 Odoo — modular applications and partner distribution
-
-![Odoo logo](https://cdn.simpleicons.org/odoo)
+### 31.3.6 Odoo — modular applications and partner distribution <img src="https://cdn.simpleicons.org/odoo" alt="Odoo logo" width="36" />
 
 [Odoo](https://www.odoo.com/) is a Belgian example of a broad modular business-software ecosystem with an extensive implementation-partner channel. It has received material external investment and should not be described as purely customer-financed growth.
 
