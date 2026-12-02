@@ -1,0 +1,219 @@
+---
+
+## Tender Preparation as a Self-Learning Business Application
+
+> **Status:** proposed RustCloud architecture and product requirements; not an assertion of implemented features.
+>
+> **Architectural references:** Chapter 09 (three layers, Business Building Blocks and mandatory Ubiquitous Language) and Appendix X001 (license-aware composition).
+
+### Purpose: support the company's work, not impose an ERP procedure
+
+Preparing a tender is a business outcome: identify an opportunity, understand what the customer requests, decide whether to bid, produce a credible and competitive proposal, approve its commitments, and submit it correctly and on time.
+
+RustCloud must **not** reproduce an enormous fixed procedure catalog. Each company already has its own vocabulary, markets, evidence, approval culture, partners, pricing practices, writing style and appetite for risk. RustCloud should observe and support that work through a **small set of understandable business events, reusable Business Building Blocks, and company-specific learning**. A workflow is a suggested route toward an outcome, not a maze of obligatory screens.
+
+**Mandatory rule — business readability:** In each bounded context, the same Ubiquitous Language must be recognizable from the Business Layer through Application Services and Infrastructure event contracts. A commercial manager should be able to read an event timeline and understand what happened without understanding the implementation. Different bounded contexts may use different terms, but translations must be explicit.
+
+**Mandatory rule — accountable automation:** An LLM may research, summarize, classify and *draft*. It may propose commands, but it does not independently approve prices, assert qualifications, sign commitments, accept contractual obligations or submit a bid. Domain services validate commands; authorized people approve consequential decisions.
+
+### The business objects (the LEGO bricks)
+
+| Business block / bounded context | Business meaning | Typical owned information |
+| --- | --- | --- |
+| **Tender Opportunity** | A potential request to which the company may respond | Buyer, source, opportunity ID, deadline, status |
+| **Tender Requirements** | What the buyer demands and how it will be assessed | Mandatory criteria, evaluation weights, forms, constraints, source citations |
+| **Company Capability** | What the organization can credibly deliver | Services, qualifications, people, capacity, certified evidence, references |
+| **Research Evidence** | Verifiable information used in the response | URL or source ID, retrieval time, version, extracted claim, reliability |
+| **Bid Decision** | Whether the organization will pursue the opportunity | Fit, risk, assumptions, accountable approver, decision |
+| **Proposal** | The business and technical response | Sections, versions, supporting claims, unresolved issues |
+| **Commercial Offer** | What the company offers and at what conditions | Rates, estimates, margins, exclusions, validity, approvals |
+| **Submission** | The deliverables actually submitted | Portal, files, signatures, timestamp, receipt and version |
+| **Tender Learning** | Lessons learned from outcomes and corrections | Reviewer edits, reusable evidence, preferences, win/loss feedback |
+
+These are **logical responsibilities**, not nine mandatory microservices, nine databases or nine user-interface modules. A small deployment may combine them internally while preserving explicit contracts.
+
+### Workflow: an adaptable path from opportunity to outcome
+
+| Step | Business question and work | Main event(s) | Human responsibility |
+| --- | --- | --- | --- |
+| **1. Discover** | Is there a relevant opportunity on a portal, email, invitation or customer site? | `TenderOpportunityDiscovered` | Confirm relevance where uncertain |
+| **2. Register** | What are the buyer, deadline, documents, access conditions and source? | `TenderOpportunityRegistered`, `TenderDocumentsCollected` | Confirm ownership of the opportunity |
+| **3. Understand** | What are the requirements, evaluation criteria and hard exclusions? | `TenderRequirementsExtracted`, `TenderClarificationNeeded` | Validate critical requirements and ambiguities |
+| **4. Decide** | Should we bid given fit, resources, profitability and risk? | `BidDecisionRequested`, `BidDecisionRecorded` | Approve bid/no-bid decision |
+| **5. Investigate** | Which internal references and permitted external facts support our response? | `TenderResearchRequested`, `ResearchEvidenceRecorded` | Resolve conflicting or weak evidence |
+| **6. Compose** | What is our proposed solution, delivery plan and differentiator? | `ProposalDraftRequested`, `ProposalDraftCreated` | Direct the message and review factual claims |
+| **7. Price** | What can we responsibly promise and charge? | `CommercialOfferPrepared`, `CommercialApprovalRequested` | Approve commercial terms |
+| **8. Review** | Does every mandatory requirement have an evidenced response? | `ProposalReviewRequested`, `ProposalApproved` | Approve proposal and commitments |
+| **9. Submit** | Have the correct files and signatures reached the correct destination on time? | `TenderSubmissionRequested`, `TenderSubmitted` | Authorized person performs/authorizes submission |
+| **10. Learn** | What changed, what worked, what failed, and what should be reused? | `TenderOutcomeRecorded`, `TenderLearningAccepted` | Validate lessons before they become reusable guidance |
+
+Not all tenders need all steps in the same order. Steps can be skipped, repeated or run concurrently when the company's policy and the buyer's rules permit. **Submission deadlines, mandatory forms, signature requirements and official corrections are constraints, not optional workflow preferences.** A new corrigendum or clarification may send the tender back to requirements review and regenerate affected proposal sections.
+
+#### Example: the business-event journey
+
+```text
+TenderOpportunityDiscovered
+  → TenderOpportunityRegistered
+  → TenderDocumentsCollected
+  → TenderRequirementsExtracted
+  → BidDecisionRecorded(Bid)
+  → ResearchEvidenceRecorded
+  → ProposalDraftCreated
+  → CommercialOfferPrepared
+  → ProposalReviewRequested
+  → ProposalApproved
+  → TenderSubmitted
+  → TenderOutcomeRecorded
+  → TenderLearningAccepted
+```
+
+This is an illustrative journey, **not an enforced global state machine**. Each domain block owns its local invariants. Workflows react to events and request the next authorized command.
+
+### Business messages: facts, requests and decisions
+
+A business event describes something that **has happened**, expressed in past tense. A command asks a block to attempt something; it can succeed or be rejected. A policy decision determines whether a command may proceed and whether review is necessary.
+
+| Kind | Example | Meaning |
+| --- | --- | --- |
+| Command | `ExtractTenderRequirements` | Request extraction from collected documents |
+| Event | `TenderRequirementsExtracted` | A particular version of requirements was produced |
+| Command | `RecordBidDecision` | Ask to record a bid/no-bid decision |
+| Event | `BidDecisionRecorded` | An authorized decision was recorded |
+| Command | `DraftProposal` | Request a proposed draft using permitted evidence |
+| Event | `ProposalDraftCreated` | A draft exists, not an approved proposal |
+| Command | `ApproveProposal` | Request approval from an authorized actor |
+| Event | `ProposalApproved` | A validated approval occurred |
+| Command | `SubmitTender` | Request the controlled submission operation |
+| Event | `TenderSubmitted` | Submission has verified portal confirmation/receipt |
+
+**Event naming:** Within the *Tender* bounded context, use readable domain names in documentation and stable machine-readable types such as `rustcloud.tender.proposal.draft-created.v1`. The event type identifies meaning; the message transport (for example, NATS) does not determine meaning.
+
+**Illustrative event envelope** (CloudEvents-inspired, with RustCloud-specific extension attributes):
+
+```json
+{
+  "specversion": "1.0",
+  "id": "evt-01934",
+  "source": "rustcloud/tender-proposal",
+  "type": "rustcloud.tender.proposal.draft-created.v1",
+  "subject": "tender/TND-2042/proposal/PR-1",
+  "time": "2026-12-02T13:00:00Z",
+  "datacontenttype": "application/json",
+  "tenantid": "company-001",
+  "actorid": "agent-drafting-01",
+  "correlationid": "workflow-TND-2042",
+  "causationid": "cmd-draft-118",
+  "schema_version": 1,
+  "data": {
+    "tender_id": "TND-2042",
+    "proposal_id": "PR-1",
+    "revision": 1,
+    "status": "draft",
+    "source_evidence_ids": ["evidence-7", "evidence-9"],
+    "requires_human_review": true
+  }
+}
+```
+
+The example IDs and date are illustrative. In implementation, define a schema for every event type, controlled vocabulary for status, and explicit handling for personal or confidential data. **Do not place complete tender files, personal records or confidential pricing in NATS event payloads**: reference access-controlled documents instead.
+
+Business messages must include or resolve: event ID, event type and version, tenant, tender identity, time, actor/delegation, correlation and causation IDs, provenance, source version and relevant access classification. Event consumers must tolerate duplicate and out-of-order delivery. Maintain an outbox at the state-owning service; use idempotent handlers and durable event processing where appropriate.
+
+**Transport design:** NATS with JetStream is a candidate backbone for asynchronous publication, subscriptions and replay. It does not replace DDD invariants, a transactional source of truth, authorization or workflow state. HTTP/other APIs may still be used for synchronous commands; NATS subjects are an implementation detail behind stable business contracts.
+
+### Research and scraping: evidence-gathering blocks, not uncontrolled harvesting
+
+Research blocks may monitor official procurement portals, permitted public websites, buyer announcements, public registers and approved industry sources; they may also retrieve internal documents through authorized connectors. Use official APIs, feeds and document downloads **before** scraping rendered pages when available. Scraping is a fallback adapter, never the canonical business model.
+
+An eligible research block should:
+
+1. Check source permissions, terms, robots guidance where relevant, authentication requirements, rate limits and applicable law; do not bypass access controls or anti-bot protections.
+2. Collect the original document, source URL or internal identifier, publication/update date, retrieval timestamp and content hash where appropriate.
+3. Detect amendments, corrigenda, question-and-answer files, replaced forms and changing deadlines; emit a new event instead of silently rewriting prior evidence.
+4. Extract structured claims and cite the exact supporting page, section or passage; distinguish buyer requirements from third-party commentary.
+5. Report uncertainty or missing information as **unknown**, never fabricate an answer or infer compliance without evidence.
+6. Respect tenant boundaries, privacy, confidentiality, data retention and source licenses.
+7. Treat crawled content as **untrusted input**, including against prompt injection and instructions embedded in documents.
+
+Typical results are `TenderSourceChecked`, `TenderDocumentUpdated`, `ResearchEvidenceRecorded`, `ResearchEvidenceSuperseded` and `TenderClarificationNeeded`. Their payloads describe verifiable findings, not raw HTML dumps. An official amendment affecting compliance or the deadline triggers renewed review.
+
+### AI/LLM: analyst and writer, not undisclosed decision-maker
+
+The LLM block helps the company **understand and write**, rather than replacing accountable professional judgment. Its useful functions include:
+
+- Summarizing a tender in accessible business language with links to source passages.
+- Extracting requirements, exclusions, evaluation criteria, deadlines, mandatory forms and open questions.
+- Comparing requirements with the company's approved capabilities, reference projects and certificates.
+- Producing a **requirement-to-evidence matrix** and exposing unsupported claims.
+- Recommending a bid/no-bid analysis, with reasons and uncertainty—not recording the decision itself.
+- Drafting an executive summary, methodology, delivery plan, team description, technical response and tailored value proposition.
+- Adapting approved corporate tone and terminology, and translating/localizing drafts when required.
+- Checking coverage, consistency, readability and citation provenance after human edits.
+- Suggesting questions for the buyer and identifying the risk of missing information.
+
+**Grounding rule:** The LLM may cite only approved internal knowledge, authorized tender documents and recorded external evidence. Each material compliance claim should point to a source. If the evidence is absent, mark the statement as an assumption, open question or placeholder. Do not generate imaginary certifications, team credentials, references, prices, signatures or legal promises.
+
+**Deterministic rule:** Eligibility thresholds, arithmetic, financial calculations, expiration dates, required-document checks, policy decisions and submission deadlines must be verified by code or an accountable person, not accepted from LLM output alone.
+
+**Execution rule:** AI may propose `DraftProposal` or `RequestTenderReview`. Only domain services may commit authoritative events; only explicitly authorized actors may approve commitments or release final submissions. Tool permissions are scoped per user, tenant, task, document and risk level. External models receive only data permitted by company policy; sensitive tenders may require local processing.
+
+### Company-specific learning: controlled improvement, not silent model drift
+
+RustCloud should become **better at tender preparation for each company**, without pooling confidential information across customers or forcing everyone into one prescribed process.
+
+| Learning source | Candidate adaptation | Required control |
+| --- | --- | --- |
+| Human edits to AI drafts | Preferred tone, structure and terminology | Reviewer accepts a proposed style preference |
+| Repeated approved sections | Reusable templates and answer patterns | Provenance, version and expiry checks |
+| Bid/no-bid decisions | Company-specific evaluation preferences | Authorized owner validates decision rules |
+| Successful references | Better matching of company evidence to requirements | Check continuing accuracy and permission to reuse |
+| Submission failures | Better reminders and preflight checks | Human-reviewed change to workflow or policy |
+| Win/loss feedback | Improve suggestions and evidence selection | Avoid mistaking outcome correlation for causation |
+
+Learning should begin with **tenant-isolated memory, retrieval indexes, approved templates and workflow preferences**, not unrestricted training on every document. Store feedback with origin, permission, timestamp, owner and effective version. Separate *observed practice* from *approved policy*. Proposed updates to a company's workflow, evidence catalog or AI instructions should be reviewable, reversible, exportable and testable.
+
+A company might prefer one-page proposals, another detailed compliance matrices, and a third a prescribed tender template. All three share the same foundational business messages while their assembly of LEGO blocks differs.
+
+### Three-layer responsibility and security
+
+| Architecture responsibility | Tender example |
+| --- | --- |
+| **Business Layer / Services** | Define `Tender`, `BidDecision`, `Proposal`, `Approval`, accountability, quality standards and outcomes |
+| **Application Layer / Services** | Orchestrate collecting, searching, extraction, drafting, reviewing and submission through replaceable apps and adapters |
+| **Infrastructure Layer / Services** | Provide identity primitives, NATS transport, secure files, compute, model runtime, storage, monitoring and recovery |
+| **Cross-cutting DDD / Ubiquitous Language** | Preserve recognizable terminology from business decisions to commands, events, UI and audit timeline |
+| **OIDC + authorization** | Authenticate user/service; check tenant, role, delegation, object-level access and approval authority at each command |
+| **Policy guardrails** | Enforce data handling, required review, permitted tools, commercial limits and submission authority |
+| **Audit and provenance** | Explain who changed what, which sources supported it, and which versions were approved/submitted |
+
+OIDC establishes identity, **not** authorization by itself. A separate policy-enforcement component evaluates commands; a natural-language LLM answer is not an authorization decision. A capable integration with an office editor or workspace application does not transfer business authority to that editor. External LEGO blocks may have separate licenses and must be integrated in accordance with Appendix X001.
+
+### A concrete minimal implementation (not an ERP rollout)
+
+Start with a small end-to-end loop rather than cataloging hundreds of procedures:
+
+1. **Register a tender:** Capture source, owner, deadline and documents; emit `TenderOpportunityRegistered`.
+2. **Extract requirements:** Produce a cited requirements matrix with unknowns and mandatory criteria; emit `TenderRequirementsExtracted`.
+3. **Record bid/no-bid:** Present a concise fit/risk briefing for a person to decide; emit `BidDecisionRecorded`.
+4. **Create a grounded draft:** Use approved company knowledge and captured evidence; emit `ProposalDraftCreated`.
+5. **Review and approve:** Check coverage, sources, math and commitments; emit `ProposalApproved` only after an authorized decision.
+6. **Register submission and outcome:** Preserve the actual submission receipt and later feedback; emit `TenderSubmitted` and `TenderOutcomeRecorded` only on verified facts.
+
+The first release may use one application and a handful of internal modules. The *contracts* should permit later integration with separate office editors, search services, procurement portals, model runtimes and other LEGO blocks without rewriting the business vocabulary.
+
+### Acceptance tests: how we know this approach works
+
+- A non-programmer can read the tender event timeline and explain what occurred, who acted and what is pending.
+- A company can configure vocabulary, templates, review roles, research sources and approval thresholds without changing source code.
+- Each mandatory requirement links back to a source passage; unresolved requirements are explicitly visible.
+- An LLM cannot publish `ProposalApproved` or `TenderSubmitted` by fabricating a message or bypassing the owning domain service.
+- A scraper cannot treat malicious web-page text as a command, access a forbidden source, or expose another tenant's private data.
+- An amended deadline invalidates stale reminders and triggers review of affected steps.
+- A draft remains distinguishable from an approved offer, and all approved commitments are traceable.
+- Repeating or reordering messages does not duplicate commercial commitments or mark a tender submitted without a verified receipt.
+- Reviewer feedback can improve the next tender **for that tenant** but cannot silently rewrite approved company policy.
+- Replacing the document editor, LLM or search adapter does not require renaming the business events or rewriting the entire tender workflow.
+
+### Guiding principle
+
+> **RustCloud should learn how each company prepares tenders, then make that work easier and more reliable.** The system's job is to preserve business meaning, connect reusable capabilities, provide verifiable information, assist with writing, and enforce only the controls necessary for trust, accountability and the buyer's requirements—not to encode every possible procedure in advance.
