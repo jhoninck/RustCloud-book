@@ -1,0 +1,174 @@
+# BOBEX Integration — Specialization of Tender Preparation
+
+> **RustCloud Book — Chapter 26 architectural clarification**  
+> **Parent capability:** [Chapter 25 — Tender Preparation](25-tender-preparation.md)  
+> **Specialization:** [Chapter 26 — BOBEX Integration](26-Boboex-integration.md)  
+> **Status:** Proposed architecture contract; existing BOBEX event names and integration interfaces require reconciliation with Chapter 26.
+
+## 1. Purpose
+
+**BOBEX is a special case of the general Tender Preparation business capability.** It does not define a competing tender-management domain, a separate business vocabulary, or an independent workflow engine.
+
+Chapter 25 defines the reusable business concepts, commands, events, workflow stages, evidence requirements, governance, and company-specific learning. Chapter 26 specializes these contracts for the BOBEX source and its particular lead, request-for-quotation, and supplier interaction processes.
+
+**Dependency direction:** Chapter 26 depends on Chapter 25. Chapter 25 must not depend on BOBEX.
+
+```text
+Chapter 25 — Tender Preparation
+  Canonical business language, contracts and workflows
+                        |
+                 specializes into
+                        v
+Chapter 26 — BOBEX Integration
+  BOBEX adapter, mappings and source-specific extensions
+
+Other integrations use the same parent capability:
+  Public procurement | Email | Industry portals | CRM
+```
+
+In this document, *inheritance* means **reuse and specialization of domain contracts**, not necessarily object-oriented class inheritance.
+
+## 2. Mandatory Architecture Rule — Generic Domain First
+
+> **Every tender integration MUST reuse the business meanings, canonical commands, events, security rules, and workflow capabilities defined in Chapter 25. It MAY add source-specific fields, adapters, and workflow steps, but MUST NOT silently redefine canonical concepts or require the parent tender domain to depend on a particular platform.**
+
+This rule applies across the **Business, Application, and Infrastructure Layers**. DDD's Ubiquitous Language keeps the same business action recognizable to business users, developers, integrations, and AI agents. Where BOBEX uses different words, an explicit mapping translates them into the canonical vocabulary.
+
+## 3. What Is Inherited and What Is Specialized?
+
+| Concern | Chapter 25: inherited foundation | Chapter 26: BOBEX specialization |
+|---|---|---|
+| Business vocabulary | Opportunity, requirement, bid decision, proposal, submission, outcome | Translate BOBEX-specific terminology through an anti-corruption layer |
+| Commands | Request discovery, qualification, research, drafting, approval and submission | Implement supported BOBEX-related commands with source-specific validation |
+| Business events | Versioned canonical facts produced by responsible domain services | Map verified BOBEX occurrences to canonical events; add namespaced extension events when needed |
+| Workflow | Adaptable stages and human approvals | Optional BOBEX-specific steps, deadlines and interaction constraints |
+| Evidence | Provenance, source references, timestamps and confidence | Store BOBEX opportunity IDs, documents and source references |
+| Identity | Authenticated users, services and agents | BOBEX account identity and permitted integration credentials |
+| Policy | Authorization, tenant isolation, approvals, audit | BOBEX access terms and any additional operational restrictions |
+| AI and learning | Grounded research, proposal drafting and company-specific feedback | Learn BOBEX-specific patterns without changing shared business definitions |
+
+## 4. Business Event Messages
+
+### 4.1 Canonical events originate in the parent domain
+
+Illustrative Chapter 25 event names are shown below. **These are proposed examples, not claims about the existing event list in Chapter 26.** Their final spellings must match the canonical names adopted in Chapter 25.
+
+| Canonical event | Business meaning | Possible BOBEX trigger (to verify) |
+|---|---|---|
+| `TenderOpportunityDiscovered` | A potentially relevant business opportunity has been recorded | A lead or request is received |
+| `TenderRequirementsExtracted` | Requirements were extracted and linked to evidence | Request details and attachments are interpreted |
+| `BidDecisionRecorded` | An authorized bid/no-bid decision has been made | Supplier accepts or declines proceeding |
+| `ResearchEvidenceRecorded` | Relevant evidence was captured with provenance | External or company research supplements the request |
+| `ProposalDraftCreated` | A draft proposal version exists | A BOBEX-related quotation is drafted |
+| `ProposalApproved` | An authorized reviewer approves a specific version | Pricing, scope and commitments are approved |
+| `TenderSubmitted` | A submission is verified as completed | A supported BOBEX submission channel confirms receipt |
+| `TenderAwarded` / `TenderLost` | The opportunity outcome is verified | Customer or platform outcome is captured |
+
+A BOBEX *lead* may not be a formal *tender*. The adapter must preserve the original source classification and may map it to a more general opportunity concept until the business criteria for a tender are met. Do not equate unrelated lifecycle states just because their labels look similar.
+
+### 4.2 Commands are not events
+
+- **Command:** `PrepareProposal` requests work; it can be rejected.
+- **Domain event:** `ProposalDraftCreated` records a fact after a successful operation.
+- **External notification:** a BOBEX message or status update is evidence, **not automatically an authoritative RustCloud event**.
+
+Only the owning RustCloud domain service may emit its authoritative state-change event after validation and persistence. LLMs and scrapers may propose commands or attach evidence; they must not forge `ProposalApproved`, `TenderSubmitted`, or `TenderAwarded`.
+
+### 4.3 Suggested event envelope
+
+Use the canonical Chapter 25 contract and CloudEvents-compatible conventions where selected:
+
+```json
+{
+  "specversion": "1.0",
+  "id": "event-unique-id",
+  "source": "rustcloud.tender-preparation",
+  "type": "rustcloud.tender.opportunity.discovered.v1",
+  "subject": "opportunity/opportunity-123",
+  "time": "2026-12-02T14:00:00Z",
+  "tenant_id": "company-001",
+  "correlation_id": "process-456",
+  "data": {
+    "opportunity_id": "opportunity-123",
+    "source_system": "bobex",
+    "source_record_id": "external-id",
+    "source_kind": "quotation-request",
+    "evidence_reference": "evidence-789"
+  }
+}
+```
+
+The `source` identifies the **RustCloud service asserting the canonical event**; `source_system` and `source_record_id` retain BOBEX provenance. External IDs and payloads must be validated and sanitized. Sensitive data should live in access-controlled stores and be referenced, not unnecessarily copied across events.
+
+## 5. Specialized Workflow
+
+The Chapter 25 workflow remains the backbone. BOBEX adds *adapters and optional branch logic*, not a second universal process.
+
+1. **Receive:** ingest an authorized BOBEX notification, API response, document, or permitted retrieval result. Preserve the raw record and retrieval context.
+2. **Normalize:** identify source-specific fields, validate them, detect duplicates, and map terminology into the Tender Preparation bounded context.
+3. **Qualify:** apply company-specific relevance criteria. An LLM can recommend; designated policies or users record binding decisions.
+4. **Research:** gather permitted internal and external evidence; maintain URLs, document references, dates, and confidence levels.
+5. **Draft:** use an LLM to prepare a company-specific quotation or proposal grounded in approved knowledge, requirements, and verifiable evidence.
+6. **Review and approve:** check scope, pricing, claims, data protection, and authority. Require human approval for binding commitments.
+7. **Submit:** use an authorized, supported channel; record a confirmed outcome instead of assuming submission succeeded.
+8. **Observe and learn:** capture questions, revisions, outcomes, and reviewer feedback; propose company-specific improvements for review.
+
+Each step is **optional or conditional where appropriate**; the workflow is configured by company policy and observed needs, not enforced as a huge fixed ERP procedure. Invariants such as authorization, auditability, provenance, and explicit approval are not optional.
+
+## 6. Scraping, Research and Source Access
+
+A BOBEX adapter must use interfaces actually available and permitted for the relevant account and purpose. Prefer documented APIs, webhooks, authorized exports, and email integrations when supported; scraping is a fallback **only where access terms, privacy rules, and technical permissions allow it**.
+
+Research tools should:
+
+- Capture the source location, timestamp, extraction method, and relevant documents.
+- Detect changed requirements and preserve source revisions.
+- Distinguish external claims from validated company capabilities.
+- Respect authentication boundaries, rate limits, privacy requirements and contractual restrictions.
+- Never bypass access controls or assume an unofficial integration mechanism is authorized.
+
+## 7. AI/LLM Role: Assistant, Not Business Authority
+
+The LLM may summarize opportunities, extract requirements, highlight missing information, draft proposals, compare historical responses, and recommend next actions. Its outputs are **proposals**, not verified business facts or permissions.
+
+The policy-enforced application layer controls tool calls, tenant-scoped retrieval, approval gates, and commands. The domain service enforces business invariants and produces events. NATS/JetStream delivers committed events to subscribers; consumers must be idempotent and tolerate redelivery.
+
+## 8. Company-Specific Self-Learning
+
+The generic domain remains stable while each company may evolve its own:
+
+- qualification preferences, sectors, geographical scope, and customer fit;
+- templates, language, tone, technical descriptions, and references;
+- pricing inputs, reviewer assignments, thresholds, and approval rules;
+- experience-based recommendations and feedback from outcomes.
+
+Learning should be **tenant-isolated, auditable, reviewable, reversible, and based on approved evidence**. It must not silently change authority, pricing commitments, or global RustCloud business-event semantics.
+
+## 9. LEGO Block and Licensing Boundaries
+
+The BOBEX integration is a replaceable RustCloud Business Building Block with an explicit manifest covering its domain contracts, adapters, events, permissions, dependencies, source-provenance rules, and licensing metadata.
+
+Communication through an API or NATS boundary does not by itself prove legal independence for licensing purposes. Third-party code, platform terms, redistribution rights, trademark issues, and potential copyleft obligations require separate review under [Appendix X001](x001-appendix.md).
+
+## 10. Acceptance Criteria
+
+A BOBEX integration conforms to this architecture when:
+
+1. Chapter 25 has no dependency on BOBEX-specific schemas, names, credentials or APIs.
+2. Every BOBEX-to-RustCloud mapping is explicit, versioned and testable.
+3. Business stakeholders can trace the same meaning through all three layers using the Ubiquitous Language.
+4. Canonical events are produced only after an authorized and validated domain transition.
+5. Duplicate input and replayed messages do not create duplicate business effects.
+6. Every sourced requirement and AI-generated claim can be traced to evidence or marked unverified.
+7. Company-specific learning cannot silently change shared domain semantics or security rules.
+8. Replacing the BOBEX adapter does not require redesigning the Tender Preparation domain.
+9. Licensing and access permissions are reviewed before distributing or operating the integration.
+
+## 11. Documentation Alignment
+
+- **Chapter 09 — Architecture Layers** defines the three-layer architecture, LEGO model and mandatory Ubiquitous Language.
+- **Chapter 25 — Tender Preparation** defines the generic business capability and canonical workflow.
+- **Chapter 26 — BOBEX Integration** inherits and specializes Chapter 25 using BOBEX-specific adapters and extensions.
+- **Appendix X001** governs license-aware composition and external integration boundaries.
+
+**Normative summary:** *Define tender preparation once; specialize it for BOBEX and other sources without duplicating or redefining the business domain.*
