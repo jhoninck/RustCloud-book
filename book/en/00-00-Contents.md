@@ -1,7 +1,5 @@
 # RustCloud — Table of Contents
-
 ## Part I — Introduction, Vision and Philosophy
-
 - [00 — Introduction](00-Introduction.md)
 - [01 — Maintainable Software](01-maintainable-software.md)
 - [02 — Why RustCloud Is Rust-First](02-Rust-first.md)
@@ -11,9 +9,7 @@
 - [06 — Software Quality Before AI](06-AI-assisted-fine-tuning.md)
 - [07 — The Software Ecosystem](07-Software-Eco-System.md)
 - [08 — Ready for Government Use](08-Ready-for-government-use.md)
-
 ## Part II — RustCloud Architecture
-
 - [09 — Architecture layers](09-Architecture-layers.md)
 - [10 — Learning from other products](10-Learning-from-other-products.md)
 - [11 — re-usable-RUST-components](11-re-usable-RUST-components.md)
@@ -29,14 +25,12 @@
 - [21 — Local AI Architecture](21-Local-AI-Architecture.md)
 - [22 — Backup and Standby Recovery](22-Backup-and-Standby-Recovery.md)
 - [23 — Monitoring and Fleet Management](23-Monitoring-and-Fleet-Management.md)
-
 ## Part III — Applications and the Improvement Marketplace
 
 - [24 — Custumer relationship management](24-CRM.md)
 - [25 — Tender preparation](25-tender-preparation.md)
 - [26 — Bobex integration](26-BOBEX-specialization-of-tender-preparation.md)
 - [27 — Marketplace leverage](27-Marketplace-leverage.md)
-
 ## Part IV — Commercial Deployment and Growth
 
 - [28 — Crowdfunding option](28-Crowdfunding-option.md)
@@ -47,3 +41,4 @@
 ## Part V — Commercial Licensing
 
 - [x01 — Licence policy](x001-appendix.md)
+- [x002 — Privacy by Design, GDPR and the Right to Erasure](x002-appendix.md)
