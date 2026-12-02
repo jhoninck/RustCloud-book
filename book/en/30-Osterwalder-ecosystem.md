@@ -12,7 +12,7 @@ The nine business-model blocks in this chapter must not be confused with the **R
 
 ## 30.2 The assembled canvas
 
-![RustCloud Ecosystem — Osterwalder Business Model Canvas](images/30/rustcloud-osterwalder-business-model-canvas.png)
+![RustCloud Ecosystem — Osterwalder Business Model Canvas](images/30/rustcloud_ecosystem_business_canvas.png)
 
 *Figure 30.1 — RustCloud's proposed nine-block business model. Each panel represents a separate business-model concern; together they form one ecosystem. The diagram is illustrative, not a financial forecast.*
 
@@ -188,4 +188,4 @@ Learning should remain evidence-based, company-specific where appropriate, revie
 - [Appendix X002 — Privacy by Design and Erasure](x002-appendix.md)
 - [Business Model Canvas — Overview](https://en.wikipedia.org/wiki/Business_model_canvas)
 
-**Document convention:** This chapter is intended for `book/en/30-Osterwalder-ecosystem.md`. Its image should be stored at `book/en/images/30/rustcloud-osterwalder-business-model-canvas.png`. The book index should not be renamed or rewritten to accommodate this chapter.
+**Document convention:** This chapter is intended for `book/en/30-Osterwalder-ecosystem.md`. Its image should be stored at `book/en/images/30/rustcloud_ecosystem_business_canvas.png`. The book index should not be renamed or rewritten to accommodate this chapter.
