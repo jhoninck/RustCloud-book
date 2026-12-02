@@ -11,6 +11,7 @@ This chapter applies the nine building blocks of the **Business Model Canvas** d
 The nine business-model blocks in this chapter must not be confused with the **RustCloud Business Building Blocks** defined in Chapter 09. The former describe the *business model*; the latter are modular *software capabilities* with DDD contracts, events, identity, guardrails, and licensing boundaries. Both models reinforce each other, but have different purposes.
 
 ## 30.2 The assembled canvas
+![RustCloud Business Model Canvas](images/30/rustcloud_ecosystem_business_canvas.png)
 
 ![RustCloud Ecosystem — Osterwalder Business Model Canvas](images/30/rustcloud_ecosystem_business_canvas.png)
 
