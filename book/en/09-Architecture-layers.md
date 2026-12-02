@@ -6,7 +6,7 @@ An infrastructure layer with above that the infrastructure service layer, the ap
 
 ## Business Building Blocks: The Composable Architecture
 
-![RustCloud business building blocks: business, application, and infrastructure layers connected through governed domain capabilities](images/rustcloud-business-blocks-overview.png)
+![RustCloud business building blocks: business, application, and infrastructure layers connected through governed domain capabilities](images/9/rustcloud-business-blocks-overview.png)
 
 *Figure 1 — The LEGO model: composable business capabilities across RustCloud’s three architecture layers.*
 
@@ -111,7 +111,7 @@ A block is **replaceable** only if a replacement passes contract, semantic, auth
 
 ### Ubiquitous Language Across All Three Architectural Layers
 
-![RustCloud shared business language: identities, domain commands, events, policy guardrails, and AI assistants across the architectural layers](images/rustcloud-ubiquitous-language.png)
+![RustCloud shared business language: identities, domain commands, events, policy guardrails, and AI assistants across the architectural layers](images/9/rustcloud-ubiquitous-language.png)
 
 *Figure 2 — Shared business terminology and governed operations connect people, applications, and AI agents.*
 
