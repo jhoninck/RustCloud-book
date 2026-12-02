@@ -34,7 +34,7 @@
 
 - [24 — Custumer relationship management](24-CRM.md)
 - [25 — Tender preparation](25-tender-preparation.md)
-- [26 — Bobex integration](26-Boboex-integration.md)
+- [26 — Bobex integration](26-BOBEX-specialization-of-tender-preparation.md)
 - [27 — Marketplace leverage](27-Marketplace-leverage.md)
 
 ## Part IV — Commercial Deployment and Growth
