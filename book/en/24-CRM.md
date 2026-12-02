@@ -2,7 +2,7 @@
 
 *RustCloud — Architecture and Product Research*  
 *Infochain N.V. — 2 December 2026*  
-*Status: architectural research; no CRM product selected*  
+*Status: architectural and licensing research; no CRM product selected*  
 *Book text: Creative Commons Attribution–ShareAlike 4.0 International (CC BY-SA 4.0). Software and third-party projects retain their own licenses.*
 
 ## 24.1 Why revisit CRM at all?
@@ -144,9 +144,71 @@ The CRM must be **one application within the RustCloud platform**, not an archit
 | **Rust management agent** | Operational health, updates and restore status — not customer-content surveillance |
 | **Infrastructure as Code** | Reproducible installation, configuration, migration, testing and restoration |
 
-**Interoperability matters more than uniformity.** RustCloud has a Rust-first policy, but replacing the internal database or runtime of every imported application may be unjustifiably expensive. A service boundary can isolate a non-Rust component while its license, maintenance and security burden are assessed transparently.
+**Rust-first is an architectural constraint, not just a preference.** Adding Node.js, Python, PHP, Java or a second SQL/database cluster to the core RustCloud appliance has a continuing security, patching, observability and recovery cost. A non-Rust application may be studied as a functional benchmark or, exceptionally, run as a separately isolated optional service after explicit approval and lifecycle assessment; it must not silently become part of the core. Rust also needs dependency inventories, vulnerability management and security updates. A Rust-written component with a proprietary external service dependency is not automatically independent.
 
-## 24.9 License and commercial-distribution considerations
+## 24.9 Technology provenance and the Rust-first compatibility filter
+
+A compelling AI demonstration and a permissive top-level license tell us little about the cost of operating a CRM on hundreds of local appliances. The existing candidate list therefore needs **two more evaluation columns** before any procurement or reuse decision: **implementation language / runtime footprint** and **source-code independence**. The first tracks operating-system packages, runtimes, databases, background services, required cloud accounts and their security/patch burden. The second asks whether Infochain can inspect, modify, maintain and replace the component without taking on an unavoidable dependency on its upstream roadmap.
+
+The following is a **technology-screening table**, not a software bill of materials. Exact versions, transitive dependencies, deployment manifests, licenses and proprietary hosted services must be audited at a pinned upstream revision.
+
+| Candidate | Primary implementation and extra runtime footprint | Rust-first core eligibility | Independence and reuse decision |
+|---|---|---|---|
+| **[Macro](https://github.com/macro-inc/macro)** | Substantial Rust services/crates **plus** TypeScript/web components and deployment infrastructure; not a pure-Rust CRM | **Component-level investigation only** | Analyze Rust modules and contracts separately; AGPL provenance, interfaces and data export are decisive |
+| **[Comp AI CRM](https://github.com/trycompai/crm)** | TypeScript/JavaScript services, PostgreSQL and optional external AI/data services | **Not eligible unchanged** | Learn from research agents, evidence ledger and scheduled rechecks; reimplement selected ideas in Rust |
+| **[Zentrik](https://github.com/Zentrik-AI/zentrik-open-crm)** | Node.js/TypeScript and file-oriented workspace | **Not eligible unchanged** | Research reference for source-backed changes and human approval |
+| **[Twenty](https://github.com/twentyhq/twenty)** | TypeScript/NestJS; PostgreSQL and Redis in typical deployment | **Not eligible unchanged** | Functional benchmark for CRM workflows and pipeline analysis |
+| **[Relaticle](https://github.com/Relaticle/relaticle)** | PHP/Laravel with PostgreSQL and supporting services | **Not eligible unchanged** | Research its API/MCP separation and workflows; do not inherit PHP runtime by default |
+| **[Atomic CRM](https://github.com/marmelab/atomic-crm)** | React/TypeScript with Supabase-oriented backend | **Not eligible unchanged** | UI/workflow benchmark, not a RustCloud platform component |
+| **[NakatomiCRM](https://github.com/mrdulasolutions/NakatomiCRM)** | Python/FastAPI and PostgreSQL | **Not eligible unchanged** | Agent-first design reference; Python runtime conflicts with core policy |
+
+**CVE exposure is a lifecycle problem, not an accusation about a language.** PHP, Python, JavaScript and Rust all have vulnerabilities; the question is how many separately managed components must be inventoried, updated, retested and restored for every customer. For any imported component, demand a complete dependency inventory / SBOM, reproducible build, vulnerability scanning, patch ownership, egress map, incident response procedure and recovery test. The component is not approved merely because its repository is public.
+
+## 24.10 Case study: Nextcloud, ONLYOFFICE and Euro-Office
+
+The **2026 Euro-Office dispute** offers an unusually practical warning about using source code from an open-source product. Nextcloud and IONOS launched Euro-Office as a separately branded office suite derived from the AGPLv3-licensed **ONLYOFFICE** editors. **Euro-Office was not simply a proprietary wrapper around AGPL code:** the project retained an open-source AGPL approach. The dispute instead involved the legal status of ONLYOFFICE's additional conditions, trademark and logo requirements, required credit, and how the downstream fork handled them. [16–19]
+
+- **ONLYOFFICE's position:** certain additional terms and acknowledgments were valid and required; its representatives alleged that the fork failed to comply with licensing and attribution obligations. This is the rights holder's allegation, not an established court finding. [16–17]
+- **Nextcloud's position:** portions of those additional requirements are incompatible with AGPLv3 and can be removed as further restrictions, while proper authorship notices remain important. This is Nextcloud's legal position, not a universal waiver of attribution obligations. [18]
+- **Independent commentary:** analysis of the license terms has also questioned whether logo-retention requirements and trademark restrictions can operate together under AGPLv3 Section 7. Legal opinion does not substitute for a binding resolution in the relevant jurisdiction. [19]
+
+**RustCloud's interpretation:** this appears to be a situation where more careful provenance review, clarification of disputed terms, explicit attribution and a negotiated permission or alternative integration route *might* have reduced the conflict. We cannot assert that the parties could have **easily** resolved it or that a particular workaround would certainly have been lawful: their positions concern real interpretive disagreements. The engineering lesson is to resolve the license interface **before** the code interface, not after a product launch.
+
+This also corrects a tempting but mistaken inference: a branded interface, an API gateway, a Docker container or a distinct marketing name does **not** by itself relicense someone else's code or eliminate the conditions on a derivative/combined work. On the other hand, independent programs merely deployed on the same appliance do not automatically become one AGPL program. The legal analysis depends on the copyrightable code, nature of integration and license terms. [20–21]
+
+## 24.11 Macro: openness without dependency
+
+Macro should remain in the research because its combination of CRM, conversations, files, tasks and shared AI memory is closer to **RustCloud's full workplace vision** than a conventional CRM alone. Its upstream repository is AGPLv3, includes substantial Rust work, and publicly discusses self-hosting and possible commercial licensing arrangements. It must not be described as a pure-Rust, dependency-free CRM. [8, 22]
+
+The intention to keep a Macro-derived module open is compatible in principle with AGPL. The risk we want to avoid is **source-code dependence**: needing Macro's internal code structures, development schedule, cloud services or database to keep the rest of RustCloud functioning. Open source permits a fork; it does not guarantee that maintaining the fork will be affordable.
+
+The integration alternatives should be compared **before** importing code:
+
+| Approach | What stays open or independently licensed? | Risk / condition |
+|---|---|---|
+| **Separate, unmodified Macro service** | Macro remains under its AGPL; RustCloud services may remain separately licensed if truly independent | Still requires distribution compliance, security/operations review, interface stability and data portability |
+| **Forked or modified Macro service** | Covered modifications stay subject to AGPL obligations, including relevant source offers | Infochain inherits upstream merge, patch and maintenance obligations |
+| **Independent RustCloud connector via documented API** | Independent code *may* retain its own license when it genuinely remains a separate work | API use is not automatic legal immunity; tight coupling and embedded code change the analysis |
+| **Copy Macro Rust crates into RustCloud core** | The copied or derivative code remains covered by its applicable license | Strong copyleft/combined-work concerns; avoid without specific legal review or alternate license |
+| **Negotiate separate commercial terms** | Rights depend on a signed agreement, affected versions, patents and sublicensing scope | Costs and terms may compromise independence; make any agreement explicit |
+| **Reimplement useful concepts independently** | Original new RustCloud code can follow Infochain's own license policy | Requires genuine independent development; no copying protected implementation |
+
+For **each** code-based integration, Infochain should maintain a small, auditable **component independence dossier**:
+
+1. **Provenance and rights:** repository commit, SPDX identifiers, copyright headers, NOTICE file, third-party packages, model/data licenses, contributor agreements, optional enterprise modules, trademark restrictions and any negotiated permissions.
+2. **Technical boundary:** documented protocol and data contracts, independent processes where appropriate, versioned API/schema and no hidden direct dependence on another application's internal database or undocumented libraries.
+3. **Data sovereignty:** customer-controlled export of contacts, account history, activities, evidence, permissions and provenance in documented formats; import/rebuild path if the component disappears.
+4. **Lifecycle control:** self-hosted build and tests, SBOM, security scanning, source availability process, update/signing mechanism and a named party responsible for future CVEs and patches.
+5. **Replaceability test:** disable or swap the candidate in a test deployment and establish what RustCloud functions remain available, how the data is migrated and whether recovery still works.
+6. **Written legal assessment:** review how the deployed, distributed and network-accessed software is actually combined; document AGPL obligations and any exception with competent counsel before commercial rollout.
+
+The separation is not just a license maneuver; it must deliver genuine **operational independence**. We should not build a dependency on Macro's hosted SaaS even if Macro's open-source license would permit an entirely local installation. A cloud service or proprietary enrichment API can be a lock-in point even when the core code is AGPL.
+
+> **Open source gives access to code. Good architecture, provenance discipline and exportable data provide independence from that code.**
+
+This chapter **does not select Macro** or define an MVP. The purpose is to keep the attractive features in view while preventing legal assumptions and imported runtimes from silently dictating RustCloud's future.
+
+## 24.12 License and commercial-distribution considerations
 
 Infochain N.V.'s planned appliance offering is commercial. All of the open-source licenses in the comparison can permit commercial activity, but under **different conditions**.
 
@@ -157,7 +219,7 @@ Infochain N.V.'s planned appliance offering is commercial. All of the open-sourc
 
 The **RustCloud book** remains CC BY-SA 4.0, which says nothing about the license under which any CRM code is shipped. There is no selection or legal clearance in this chapter.
 
-## 24.10 What remains undecided
+## 24.13 What remains undecided
 
 Before committing to any CRM, further architecture work should establish:
 
@@ -167,10 +229,12 @@ Before committing to any CRM, further architecture work should establish:
 4. Whether AI pattern recognition is trustworthy enough to improve decisions rather than generate noise.
 5. Which open standards and APIs keep customer records portable if the chosen CRM is replaced.
 6. Whether a candidate's stack, upgrade path, licenses, privacy posture and recoverability fit a commercially rented local appliance.
+7. Whether the exact code provenance, AGPL compliance plan, independent API boundary and full customer data-export procedure have been verified.
+8. Whether the component can be removed or replaced without taking down RustCloud's core services or forcing a non-Rust runtime into the base image.
 
 These are **evaluation questions**, not an MVP specification. The MVP, test environment, comparative proof of concept and implementation plan will be considered later.
 
-## 24.11 Architecture position
+## 24.14 Architecture position
 
 RustCloud should not try to win by building another isolated customer database with a fashionable AI chat button. The opportunity is to create an **evidence-based, permission-aware, continuously updated relationship workspace** that benefits from information already flowing through the business.
 
@@ -182,7 +246,7 @@ The guiding questions are straightforward:
 > Can the customer retain control of the data, the automation and the commercial risk?  
 > Can Infochain maintain and recover the system without a web of fragile dependencies?
 
-Macro, Comp AI CRM, Zentrik, Twenty, Relaticle, Atomic CRM and NakatomiCRM remain **research candidates and benchmarks**, not winners or rejected products. Jacobson's engineering principles remind us to evaluate the business use cases and architecture rather than begin with a fashionable technology or a feature checklist.
+Macro remains a **conditional source-code reuse candidate** because it contains substantial Rust code; the other CRM projects are primarily **functional benchmarks** under RustCloud's strict core-language policy. None has been selected. The Euro-Office case shows why legal provenance, service separation, data portability and written license review belong inside architecture—not in a last-minute release checklist. Jacobson's engineering principles remind us to evaluate the business use cases and architecture rather than begin with a fashionable technology or a feature checklist.
 
 The conclusion is not that Salesforce and Dynamics are “dead.” It is that their familiar integration and administration challenges give RustCloud a reason to investigate a more integrated, local-first and AI-assisted approach — and to demand evidence before claiming it is better.
 
@@ -207,6 +271,13 @@ The conclusion is not that Salesforce and Dynamics are “dead.” It is that th
 13. Atomic CRM, [repository and MIT license](https://github.com/marmelab/atomic-crm).
 14. NakatomiCRM, [repository and MIT license](https://github.com/mrdulasolutions/NakatomiCRM).
 15. European Union, [General Data Protection Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj) — lawful processing, transparency, minimization, accuracy and individual rights.
+16. ONLYOFFICE, [Interview with Lev Bannov on Euro-Office (30 March 2026)](https://www.onlyoffice.com/blog/2026/03/interview-with-lev-bannov-ceo-at-onlyoffice-on-the-euro-office-situation) — upstream interpretation and licensing complaints.
+17. ONLYOFFICE, [Open Letter to the Euro-Office Team (April 2026)](https://www.onlyoffice.com/blog/2026/04/open-letter-to-the-euro-office-team) — rights-holder position; contested.
+18. Nextcloud, [Euro-Office: License Compliance and What Open Source Means (17 April 2026)](https://nextcloud.com/blog/euro-office-license-compliance-and-what-open-source-means/) — fork maintainers' position and explanation of disputed additional terms.
+19. Maurits Westerik, [AGPLv3 Logo Trap: Legal Analysis (14 April 2026)](https://www.itenrecht.nl/documents/2026-04-14-itenrecht-nl-opinion-agplv3-logo-trap-4f02b5e1-30e9-483f-9b85-0afc90791dce.pdf) — independent legal analysis; not a binding judgment.
+20. Open Source Initiative, [GNU Affero General Public License version 3](https://opensource.org/license/agpl-3-0) — license text, including Sections 7 and 13 and the aggregate concept.
+21. Free Software Foundation, [Frequently Asked Questions About the GNU Licenses](https://www.gnu.org/licenses/gpl-faq.html) — guidance on combining works, separate programs, network access and corresponding source.
+22. Macro, [Contributor Guidance and AGPL Commitments](https://github.com/macro-inc/macro/blob/main/CONTRIBUTING.md) — AGPL and contribution rules; cross-check repository README for self-hosting and commercial licensing.
 
 ---
 
