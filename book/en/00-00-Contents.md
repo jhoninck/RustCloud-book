@@ -43,3 +43,7 @@
 - [29 — Channel resellers](29-channel-resellers.md)
 - [30 — Osterwalder Ecosystem](30-Osterwalder-ecosystem.md)
 - [31 — Self supporting growth](31-Self-Supporting-Growth.md)
+
+## Part V — Commercial Licensing
+
+- [x01 — Licence policy](x001-appendix.md)
