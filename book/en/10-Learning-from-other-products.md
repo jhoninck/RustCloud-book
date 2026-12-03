@@ -277,7 +277,7 @@ The next chapter begins with Nextcloud as our first structured product study.
 
 1. Sun Tzu, *The Art of War*, Chapter III, Lionel Giles translation (1910), freely available via [Project Gutenberg](https://www.gutenberg.org/ebooks/66706). The traditional dating is approximate; English translations vary.
 2. [Nextcloud — Platform](https://nextcloud.com/platform/) and [Nextcloud — Features](https://nextcloud.com/features/).
-3. [ownCloud Infinite Scale — Architecture](https://doc.owncloud.com/ocis/latest/architecture/architecture.html).
+3. [ownCloud Infinite Scale — Architecture](https://doc.owncloud.com/ocis/8.2/admin/architecture/architecture.html).
 4. [Seafile — Features](https://www.seafile.com/en/features/).
 5. [Pydio Cells — Source repository and architecture](https://github.com/pydio/cells).
 6. [Syncthing — Frequently Asked Questions](https://docs.syncthing.net/users/faq.html).
