@@ -32,7 +32,7 @@ In this document, *inheritance* means **reuse and specialization of domain contr
 
 > **Every tender integration MUST reuse the business meanings, canonical commands, events, security rules, and workflow capabilities defined in Chapter 25. It MAY add source-specific fields, adapters, and workflow steps, but MUST NOT silently redefine canonical concepts or require the parent tender domain to depend on a particular platform.**
 
-This rule applies across the **Business, Application, and Infrastructure Layers**. DDD's Ubiquitous Language keeps the same business action recognizable to business users, developers, integrations, and AI agents. Where BOBEX uses different words, an explicit mapping translates them into the canonical vocabulary.
+This rule applies across the **Business, Application, and Infrastructure Layers**. DDD's Ubiquitous Language keeps the same business action recognizable to business users, developers, integrations, and AI agents. Where BOBEX uses different words, an explicit mapping translates them into the owning Tender Preparation context's vocabulary; that vocabulary is not a global standard for unrelated Bounded Contexts.
 
 ## 3. What Is Inherited and What Is Specialized?
 

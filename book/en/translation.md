@@ -42,7 +42,7 @@ RustCloud-book/
 
 ## 3. Domain-Driven Design and Ubiquitous Language
 
-RustCloud adopts DDD's **Ubiquitous Language**. Business terms must remain recognizable and semantically consistent through the Business, Application, and Infrastructure Layers and across translated explanations.
+RustCloud adopts DDD's **Ubiquitous Language** within each explicitly identified **Bounded Context**. Business terms must remain recognizable and semantically consistent through the Business, Application, and Infrastructure Layers **for that context** and across translated explanations. The same English word may refer to different concepts in different contexts; translators must follow the relevant context-specific definitions and mappings rather than inventing a global model.
 
 ### Mandatory rule T-002 — Same domain, same contracts
 

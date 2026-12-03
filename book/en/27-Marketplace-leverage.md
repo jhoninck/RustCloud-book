@@ -47,7 +47,7 @@ The diagram denotes **business-capability reuse**, not a software dependency in 
 
 Any architectural observation is strictly limited to **general, lawful marketplace concepts** that also appear in legitimate B2B platforms. RustCloud's intended domain is **lawful, accountable business collaboration and procurement**, including participant verification, traceability, consumer/business protections where applicable, privacy, and regulatory compliance. When a listing is unlawful, restricted, fraudulent, or otherwise impermissible, the policy layer must prevent publication or execution and route it for authorized review.
 
-## 3. Shared ubiquitous language
+## 3. Context-owned business vocabulary and mappings
 
 | Business term | Plain-language meaning | DDD owner / contract |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Any architectural observation is strictly limited to **general, lawful marketpla
 | **Reputation** | Evidence-based account of verified marketplace performance | Trust and Reputation context |
 | **Evidence** | Source material supporting claims, decisions, or outcomes | Research Evidence, Chapter 25, and relevant owner |
 
-A **listing is not necessarily a tender**, a **match is not a bid decision**, an **offer is not necessarily an accepted contract**, and an **external status message is not automatically a verified RustCloud business event**. Terms must remain consistent within a bounded context; adapters translate differences between contexts and external platforms.
+This table is a **cross-context vocabulary map**, not one shared Ubiquitous Language spanning all listed contexts. Its named owners are proposed modeling boundaries, to be validated through domain modeling and recorded in a Context Map. A **listing is not necessarily a tender**, a **match is not a bid decision**, an **offer is not necessarily an accepted contract**, and an **external status message is not automatically a verified RustCloud business event**. Terms must remain consistent within each Bounded Context; documented adapters translate differences between contexts and external platforms.
 
 ## 4. LEGO blocks and responsibilities
 
@@ -315,6 +315,6 @@ A marketplace integration is ready for RustCloud only if:
 
 ## 13. Foundational conclusion
 
-> **RustCloud does not build a separate monolithic system for every marketplace. It composes reusable business capabilities through a Ubiquitous Language, governed business events, and replaceable integration blocks.**
+> **RustCloud does not build a separate monolithic system for every marketplace. It composes reusable business capabilities through context-specific Ubiquitous Languages, explicit mappings, governed business events, and replaceable integration components.**
 >
 > Chapter 25 defines how a company prepares a response. Chapter 27 defines how a marketplace connects participants and coordinates lawful exchange. Chapter 26 illustrates how BOBEX can use both, while each company retains its own way of working and learning.

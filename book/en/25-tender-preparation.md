@@ -16,9 +16,9 @@ RustCloud must **not** reproduce an enormous fixed procedure catalog. Each compa
 
 **Mandatory rule — accountable automation:** An LLM may research, summarize, classify and *draft*. It may propose commands, but it does not independently approve prices, assert qualifications, sign commitments, accept contractual obligations or submit a bid. Domain services validate commands; authorized people approve consequential decisions.
 
-### The business objects (the LEGO bricks)
+### Business concepts and responsibilities (candidate LEGO bricks)
 
-| Business block / bounded context | Business meaning | Typical owned information |
+| Business concept or logical responsibility | Business meaning | Typical owned information |
 | --- | --- | --- |
 | **Tender Opportunity** | A potential request to which the company may respond | Buyer, source, opportunity ID, deadline, status |
 | **Tender Requirements** | What the buyer demands and how it will be assessed | Mandatory criteria, evaluation weights, forms, constraints, source citations |
@@ -30,7 +30,7 @@ RustCloud must **not** reproduce an enormous fixed procedure catalog. Each compa
 | **Submission** | The deliverables actually submitted | Portal, files, signatures, timestamp, receipt and version |
 | **Tender Learning** | Lessons learned from outcomes and corrections | Reviewer edits, reusable evidence, preferences, win/loss feedback |
 
-These are **logical responsibilities**, not nine mandatory microservices, nine databases or nine user-interface modules. A small deployment may combine them internally while preserving explicit contracts.
+These are **domain concepts and logical responsibilities**, not nine automatically separate Bounded Contexts, Business Building Blocks, microservices, databases or user-interface modules. Tender Preparation may be modeled within one Bounded Context or several explicitly identified contexts where different models and languages warrant separation. Its Context Map must identify authoritative owners and translations for information crossing those boundaries. A small deployment may combine responsibilities internally while preserving explicit contracts.
 
 ### Workflow: an adaptable path from opportunity to outcome
 

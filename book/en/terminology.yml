@@ -134,20 +134,48 @@ terms:
     term: Ubiquitous Language
     status: established
     context: DDD
-    definition: Shared domain vocabulary recognizable through business requirements, applications, event contracts and AI tools within a bounded context.
-    source: 25-tender-preparation.md
+    definition: >-
+      Model-based language developed and used by domain experts and the
+      development team within a specific Bounded Context to discuss, refine
+      and implement that model. RustCloud additionally requires the business
+      meaning to remain recognizable across its architectural layers,
+      interfaces, events and AI tools within that context; it does not impose
+      one vocabulary across different contexts.
+    source: 09-Architecture-layers.md
   - id: ddd.bounded_context
     term: Bounded Context
     status: established
     context: DDD
-    definition: Explicit boundary within which a domain vocabulary and model have a consistent meaning.
-    source: 25-tender-preparation.md
+    definition: >-
+      Explicit boundary within which a particular domain model applies and
+      a Ubiquitous Language has consistent meaning. A Bounded Context is
+      not automatically a deployment unit, microservice, Aggregate,
+      RustCloud Business Building Block or architectural layer. Its
+      relationships with other contexts are documented in a Context Map.
+    source: 09-Architecture-layers.md
   - id: ddd.anti_corruption_layer
     term: Anti-Corruption Layer
     status: established
     context: DDD
-    definition: An adapter that translates external concepts into canonical domain concepts without changing their meaning or copying protected implementation code.
-    source: 26-BOBEX-specialization-of-tender-preparation.md
+    definition: >-
+      DDD integration pattern that protects a model within its Bounded
+      Context from being distorted by concepts of an external model, by
+      translating between them through an isolating interface. The target
+      context preserves its own meaning; an Anti-Corruption Layer is not
+      mandatory for every relationship documented in a Context Map.
+      Licensing obligations for adapters remain a separate concern.
+    source: 09-Architecture-layers.md
+  - id: ddd.context_map
+    term: Context Map
+    status: established
+    context: DDD
+    definition: >-
+      A shared description of the Bounded Contexts in a system and the
+      relationships between their models, identifying points of contact,
+      integration arrangements and required translations. RustCloud uses
+      these mappings when documenting cross-context Interface Contracts;
+      the map itself is a DDD concept, not a standardized RustCloud API.
+    source: 09-Architecture-layers.md
   - id: architecture.interface_contract
     term: Interface Contract
     status: proposed
