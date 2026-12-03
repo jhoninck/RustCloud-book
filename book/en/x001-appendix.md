@@ -72,7 +72,7 @@ spec:
     mechanism: oidc
     authorization: policy-enforced
   provenance:
-    sourceRepository: https://example.invalid/replace-me
+    sourceRepository: https://example.invalid/replace-me # deliberately invalid example URL; replace with actual upstream source
     revision: REPLACE_WITH_COMMIT
     copyrightHolders: [REVIEW_REQUIRED]
     spdxLicenseExpression: REVIEW_REQUIRED

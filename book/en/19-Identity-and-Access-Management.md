@@ -105,7 +105,7 @@ The RustCloud project has previously examined reusable identity systems with the
 | Candidate | Strengths | Important constraints | RustCloud assessment |
 |---|---|---|---|
 | **Kanidm** | Rust-first identity platform; OIDC/OAuth support; modern authentication and directory-related features; self-hostable | Has its own internal database/storage model; recovery, interoperability and enterprise directory integration need testing | **First candidate for RustCloud-managed local identity** |
-| **ZITADEL** | Extensive IAM features; OIDC, SAML, SCIM, passkeys and organization-oriented scenarios; self-hosted option | Go-based server, PostgreSQL dependency, AGPL licensing considerations | **Serious alternative for complex multi-organization and federation requirements** |
+| **ZITADEL** | Extensive IAM features; OIDC, SAML, SCIM, passkeys and organization-oriented scenarios; self-hosted option | Go-based server, PostgreSQL dependency; AGPL-3.0-only repository policy with specified Apache-2.0/MIT exceptions | **Serious alternative for complex multi-organization and federation requirements** |
 | **Microsoft Entra ID** | Strong integration with existing Microsoft 365 organizations; OIDC and enterprise identity tooling | Cloud dependency if used as the sole login authority; customer licensing and configuration matter | **Optional external identity provider, not a mandatory RustCloud dependency** |
 | **Active Directory Domain Services (AD DS)** | Existing Windows directory, domain policy, Kerberos/LDAP and group administration | Traditional directory architecture; not itself a modern generic OIDC application provider | **Enterprise integration path, not the default appliance identity core** |
 | **Keycloak** | Broad federation and standards ecosystem | Java-oriented stack and a more substantial operational footprint | Useful interoperability benchmark; not the Rust-first default |
@@ -133,7 +133,7 @@ Kanidm must pass practical tests for:
 
 ZITADEL is a strong open-source IAM product offering standards-based authentication and broader organizational/federation features [7]. It is attractive when RustCloud must serve many organizations with complex external identity relationships.
 
-Its self-hosted deployment currently requires **PostgreSQL**, while the server is primarily written in **Go** [8]. That conflicts with RustCloud's preference for a small Rust-first baseline and adds database administration to the appliance. The repository's AGPL-3.0 licensing also requires a careful legal review for any distribution, integration or modification strategy [9].
+Its self-hosted deployment currently requires **PostgreSQL**, while the server is primarily written in **Go** [8]. That conflicts with RustCloud's preference for a small Rust-first baseline and adds database administration to the appliance. The repository licensing policy identifies **AGPL-3.0-only** as its default, with specified Apache-2.0 and MIT exceptions for certain directories and optional commercial licensing [9]. The actual files and their licenses require review for any distribution, integration or modification strategy; a generic repository-level license label does not classify every package.
 
 These are **trade-offs, not reasons to dismiss ZITADEL**. It may be the better fit for a particular customer with sophisticated identity federation needs. The OIDC contract protects RustCloud applications from that choice.
 
