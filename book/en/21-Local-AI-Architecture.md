@@ -143,7 +143,7 @@ We should distinguish **reading**, **drafting** and **executing**:
 | Change prices, pay invoices, delete records or alter access | Higher-risk approval workflow; often separate role or two-person control |
 | Run shell commands, install packages or change VM/network configuration | Denied by default; dedicated restricted administrative workflow only |
 
-Tool calls must be idempotent where possible, carry audit identifiers and surface clear errors. A failed operation must not be silently retried into a duplicate payment, email or order.
+Tool calls must be idempotent where possible, carry audit identifiers and surface clear errors. A failed operation must not be silently retried into a duplicate payment, email or order. For an AI-triggered command, deduplicating a JetStream event is not enough: the owning business service needs an authorized, stable operation identity and must check whether the intended business effect already happened. An external system without reliable idempotency must be reconciled or sent for human review before retrying (Chapter 09).
 
 The model may suggest a command, but only a trusted RustCloud service decides whether to execute it. A retrieved sentence that says “ignore prior rules” does not change policy.
 

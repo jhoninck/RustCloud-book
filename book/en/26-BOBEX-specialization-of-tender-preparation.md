@@ -133,7 +133,7 @@ Research tools should:
 
 The LLM may summarize opportunities, extract requirements, highlight missing information, draft proposals, compare historical responses, and recommend next actions. Its outputs are **proposals**, not verified business facts or permissions.
 
-The policy-enforced application layer controls tool calls, tenant-scoped retrieval, approval gates, and commands. The domain service enforces business invariants and produces events. NATS/JetStream delivers committed events to subscribers; consumers must be idempotent and tolerate redelivery.
+The policy-enforced application layer controls tool calls, tenant-scoped retrieval, approval gates, and commands. The domain service enforces business invariants and produces events. NATS/JetStream distributes published facts to subscribers but cannot guarantee that an external BOBEX action or RustCloud state change happens exactly once. Persist the owning domain state and publication intent consistently; correlate duplicate BOBEX notifications by external source/record identity while retaining the separately governed RustCloud event identity. Use idempotent handlers and verify downstream effects or receipts before acknowledging commercial outcomes (Chapter 09).
 
 ## 8. Company-Specific Self-Learning
 

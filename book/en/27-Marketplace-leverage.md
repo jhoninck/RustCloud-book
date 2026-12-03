@@ -257,7 +257,7 @@ An AI model **must not** directly emit authoritative approval, acceptance, payme
 - **OIDC / service identities:** establish who is acting, including delegated agents. Authenticate external integration accounts using their supported mechanism; do not assume OIDC is available on every marketplace.
 - **Guardrails:** enforce tenant isolation, participant eligibility, listing restrictions, permitted trading categories, commercial approval thresholds, data privacy, fraud controls, and auditable delegation.
 - **DDD:** domain services own invariants and authoritative state. Events are facts committed after validation.
-- **NATS / JetStream:** deliver events asynchronously with versioned subjects; use outbox publication, idempotent handlers, retries, and dead-letter/reconciliation processes. Delivery does not equal business success.
+- **NATS / JetStream:** transport published events asynchronously under Chapter 09 reliability rules: atomic domain-state/outbox recording, stable publication identity, consumer-side deduplication committed with local effects, bounded retries and supervised quarantine/reconciliation. A listing publication, offer acceptance, payment or fulfillment must not be repeated solely because an acknowledgment was lost. Broker delivery or acknowledgment does not equal business success.
 - **Audit:** capture the responsible actor, source evidence, policy decision, relevant versions, and verified external receipts; retain sensitive material in access-controlled stores and apply data-retention rules.
 - **Licensing:** each integration block retains its own source and licensing obligations under Appendix X001; composability does not by itself neutralize copyleft obligations.
 

@@ -324,27 +324,50 @@ terms:
     term: Idempotent Consumer
     status: proposed
     context: Messaging
-    definition: Event handler that prevents repeated message delivery from creating duplicate business effects.
-    source: 25-tender-preparation.md
+    definition: >-
+      Consumer that recognizes re-delivery or replay of the same governed
+      occurrence (typically source plus event ID, scoped to handler and tenant)
+      and avoids repeating its business effect. The deduplication decision and
+      local mutation must be persisted atomically or with equivalent protection.
+      External payments, emails and other irreversible actions also require
+      downstream idempotency or explicit outcome reconciliation. A broker
+      acknowledgment alone does not establish successful processing.
+    source: 09-Architecture-layers.md
   - id: messages.outbox_pattern
-    term: Outbox Pattern
+    term: Transactional Outbox (Outbox Pattern)
     status: proposed
     context: Messaging
-    definition: Persistence pattern coordinating an authoritative state change with reliable later event publication.
-    source: 25-tender-preparation.md
+    definition: >-
+      Reliability pattern storing an outgoing-event record in the same local
+      durable transaction as the authoritative domain state change, then
+      publishing committed records asynchronously via a retrying relay. This
+      resolves the local state/event dual-write gap, but publication and
+      acknowledgment can still be repeated; subscribers must be idempotent.
+      An explicitly verified equivalent consistency mechanism is permissible.
+    source: 09-Architecture-layers.md
   - id: messages.nats
     term: NATS
     status: proposed
     context: Messaging
-    definition: Candidate asynchronous communication backbone; its transport does not determine domain meaning or authorization.
-    source: 25-tender-preparation.md
+    definition: >-
+      Candidate messaging transport for request/reply and transient delivery.
+      Core NATS generally has at-most-once delivery; identity, authorization,
+      domain-event meaning and successful business outcomes remain separate
+      responsibilities of the RustCloud services.
+    source: 09-Architecture-layers.md
     preserve: true
   - id: messages.jetstream
     term: JetStream
     status: proposed
     context: Messaging
-    definition: NATS facility considered for durable events, subscriptions and replay.
-    source: 25-tender-preparation.md
+    definition: >-
+      NATS persistence and consumption facility offering durable streams,
+      acknowledgments, replay and typically at-least-once delivery. Publication
+      deduplication (including Nats-Msg-Id) and consumer acknowledgment options
+      can reduce messaging duplicates but do not by themselves guarantee
+      exactly-once effects in external systems or domain models. Apply the
+      Transactional Outbox and Idempotent Consumer contracts separately.
+    source: 09-Architecture-layers.md
     preserve: true
   - id: messages.cloudevents
     term: CloudEvents

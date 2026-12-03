@@ -158,7 +158,7 @@ The example follows the Chapter 09 CloudEvents 1.0 profile. Its `time` is illust
 
 - **OIDC:** authenticates named users; partner organization membership, service accounts and delegated rights need separate authorization.
 - **Policy guardrails:** enforce tenant isolation, commercial authorization, device activation rights, permitted discounting, stock operations and support access.
-- **NATS/JetStream:** coordinates durable messages; consumers must be idempotent and failures auditable.
+- **NATS/JetStream:** transports durable published messages; follow the Chapter 09 outbox, stable event identity, consumer deduplication, acknowledgment and bounded-retry requirements. Replayed messages must not duplicate partner commissions, commercial commitments, appliance activations or customer notifications; reconcile uncertain external outcomes explicitly.
 - **LLM assistance:** may explain products, draft proposals, summarize customer requirements and support queries from approved sources; it may not approve a partner, invent stock availability, finalize prices or falsely report device activation.
 - **Data minimization:** no unnecessary customer identifiers in events, analytics or AI prompts.
 - **Right to erasure:** comply with the applicable workflows specified in `x002-appendix.md`, including lawful retention exceptions and downstream copies.
