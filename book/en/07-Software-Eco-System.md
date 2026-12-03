@@ -148,7 +148,7 @@ Consider a small installer that receives a quotation inquiry through Bobex. The 
 
 The RustCloud marketplace could assemble a solution from reusable parts:
 
-1. An **authorized lead importer**, initially based on supplier emails or approved exports rather than an assumed Bobex API.
+1. An **authorized lead importer**, initially based on supplier emails or approved exports where actually supported and allowed, without assuming a BOBEX API, webhook or transferable rights to contact data. The importer retains the BOBEX request classification and source evidence; a provider-qualified lead is not automatically a verified Tender Opportunity or Commercial Offer.
 2. A **product normalization service** that maps requested items onto the company's catalog.
 3. **Wholesaler connectors** that obtain documented price and stock information using supported interfaces and credentials.
 4. A **historical-data adapter** that reads permitted quotation and accounting information.

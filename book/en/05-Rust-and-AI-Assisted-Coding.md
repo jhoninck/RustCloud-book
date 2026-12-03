@@ -171,7 +171,7 @@ RustCloud's commercial value therefore comes from **trustworthy integration and 
 
 ## 5.11 A Practical Example: The Bobex Quotation Assistant
 
-Imagine a small installation company receiving a new quotation request through Bobex. An authorized importer delivers the request to RustCloud. The local AI assistant extracts the customer's needs and identifies missing facts. Approved connectors query wholesaler catalogs for product descriptions, prices, and stock status. Historical quotations and accounting exports help establish typical costs and commercial policies.
+Imagine a small installation company receiving a quotation request through Bobex. An importer operating under the supplier account’s actual permissions supplies a source-attributed copy to RustCloud; a BOBEX-qualified lead remains a provider claim, not proof of buyer intent or a formal Tender Opportunity. The local AI assistant extracts the customer's needs and identifies missing facts. Approved connectors query wholesaler catalogs for product descriptions, prices, and stock status. Historical quotations and accounting exports help establish typical costs and commercial policies.
 
 The workflow then separates **probabilistic interpretation** from **deterministic decisions**:
 

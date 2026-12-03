@@ -648,7 +648,16 @@ terms:
     term: BOBEX Integration
     status: proposed
     context: Tender Preparation
-    definition: Specialization of generic Tender Preparation contracts for BOBEX-originated leads and quotations, with explicit mappings.
+    definition: >-
+      Source-specific integration with the external BOBEX buyer–supplier quotation
+      marketplace. An authorized adapter preserves the provider’s original lead,
+      quotation-request and supplier-contact classifications, origin, revision,
+      qualification claims and access conditions, and explicitly translates
+      permitted records into Marketplace or Tender Preparation contracts when the
+      owning context accepts them. A provider-qualified lead is not inherently a
+      formal tender, verified buyer commitment or approved Commercial Offer.
+      No BOBEX API, webhook or receipt semantics are assumed without validation;
+      the generic business models remain independent of the platform.
     source: 26-BOBEX-specialization-of-tender-preparation.md
   - id: privacy.data_subject
     term: Data Subject

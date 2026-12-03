@@ -18,7 +18,7 @@ This is **domain contract reuse and specialization**, not object-oriented class 
 
 ### BOBEX is also a marketplace
 
-**BOBEX (Chapter 26) is both a specialized tender/quotation source and a marketplace integration.** It consumes Chapter 25's generic tender workflow and participates in the common marketplace concepts defined here. Its adapter may translate leads, buyer requests, supplier matching, and source-specific statuses. It MUST NOT duplicate the generic tender engine or invent alternate meanings for shared events.
+**BOBEX (Chapter 26) is a buyer–supplier quotation marketplace and a potential input to Tender Preparation.** Its external leads, buyer requests and supplier introductions belong to source-specific Marketplace integration until an owning context admits a request to the Tender workflow. The adapter may translate permitted source records into either context, but no BOBEX lead, match or quoted price automatically becomes an authorized Tender decision or completed contract. It MUST NOT duplicate the generic tender engine or invent alternate meanings for shared events.
 
 ```text
                   Chapter 25 — Tender Preparation
@@ -226,15 +226,15 @@ BOBEX is an important example of **two LEGO capabilities combined in one integra
 
 | BOBEX-related occurrence (illustrative) | RustCloud interpretation | Owning context |
 | --- | --- | --- |
-| Buyer request appears | `MarketplaceListingPublished` if a verified publication event can be established | Marketplace |
+| Buyer quotation request becomes available to an authorized supplier | A source-attributed request observation; `MarketplaceListingPublished` only if a distinct, verified Marketplace-domain publication actually occurred | Marketplace / external source |
 | A request is identified as a bidding opportunity | `TenderOpportunityDiscovered` | Tender Preparation |
 | Supplier is recommended for a request | `MarketplaceMatchSuggested` if a match is actually recorded | Marketplace |
-| Supplier chooses to prepare a quotation | `BidDecisionRecorded` | Tender Preparation |
+| Supplier expresses interest or prepares a quotation | Supplier-interest/quotation activity in the appropriate owning context; `BidDecisionRecorded` only after a separately authorized Tender bid/no-bid decision | Marketplace or Tender Preparation |
 | Proposal draft is generated | `ProposalDraftCreated` | Tender Preparation |
 | Approved offer delivered and receipt verified | `MarketplaceOfferSubmitted` or `TenderSubmitted`, depending on the business contract; do not automatically emit both | Owning submission context |
 | Customer accepts confirmed terms | `MarketplaceOfferAccepted`, then possibly `MarketplaceCommitmentRecorded` | Marketplace / Commitment |
 
-**These mappings are architectural examples, not claims that BOBEX exposes these events through a public API.** The actual integration must use supported, permitted interfaces and reconcile the platform's real terms and status meanings. BOBEX's model may not include every generic marketplace stage.
+**These mappings are architectural examples, not claims that BOBEX exposes events, a public API, webhooks, or confirmation receipts.** An external lead labelled *qualified* may only reflect the provider's own validation criteria, not an authorized buyer commitment. Verify supported interfaces and current supplier-account terms, preserve raw source status and evidence, and perform explicit context-owned transitions. BOBEX's model may not include every generic marketplace stage.
 
 ## 8. Scraping, connector research, and evidence
 
