@@ -373,9 +373,28 @@ terms:
     term: CloudEvents
     status: proposed
     context: Messaging
-    definition: Event metadata conventions proposed as a basis for interoperable RustCloud event envelopes.
-    source: 25-tender-preparation.md
+    definition: >-
+      Interoperable event metadata and event-format specification used as the
+      reference for RustCloud's published Event Envelope profile. CloudEvents
+      1.0 requires specversion, id, source and type; its JSON subject describes
+      the event subject within the producing context, not a NATS routing subject.
+      RustCloud declares additional attributes and contract policies separately;
+      CloudEvents itself does not define business authority, tenant isolation,
+      NATS routing, delivery guarantees or the meaning of domain events.
+    source: 09-Architecture-layers.md
     preserve: true
+  - id: messages.nats_subject
+    term: NATS Subject
+    status: proposed
+    context: Messaging
+    definition: >-
+      Dot-tokenized transport routing address used for NATS publications and
+      subscriptions. A RustCloud routing convention may resemble a published
+      event type but is not the CloudEvents JSON subject, domain-event identity,
+      semantic authority or an authorization grant. Subject mappings, wildcard
+      subscriptions, publisher/subscriber permissions and migration obligations
+      belong in the governed Interface Contract.
+    source: 09-Architecture-layers.md
   - id: security.oidc
     term: OpenID Connect (OIDC)
     status: proposed

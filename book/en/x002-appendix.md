@@ -88,7 +88,7 @@ A case may finish with `ErasurePartiallyCompleted` when lawful exceptions remain
 
 Use versioned, bounded-context-qualified names: e.g. `rustcloud.privacy.erasure.requested.v1`, `rustcloud.privacy.erasure.completed.v1`. The platform should maintain a registry of event schemas; event strings cannot be freely redefined by each application.
 
-**Illustrative CloudEvents 1.0 JSON envelope** using the Chapter 09 extension profile (pseudonymous references only):
+**Illustrative CloudEvents 1.0 JSON envelope** using the Chapter 09 extension profile (pseudonymous references only). The JSON `subject` identifies an erasure-case reference within the producer context, **not** a NATS routing subject; neither should expose directly identifying personal data:
 
 ```json
 {

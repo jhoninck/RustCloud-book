@@ -149,7 +149,7 @@ An event records a **verified occurrence** and is not itself a request to perfor
 
 **Not every integration must use every event.** Each listed name is a *proposed* contract whose authoritative owner and external evidence requirements must be specified before implementation. In particular, pledges, payment confirmations, campaign funding, shipment and delivery may first arrive as third-party assertions; the responsible RustCloud context must validate the applicable receipt or trusted provider response before recording its own fact. The relevant Bounded Context owns its state and authoritative events; an external crowdfunding platform may be authoritative for its own platform transactions but not for unrelated RustCloud domain outcomes. Published cross-context events require versioned mappings and authorized producers.
 
-Suggested NATS subject convention:
+Suggested **NATS routing subject** convention (proposed transport addresses, not CloudEvents JSON `subject` values or guaranteed deployed event contracts; Chapter 09 governs routing, permissions and schema mapping):
 
 ```text
 rustcloud.campaign.campaign.published.v1
@@ -160,7 +160,7 @@ rustcloud.onboarding.business-block.activated.v1
 rustcloud.services.service-agreement.accepted.v1
 ```
 
-An illustrative CloudEvents 1.0 JSON event using the Chapter 09 envelope profile (identifiers and causation are examples, not evidence of an actual deployment):
+An illustrative CloudEvents 1.0 JSON event using the Chapter 09 envelope profile (identifiers and causation are examples, not evidence of an actual deployment). Here the JSON `subject` is the affected device build, **not** a NATS routing subject:
 
 ```json
 {

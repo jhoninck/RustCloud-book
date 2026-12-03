@@ -76,7 +76,7 @@ Only the service responsible for the owning domain model may establish an author
 
 ### 4.3 Suggested event envelope
 
-Use the Chapter 09 Event Envelope profile and the Chapter 25 published-contract conventions. RustCloud extensions use `tenantid`, `correlationid` and `causationid`, not underscored top-level attributes:
+Use the Chapter 09 Event Envelope profile and the Chapter 25 published-contract conventions. RustCloud extensions use `tenantid`, `correlationid` and `causationid`, not underscored top-level attributes. The JSON `subject` identifies the business opportunity within the CloudEvents `source`; it is not the NATS routing subject:
 
 ```json
 {

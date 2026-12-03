@@ -152,7 +152,7 @@ All names are **proposed contracts** to be validated against existing RustCloud 
 }
 ```
 
-The example follows the Chapter 09 CloudEvents 1.0 profile. Its `time` is illustrative (CloudEvents makes `time` optional, although RustCloud expects an occurrence timestamp or a protected, resolvable equivalent); `datacontenttype` identifies JSON data, not a validated domain schema. The `correlationid` groups the channel journey and `causationid` references its triggering command. The example uses references rather than names, emails or contact details. Even pseudonymous references may remain personal data; access, provenance, schema-version policy and retention controls still apply.
+The example follows the Chapter 09 CloudEvents 1.0 profile. The JSON `subject` identifies the commercial opportunity, not the NATS routing subject; routing is governed separately by the published Interface Contract. Its `time` is illustrative (CloudEvents makes `time` optional, although RustCloud expects an occurrence timestamp or a protected, resolvable equivalent); `datacontenttype` identifies JSON data, not a validated domain schema. The `correlationid` groups the channel journey and `causationid` references its triggering command. The example uses references rather than names, emails or contact details. Even pseudonymous references may remain personal data; access, provenance, schema-version policy and retention controls still apply.
 
 ## 29.8 Trust, authorization, privacy and AI
 

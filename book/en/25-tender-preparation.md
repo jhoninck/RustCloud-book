@@ -88,7 +88,7 @@ A **Business Command** asks the responsible business service to attempt an actio
 | Command | `SubmitTender` | Request the controlled submission operation |
 | Event | `TenderSubmitted` | Submission has verified portal confirmation/receipt |
 
-**Event naming:** Within the *Tender* bounded context, use readable domain names in documentation and stable machine-readable types such as `rustcloud.tender.proposal.draft-created.v1`. The event type identifies meaning; the message transport (for example, NATS) does not determine meaning.
+**Event naming:** Within the *Tender* bounded context, use readable domain names in documentation and stable machine-readable types such as `rustcloud.tender.proposal.draft-created.v1`. The CloudEvents `type` identifies the published event contract; the CloudEvents JSON `subject` identifies the affected business object, while any NATS routing subject is an independently governed transport address (Chapter 09). A matching spelling is a documented routing choice, not a required equivalence; the transport does not determine domain meaning.
 
 **Illustrative CloudEvents 1.0 JSON envelope** (Chapter 09 defines RustCloud extensions and provenance; all identifiers are examples):
 

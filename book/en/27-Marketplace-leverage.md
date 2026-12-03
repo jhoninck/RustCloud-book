@@ -151,7 +151,7 @@ An accepted offer **does not automatically prove payment, delivery, or lawful co
 
 ### 5.4 Proposed event envelope
 
-Use the Chapter 09 Event Envelope profile and Chapter 25 conventions, preserving tenant, actor, correlation, causation, provenance, access classification, and version. Example:
+Use the Chapter 09 Event Envelope profile and Chapter 25 conventions, preserving tenant, actor, correlation, causation, provenance, access classification, and version. The JSON `subject` identifies the listing in the producing context, not the NATS routing destination. Example:
 
 ```json
 {
