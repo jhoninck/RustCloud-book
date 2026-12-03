@@ -253,7 +253,7 @@ The choice is commercial and operational, not ideological: choose the simplest s
 
 ### References
 
-- [Ubuntu Server: About Netplan](https://ubuntu.com/server/docs/about-netplan/)
+- [Ubuntu Server: About Netplan](https://ubuntu.com/server/docs/explanation/networking/about-netplan/)
 - [Ubuntu Security: nftables](https://documentation.ubuntu.com/security/security-features/network/firewall/nftables/)
 - [Ubuntu Server: Introduction to WireGuard VPN](https://ubuntu.com/server/docs/introduction-to-wireguard-vpn/)
 - [Cloud Hypervisor: Device Model](https://github.com/cloud-hypervisor/cloud-hypervisor/blob/main/docs/device_model.md)

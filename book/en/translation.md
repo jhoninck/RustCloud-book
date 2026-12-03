@@ -60,9 +60,9 @@ Explain these constructs in the target language, but do not rename the construct
 
 A term must remain consistent **within** its bounded context. Different contexts may legitimately use different concepts or meanings; their translations must preserve those distinctions, rather than flattening them into one vague term. Changes to approved terminology require a glossary update and a targeted review of affected chapters.
 
-### Initial terminology glossary
+### Translation equivalents for canonical terminology
 
-The following terms retain and expand the established glossary. A future `terminology.yml` may mirror it for automated checks; this Markdown table remains usable without that file.
+`book/en/terminology.yml` is the canonical machine-readable terminology register for RustCloud concepts, definitions and statuses. The following table provides initial Dutch and French editorial translation equivalents; it does not replace the register or establish a single global Ubiquitous Language across Bounded Contexts. Review the equivalents in their relevant contexts before publication.
 
 | English | Dutch (Belgium) | French (Belgium) |
 | --- | --- | --- |
