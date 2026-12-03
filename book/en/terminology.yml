@@ -142,6 +142,21 @@ terms:
     context: DDD
     definition: An adapter that translates external concepts into canonical domain concepts without changing their meaning or copying protected implementation code.
     source: 26-BOBEX-specialization-of-tender-preparation.md
+  - id: architecture.interface_contract
+    term: Interface Contract
+    status: proposed
+    context: Architecture and Interoperability
+    definition: >-
+      RustCloud's versioned, documented agreement for invoking or observing a
+      capability across a service boundary. It identifies accountable ownership,
+      the applicable Bounded Context and domain meaning, operations and typed
+      schemas, identity/tenant and authorization requirements, failures and
+      delivery expectations, and compatibility, deprecation and migration rules.
+      RustCloud standardizes interface declarations and verification while each
+      domain context retains its own model and Ubiquitous Language. An Interface
+      Contract is not itself a DDD Aggregate, Bounded Context, Business Building
+      Block or a particular API protocol, event transport or implementation.
+    source: 09-Architecture-layers.md
   - id: blocks.business_building_block
     term: Business Building Block (BBB)
     status: proposed

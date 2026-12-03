@@ -79,7 +79,7 @@ A collection of independent programs can easily become a collection of separate 
 
 Its responsibilities include:
 
-1. **Service discovery and integration:** stable contracts between applications and shared services.
+1. **Service discovery and integration:** published, versioned Interface Contracts (Chapter 09) between applications and shared services, with declared capability ownership, authorization, error behavior and compatibility requirements.
 2. **Identity context:** the current authenticated user, organization and session assurance level.
 3. **Authorization:** consistent checks at each data and operation boundary.
 4. **Application APIs:** versioned interfaces and SDKs for supported extensions.
@@ -100,7 +100,7 @@ Chapter 9 introduced three architectural layers, each with a service interface. 
 | **Application** | Implementation of functions and orchestration of selected components | File service, office integration, messaging, meeting coordination, application APIs |
 | **Infrastructure** | Compute, networking, storage, identity foundations, backup and operations | VM lifecycle, S3-compatible object operations, database access, network configuration |
 
-Each layer should expose contracts upward and hide implementation detail below. This limits the damage caused when a component must be replaced or an application requires a different storage engine.
+Each layer should expose documented contracts at its service boundaries and hide implementation detail below. Application APIs and adapters may conform to these contracts without becoming Business Building Blocks. A cross-context integration must translate domain meaning explicitly; a common interface format is not a shared Ubiquitous Language. This limits the damage caused when a component must be replaced or an application requires a different storage engine.
 
 A business application must not call Cloud Hypervisor's management interface merely to read a document. Likewise, an external extension must not obtain unrestricted RustFS or database credentials. Privileged infrastructure operations belong behind narrowly scoped internal services.
 

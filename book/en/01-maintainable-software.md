@@ -61,7 +61,7 @@ Maintainability cannot be added at the end of a project through more documentati
 For RustCloud, maintainable software should have:
 
 - **Clear module boundaries:** a change in one application should not unexpectedly alter another.
-- **Explicit contracts:** APIs, schemas, permissions, and compatibility requirements should be versioned. For RustCloud Business Building Blocks (Chapter 09), compatibility must preserve business meaning and authorization—not merely matching API shapes; ordinary libraries and adapters do not automatically qualify as business blocks.
+- **Explicit contracts:** APIs, schemas, permissions, and compatibility requirements should be versioned. A RustCloud **Interface Contract** (Chapter 09) records the meaning, owner, authorization requirements, failure behavior and evolution policy of a service boundary. For Business Building Blocks, compatibility must preserve business meaning and authorization—not merely matching API shapes; ordinary libraries and adapters do not automatically qualify as business blocks.
 - **Reproducible environments:** the same application can be built and tested from source in an isolated environment.
 - **Automated tests:** expected behavior is expressed as executable evidence.
 - **Controlled dependencies:** third-party projects are tracked for vulnerabilities, license obligations, and breaking releases.

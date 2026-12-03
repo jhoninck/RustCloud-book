@@ -39,7 +39,13 @@ This is a **foundational architectural requirement** of RustCloud, not a claim t
 - **The intelligent builder — LLM-driven agents:** agents can discover permitted capabilities, interpret context, propose actions, and invoke tools, but cannot create authoritative facts by generating event messages directly.
 - **The replaceable assemblies — application integrations:** Macro, ibisOffice, and other products are potential external capability providers connected through documented, authorized adapters, subject to technical feasibility and their own licensing terms.
 
-### Domain contracts are the stable interface
+### Domain contracts and RustCloud Interface Contracts
+
+A **RustCloud Interface Contract** is the versioned, documented agreement through which a capability is invoked or observed. It states the owning or participating Bounded Context, the meaning of operations and outcomes, typed request/response or event schemas, authorization and tenant requirements, failure and retry behavior, compatibility expectations, and the accountable owner. It is an architectural specification, **not** a new DDD tactical building block and not a promise that a particular transport or implementation is permanent.
+
+The three service boundaries expose different responsibilities: **Business Service** contracts express authorized business intentions and observable business outcomes; **Application Service** contracts expose or orchestrate use cases and integrations without redefining those intentions; **Infrastructure Service** contracts expose technical facilities without becoming the authority on business facts. A Business Building Block may publish several interface contracts. Conversely, an adapter or infrastructure component may implement a contract without itself being a Business Building Block.
+
+**Standardized interfaces do not imply one universal domain model.** RustCloud standardizes contract metadata, discoverability, versioning, security declarations and verification requirements; each Bounded Context owns its Ubiquitous Language, domain rules and event meanings. Across contexts, documented context mappings and translation or anti-corruption layers preserve those meanings. Contract evolution is allowed, but consumers must receive an explicit compatibility policy, migration path and tests; matching field names or JSON structures alone does not establish semantic compatibility.
 
 Each Business Building Block declares the Bounded Context or contexts in which it operates and uses the owning context’s Ubiquitous Language; it does not create a new domain model merely by being packaged separately. A context may contain several blocks, and a cross-context composition must document its mappings. A shared event envelope provides consistent metadata, while each context owns the meaning and evolution of its event payloads. Cross-context integrations use explicit translation or **anti-corruption layers**; they do not assume that two applications use words such as “document,” “workspace,” or “approval” identically.
 
@@ -91,7 +97,7 @@ Every conforming block should publish a **machine-readable manifest** and corres
 | --- | --- |
 | Identity | Block name, accountable owner, owning or participating bounded context(s), semantic version, lifecycle status |
 | Business semantics | Purpose, aggregates/entities, invariants, terminology |
-| Interfaces | Commands, queries, APIs, event schemas, compatibility rules |
+| Interfaces | Published Interface Contract identifiers and versions; commands, queries, APIs, event schemas, owning contexts, compatibility and deprecation/migration rules |
 | Security | Required scopes, resource policies, tenant boundaries, actor/delegation rules |
 | AI interoperability | Discoverable tools, input/output schemas, risk level, approval gates |
 | Operations | Dependencies, failure behavior, idempotency, observability, retention |

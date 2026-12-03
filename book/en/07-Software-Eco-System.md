@@ -88,7 +88,7 @@ The marketplace need not be limited to complete applications. It can contain sev
 | Test package | Independent regression suite | Reproducibility and defect-detection evidence |
 | Documentation/translation | Operator guide or localization | Technical and editorial review |
 
-A contribution must identify its upstream dependencies, license, author, maintainers, compatibility range, permissions and update policy. Code should be distributed through signed, reproducible releases rather than arbitrary unreviewed scripts executed on customer appliances.
+A contribution must identify its upstream dependencies, license, author, maintainers, compatibility range, permissions and update policy. Where it provides or consumes a RustCloud service boundary, its applicable **Interface Contract** versions, domain-context mapping, compatibility tests and migration requirements must also be declared (Chapter 09). This requirement does not make an integration connector a Business Building Block. Code should be distributed through signed, reproducible releases rather than arbitrary unreviewed scripts executed on customer appliances.
 
 ## 7.6. Prescribed quality requirements from the first contribution
 
