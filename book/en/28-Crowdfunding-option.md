@@ -192,11 +192,11 @@ No payment details, government identity documents, delivery addresses, customer 
 
 **Deterministic guardrails** must control externally visible promises, pricing, discounts, refunds, customer access, personal-data processing, published product claims and contractual commitments. Humans approve such decisions. The learning system may propose company-specific improvements, but cannot silently rewrite policies or use confidential customer data without a valid purpose and authorization.
 
-## Why This Is a Business Building Block, Not a Standalone Campaign Tool
+## Campaign Acquisition as a Candidate Business Building Block
 
 The crowdfunding acquisition model can be connected to the [Marketplace Business Model](27-Marketplace-leverage.md) for discovery and matching, the [Tender Preparation Model](25-tender-preparation.md) for formal B2B proposals, and the [BOBEX Specialization](26-BOBEX-specialization-of-tender-preparation.md) when marketplace leads become requests for quotations. These are **compositions and specialized uses of capabilities**, not an assertion that the crowdfunding context inherits tender preparation in every situation.
 
-A campaign-originated customer might become a qualified business lead, then request a tailored proposal, then accept installation services. Each context owns its own terminology and authoritative transitions. NATS carries the facts; DDD preserves their meaning; OIDC and guardrails authorize operations; AI helps explain and prepare work.
+A campaign-originated customer might become a qualified business lead, then request a tailored proposal, then accept installation services. Campaign acquisition qualifies as a Business Building Block only when its business responsibility, owning context, authoritative transitions, interfaces and governance are explicitly specified; a marketing page or campaign tool alone does not qualify. Each context owns its own terminology and authoritative transitions. NATS carries the facts; DDD preserves their meaning; OIDC and guardrails authorize operations; AI helps explain and prepare work.
 
 ## Risks and Commercial Validation
 

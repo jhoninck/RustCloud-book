@@ -197,7 +197,7 @@ Use feedback from partners to improve the offer and onboarding, with human-revie
 1. **Telecom-first:** the primary channel consists of telecom service providers and independent telecom shop owners; computer shops are not the target channel.
 2. **Wholesalers are optional:** equipment wholesalers support supply, stock and channel logistics, with distinct responsibilities.
 3. **DDD language:** partner terms and business-event meanings remain recognizable across all three layers.
-4. **Composable offers:** hardware, connectivity, applications, AI and support remain identifiable Business Building Blocks.
+4. **Composable offers:** hardware rental, connectivity, applications, AI and support remain identifiable commercial offer components. They are not automatically RustCloud Business Building Blocks; only separately governable business capabilities meeting Chapter 09’s domain and interface requirements carry that designation.
 5. **Human accountability:** authorization, sales commitments, certification and financial settlements are governed by deterministic services and authorized people, not autonomous LLM assertions.
 6. **Customer control:** each business customer retains the rights afforded by software licenses and the data governance required by applicable law.
 7. **Traceability:** partners, orders, device serials, activations, support actions and settlements have auditable provenance.

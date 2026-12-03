@@ -30,7 +30,7 @@ This is a **foundational architectural requirement** of RustCloud, not a claim t
 
 ### The LEGO roles
 
-- **The brick — a Business Building Block:** an independently defined business capability with an explicit bounded context, ownership, state, invariants, and versioned public contracts.
+- **The brick — a Business Building Block:** a separately governable business capability with a clear responsibility, accountable owner, and versioned public contracts. It operates within a declared Bounded Context, or explicitly identifies the contexts it integrates; a block is not necessarily a Bounded Context or a DDD Aggregate. Domain state and invariants remain owned by the appropriate domain model.
 - **The studs — commands, events, queries, and APIs:** standardized and documented ways to interact. A `ApproveContract` command requests a transition; a `ContractApproved` event reports a transition that actually occurred. Events are immutable facts, not instructions.
 - **The assembly instructions — business processes:** policies and workflows define valid compositions. Long-running processes may use orchestration or sagas, with explicit compensation and failure handling.
 - **The transmission system — NATS and JetStream:** optional implementation choices for routing and durably distributing messages. NATS subjects do not define business meaning; schemas and bounded contexts do.
@@ -41,7 +41,7 @@ This is a **foundational architectural requirement** of RustCloud, not a claim t
 
 ### Domain contracts are the stable interface
 
-Each business block defines its own ubiquitous language and bounded context. A shared event envelope provides consistent metadata, while each context owns the meaning and evolution of its event payloads. Cross-context integrations use explicit translation or **anti-corruption layers**; they do not assume that two applications use words such as “document,” “workspace,” or “approval” identically.
+Each Business Building Block declares the Bounded Context or contexts in which it operates and uses the owning context’s Ubiquitous Language; it does not create a new domain model merely by being packaged separately. A context may contain several blocks, and a cross-context composition must document its mappings. A shared event envelope provides consistent metadata, while each context owns the meaning and evolution of its event payloads. Cross-context integrations use explicit translation or **anti-corruption layers**; they do not assume that two applications use words such as “document,” “workspace,” or “approval” identically.
 
 The distinction between commands and events is mandatory:
 
@@ -89,7 +89,7 @@ Every conforming block should publish a **machine-readable manifest** and corres
 
 | Contract area | Required declaration |
 | --- | --- |
-| Identity | Block name, owner, bounded context, semantic version, lifecycle status |
+| Identity | Block name, accountable owner, owning or participating bounded context(s), semantic version, lifecycle status |
 | Business semantics | Purpose, aggregates/entities, invariants, terminology |
 | Interfaces | Commands, queries, APIs, event schemas, compatibility rules |
 | Security | Required scopes, resource policies, tenant boundaries, actor/delegation rules |

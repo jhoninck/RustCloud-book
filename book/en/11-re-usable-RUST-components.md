@@ -51,7 +51,7 @@ This is where document editing, mail, tasks, CRM, search, workflow automation an
 
 Storage, databases, virtualization and deployment services belong here. Their APIs should make capabilities available without leaking implementation choices into every business workflow.
 
-**A component belongs in the architecture because it satisfies a defined responsibility—not because it has an attractive GitHub page or is written in Rust.**
+**A component belongs in the architecture because it satisfies a defined responsibility—not because it has an attractive GitHub page or is written in Rust.** An application, library, infrastructure service, or integration adapter is not automatically a **Business Building Block (BBB)**. Chapter 09 reserves that designation for a separately governable business capability with declared domain semantics and standardized interfaces; the implementation may reuse such components without turning them into independent domain models.
 
 ## 11.4 A first catalog of candidates
 

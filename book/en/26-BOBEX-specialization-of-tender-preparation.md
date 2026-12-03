@@ -146,7 +146,7 @@ Learning should be **tenant-isolated, auditable, reviewable, reversible, and bas
 
 ## 9. LEGO Block and Licensing Boundaries
 
-The BOBEX integration is a replaceable RustCloud Business Building Block with an explicit manifest covering its domain contracts, adapters, events, permissions, dependencies, source-provenance rules, and licensing metadata.
+The BOBEX specialization can be delivered through a replaceable RustCloud Business Building Block where it owns a clearly defined business capability and declares the relevant domain context, contracts, events, permissions, dependencies, provenance, and licensing metadata in its manifest. The BOBEX API adapter alone is an integration component, not automatically a separate Business Building Block or Bounded Context; it translates external marketplace data into the owning domain model.
 
 Communication through an API or NATS boundary does not by itself prove legal independence for licensing purposes. Third-party code, platform terms, redistribution rights, trademark issues, and potential copyleft obligations require separate review under [Appendix X001](x001-appendix.md).
 

@@ -146,8 +146,17 @@ terms:
     term: Business Building Block (BBB)
     status: proposed
     context: Business Blocks
-    definition: Independently managed business capability with explicit domain contracts and integration obligations.
-    source: x001-appendix.md
+    definition: >-
+      RustCloud's separately governable business capability with a clear purpose,
+      accountable owner and versioned public contracts for domain commands,
+      queries, events, authorization and operations. It declares the Bounded
+      Context or contexts whose domain meaning it uses, and explicit mappings
+      wherever it crosses contexts. A Business Building Block is not by
+      definition a DDD Bounded Context, Aggregate, technical adapter, Rust
+      library, infrastructure component or commercial offer item. Its
+      replaceability depends on semantic, security, migration and operational
+      compatibility, not just matching API signatures.
+    source: 09-Architecture-layers.md
   - id: blocks.business_block_manifest
     term: Business Block Manifest
     status: proposed

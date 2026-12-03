@@ -68,7 +68,7 @@ A **listing is not necessarily a tender**, a **match is not a bid decision**, an
 
 ## 4. LEGO blocks and responsibilities
 
-| Business Building Block | Owns | Does not own |
+| Logical capability or supporting integration | Owns | Does not own |
 | --- | --- | --- |
 | Participant & Organization | Identity links, organizational membership, verification status | Arbitrary access to other tenants |
 | Listing & Discovery | Listings, visibility, revisions, availability | Acceptance of legal commitments |
@@ -81,7 +81,7 @@ A **listing is not necessarily a tender**, a **match is not a bid decision**, an
 | Research Connectors | Permitted retrieval, provenance, source revisions | Policy bypass or fabricated evidence |
 | AI Assistant & Learning | Recommendations, drafts, feedback-driven suggestions | Binding approvals, policy changes, unauthorized actions |
 
-These are **logical boundaries**, not a mandated number of servers, databases, screens, or processes. A small installation may combine them while retaining clear business meaning and ownership.
+These are **logical boundaries**, not a mandated number of servers, databases, screens, or processes. A small installation may combine them while retaining clear business meaning and ownership. Domain capabilities are candidates for Business Building Blocks when they meet the Chapter 09 contracts; research connectors and AI integration components are supporting adapters or application services unless they independently satisfy those business-capability criteria.
 
 ## 5. Business events: established facts, not instructions
 
