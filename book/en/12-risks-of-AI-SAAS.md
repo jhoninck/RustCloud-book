@@ -102,7 +102,7 @@ This does **not** mean all AI compute is scarce everywhere, or that each busines
 | Routine inference | Repeated business tasks and predictable latency needs | Primary local-AI target |
 | Very large or exceptional tasks | May exceed local memory or performance | Optional external compute with approval |
 
-**RustCloud design implication:** reserve predictable local capacity for the tasks on which daily operations depend, and treat external compute as a deliberate extension rather than the only execution environment.
+**RustCloud design implication:** reserve predictable local capacity for the tasks on which daily operations depend, and treat external compute as a deliberate extension rather than the only execution environment. Local AI is local *inference and governed processing*, not a claim that the appliance trains foundation models. RAG retrieves authorized evidence at request time; fine-tuning changes model parameters and requires a separately approved data and licensing assessment. Optional external inference must be visible to the customer and subject to applicable transfer, processor, confidentiality and authorization controls (Chapters 21 and X002).
 
 ## 12.5 Centralization Risk: More Than a Question of Market Share
 

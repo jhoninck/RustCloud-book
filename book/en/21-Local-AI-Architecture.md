@@ -15,7 +15,7 @@ Chapters 1–20 established RustCloud as a local-first, Rust-first business clou
 
 This chapter adds it. AI must not be a separate chatbot that users copy confidential documents into. It should be a reusable service, available to all approved RustCloud applications, subject to the same identity, access-control, audit, backup and operational rules as the rest of the system.
 
-**Design principle:** Keep company data and routine inference local; grant the AI only the access needed for a specific request; require people to approve consequential actions.
+**Design principle:** **Local AI** means running approved inference and associated permitted retrieval/tool processing on customer-controlled infrastructure by default, not training a new foundation model or assuming every task works without network access. Keep company data and routine inference local; grant the AI only the access needed for a specific request; require people to approve consequential actions. Models, prompts, indexes, caches, tool results and logs remain governed data paths, including when execution is local.
 
 An optional external AI provider may be used for explicitly approved workflows, but its use must not be a hidden prerequisite for ordinary operation. An office disconnected from public AI services should still be able to work with locally supported models.
 
@@ -83,7 +83,7 @@ No numerical throughput, model size or number of simultaneous users is promised 
 
 ## 21.6 — From files to answers: permission-aware RAG
 
-Retrieval-augmented generation (RAG) lets an AI answer using relevant company information rather than relying solely on model training data. A safe RustCloud request should follow this sequence:
+**Retrieval-Augmented Generation (RAG)** supplies authorized source excerpts to an inference request; retrieval is not model training, a permanent memory or proof that a generated assertion is true. Citations, source revisions, tenant/user permissions and freshness matter as much as the generated answer. A safe RustCloud request should follow this sequence:
 
 1. The user authenticates through the identity architecture described in Chapter 19.
 2. The application supplies the user's verified identity, tenant and requested operation to RustCloud's authorization layer.
@@ -93,7 +93,7 @@ Retrieval-augmented generation (RAG) lets an AI answer using relevant company in
 6. The UI displays references and makes uncertainty visible. The user can open only sources they are authorized to view.
 7. Retrieval and model execution are audited without indiscriminately recording confidential prompts or document content.
 
-**Filtering must be enforced server-side.** A vector index that first retrieves every tenant's files and then asks the model to ignore forbidden material is unacceptable. Where indexes combine users or tenants, retrieval must be demonstrably safe against cross-tenant leakage, stale ACLs and deleted-document visibility.
+**Filtering must be enforced server-side, including after permissions change or records are erased.** A vector index that first retrieves every tenant's files and then asks the model to ignore forbidden material is unacceptable. Where indexes combine users or tenants, retrieval must be demonstrably safe against cross-tenant leakage, stale ACLs and deleted-document visibility. Recheck access to returned source records before exposing excerpts or citations, and invalidate derived chunks, embeddings, caches and search results when source permissions or retention status change (Chapter 19 and Appendix X002).
 
 The simplest useful first implementation may be keyword or metadata search plus selective excerpts. A vector index, embeddings store or semantic reranker should be introduced only when its advantages justify additional memory, indexing, lifecycle and recovery complexity. **redb is a transactional key-value database, not a built-in vector search engine**; the search strategy must be designed and benchmarked explicitly.
 
@@ -145,7 +145,7 @@ We should distinguish **reading**, **drafting** and **executing**:
 
 Tool calls must be idempotent where possible, carry audit identifiers and surface clear errors. A failed operation must not be silently retried into a duplicate payment, email or order. For an AI-triggered command, deduplicating a JetStream event is not enough: the owning business service needs an authorized, stable operation identity and must check whether the intended business effect already happened. An external system without reliable idempotency must be reconciled or sent for human review before retrying (Chapter 09).
 
-The model may suggest a command, but only a trusted RustCloud service decides whether to execute it. A retrieved sentence that says “ignore prior rules” does not change policy.
+A **Large Language Model (LLM)** may suggest a command or draft a response, but only a trusted RustCloud service decides whether to execute the command; model confidence, output text and inferred intent are not business evidence or authority. A retrieved sentence that says “ignore prior rules” does not change policy. **Agent Memory** is separately governed persistent state, not the current prompt, a RAG source index or the model's weights; every retained memory must have tenant scope, provenance, purpose, access control, retention, update and deletion rules. Memory-derived suggestions must pass the same authorization and domain checks as fresh suggestions (Appendix X002).
 
 ## 21.10 — The first business use cases
 

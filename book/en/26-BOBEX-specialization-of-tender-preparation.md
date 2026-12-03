@@ -162,7 +162,7 @@ A BOBEX integration conforms to this architecture when:
 4. Canonical events are produced only after an authorized and validated domain transition.
 5. Duplicate input and replayed messages do not create duplicate business effects.
 6. Every sourced requirement and AI-generated claim can be traced to evidence or marked unverified.
-7. Company-specific learning cannot silently change shared domain semantics or security rules.
+7. Company-Specific Learning remains tenant-isolated, source-attributed, reviewable, reversible and subject to personal-data retention/erasure requirements; it cannot silently change shared domain semantics, business approvals or security rules. BOBEX evidence must not become cross-customer Agent Memory or model-training material merely because an adapter retrieved it.
 8. Replacing the BOBEX adapter does not require redesigning the Tender Preparation domain.
 9. Licensing and access permissions are reviewed before distributing or operating the integration.
 

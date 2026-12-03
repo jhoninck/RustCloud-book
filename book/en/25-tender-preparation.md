@@ -175,7 +175,7 @@ RustCloud should become **better at tender preparation for each company**, witho
 | Submission failures | Better reminders and preflight checks | Human-reviewed change to workflow or policy |
 | Win/loss feedback | Improve suggestions and evidence selection | Avoid mistaking outcome correlation for causation |
 
-Learning should begin with **tenant-isolated memory, retrieval indexes, approved templates and workflow preferences**, not unrestricted training on every document. Store feedback with origin, permission, timestamp, owner and effective version. Separate *observed practice* from *approved policy*. Proposed updates to a company's workflow, evidence catalog or AI instructions should be reviewable, reversible, exportable and testable.
+Learning should begin with **tenant-isolated, provenance-tracked Agent Memory**, permission-aware retrieval indexes, approved templates and workflow preferences, not unrestricted training on every document. Memory and RAG indexes have different purposes: memory retains authorized agent state and learned preferences, while RAG retrieves governed source information for a particular request; neither silently changes domain rules. Store feedback with origin, permission, timestamp, owner and effective version. Separate *observed practice* from *approved policy*. Proposed updates to a company's workflow, evidence catalog or AI instructions should be reviewable, reversible, exportable and testable.
 
 A company might prefer one-page proposals, another detailed compliance matrices, and a third a prescribed tender template. All three share the same foundational business messages while their assembly of LEGO blocks differs.
 

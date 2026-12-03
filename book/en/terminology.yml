@@ -448,31 +448,61 @@ terms:
     term: Local AI
     status: proposed
     context: AI
-    definition: AI processing on customer-controlled infrastructure where deployment requirements permit.
-    source: x002-appendix.md
+    definition: >-
+      Inference and related permitted AI processing on customer-controlled
+      infrastructure by default, using approved models, retrieval and tool
+      gateways under tenant/user authorization. Local execution does not imply
+      offline-only operation, foundation-model training, automatic privacy
+      compliance or unrestricted access to prompts, indexes and logs. Optional
+      external inference is an explicitly governed integration.
+    source: 21-Local-AI-Architecture.md
   - id: ai.llm
     term: Large Language Model (LLM)
     status: proposed
     context: AI
-    definition: Model used to assist analysis, drafting and reasoning; it does not independently approve binding business decisions.
-    source: 25-tender-preparation.md
+    definition: >-
+      Language-generating model used to analyze, summarize, classify and draft
+      from prompts and permitted context. Its output, confidence and requested
+      tool calls are proposals rather than authoritative business facts,
+      permissions or verified evidence. Authenticated services apply access,
+      policy, source verification and domain approval before external effects.
+      Model inference is distinct from training or fine-tuning.
+    source: 21-Local-AI-Architecture.md
   - id: ai.rag
     term: Retrieval-Augmented Generation (RAG)
     status: proposed
     context: AI
-    definition: AI generation grounded in retrieved, governed source material rather than assumed knowledge or unrestricted model training.
-    source: x002-appendix.md
+    definition: >-
+      Inference that retrieves relevant, authorized and attributable source
+      material for a specific request and supplies it to a generation model.
+      RAG is not model training, a verification guarantee or agent memory.
+      Retrieval and citation access must respect current tenant, user, resource,
+      retention and erasure constraints; derived chunks, embeddings, indexes
+      and caches require lifecycle management.
+    source: 21-Local-AI-Architecture.md
   - id: ai.agent_memory
     term: Agent Memory
     status: proposed
     context: AI
-    definition: Governed persistent information used by agents, requiring provenance, retention and deletion controls where personal data is involved.
-    source: x002-appendix.md
+    definition: >-
+      Explicitly retained agent state, facts or preferences beyond a single
+      interaction, under a defined purpose, tenant and access scope. Entries
+      require provenance, owner, verification status, modification history,
+      retention and correction/erasure behavior. It is not interchangeable
+      with RAG source retrieval, ephemeral prompt context or model weights,
+      and cannot independently establish policy or business authority.
+    source: 21-Local-AI-Architecture.md
   - id: ai.company_specific_learning
     term: Company-Specific Learning
     status: proposed
     context: AI
-    definition: Tenant-isolated improvement from reviewed feedback, templates and workflow preferences rather than silent cross-company model training.
+    definition: >-
+      Tenant-scoped improvement to workflows, records, templates, matching
+      preferences or reusable evidence from permitted, attributable feedback
+      and verified outcomes. Changes are proposed, reviewed, versioned and
+      reversible; observed habits do not automatically become approved policy
+      or shared domain semantics. Learning does not imply model fine-tuning,
+      cross-tenant data reuse or permanent retention of personal profiles.
     source: 25-tender-preparation.md
   - id: tender.tender_opportunity
     term: Tender Opportunity

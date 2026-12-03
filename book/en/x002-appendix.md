@@ -128,7 +128,7 @@ RustCloud must separate four different data locations:
 | --- | --- | --- |
 | Conversation history / prompts / tool results | Delete authorized records, logs and copies | Check telemetry, traces, processors and retention |
 | RAG source documents, chunks, indexes and embeddings | Delete source and all derived retrieval records; rebuild affected indexes | Embeddings and metadata can also be personal data |
-| Agent memory and company-specific learned preferences | Remove personal memories and invalidate derived profiles | Keep lineage so dependent records can be found |
+| Agent Memory and Company-Specific Learning records | Remove or correct personal memories, derived profiles and preferences under the applicable lawful erasure/retention decision | Keep tenant scope, source lineage and downstream dependency references so edits, caches, projections and copies can be found; do not treat model weights as ordinary deletable memory |
 | Model weights, fine-tunes and adapters | Avoid personal-data training by default; assess retraining, verified unlearning or model retirement when necessary | Ordinary database deletion cannot guarantee forgetting from weights |
 
 **Mandatory rule X002-002:** Personal or confidential customer data MUST NOT be used for foundation-model training or fine-tuning by default. Local model execution does not automatically mean prompts, logs or embeddings are private unless the entire data path has been verified.
