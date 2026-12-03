@@ -44,7 +44,7 @@ Chapter 9 separated business, application and infrastructure concerns, each with
 | **Application** | Expose narrowly scoped tools and data retrieval operations | `search_accessible_documents`, `draft_quotation`, `propose_calendar_event` |
 | **Infrastructure** | Run models, allocate resources, isolate workloads, store encrypted artifacts and recover services | Model runtime in an isolated VM, RustFS-backed model artifacts and recovery checkpoints |
 
-An AI response is not a business authorization. Neither a system prompt nor the model's own confidence can grant permission to access another customer's data, send mail, change accounting records or execute infrastructure commands.
+An AI response is not a business authorization. Neither a system prompt nor the model's own confidence can grant permission to access another customer's data, send mail, change accounting records or execute infrastructure commands. The trusted tool gateway must validate the authenticated caller, permitted delegation, tenant, specific resource and action, then enforce policy before retrieval or execution; domain commands still require the owning model's validation. Retrieved text, model output and a CloudEvents `tenantid` value cannot confer authority (Chapters 09 and 19).
 
 ## 21.4 — The application-facing AI service
 

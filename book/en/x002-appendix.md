@@ -34,7 +34,7 @@ An OIDC identity asserts who is authenticated; it does not, by itself, prove the
 1. Verify the requester's identity and authority with proportionate methods, minimizing identity-document collection.
 2. Record controller/processor responsibility per deployment and integration. Infochain may be a vendor, processor, or neither for particular data, depending on actual access and contractual roles.
 3. Evaluate Article 17 grounds and exceptions, retention schedules, and potential rights of other persons; allow human review of disputed cases.
-4. Check tenant boundaries and attribute-based or policy-based authorization for all commands.
+4. Verify the requesting principal, tenant membership, affected data owner, delegated authority and object-level scope using trusted records; enforce policy at each erasure command and downstream access boundary. A user-supplied tenant ID or event-envelope `tenantid` is not proof of permission to erase another tenant's records.
 5. Enforce processing restrictions while a request is assessed where required, and communicate outcomes within applicable GDPR deadlines.
 6. Notify relevant recipients or processors as required under Articles 17 and 19, with evidence of attempts, failures and exceptions.
 

@@ -70,7 +70,7 @@ A valid token identifies a principal. **It does not automatically authorize acce
 
 **OpenID Connect (OIDC)** is RustCloud's preferred standard for interactive user authentication. It provides an identity layer on top of OAuth 2.0 and enables applications to verify who authenticated [2]. This is a strategic choice, not a convenience: OIDC lets RustCloud accept a self-hosted provider today and an enterprise provider tomorrow without rewriting each application.
 
-**OAuth 2.0** primarily addresses delegated authorization and token issuance; **OIDC** supplies standardized user authentication and ID tokens. Neither should be used as a substitute for application authorization checks.
+**OAuth 2.0** provides a framework for delegated access to protected resources; **OIDC** layers user authentication and ID-token claims on top. An **ID token is intended for the OIDC client to verify authentication, not as a bearer token for arbitrary business APIs**. A valid access token establishes an allowed token audience and scope as applicable, but resource, tenant, action, delegation and business-rule checks remain RustCloud responsibilities. Neither protocol substitutes for application authorization.
 
 Required implementation practices include:
 
@@ -214,14 +214,14 @@ This is a **logical design**, not a requirement that every box be a different VM
 
 ### 19.8.1 Division of responsibility
 
-- **Identity provider:** authenticates principals and issues appropriately scoped identity tokens.
-- **RustCloud identity adapter:** validates tokens and maps approved `(issuer, subject)` pairs to internal principals.
-- **Application authorization:** makes decisions based on resource, tenant, action, roles and policies.
+- **Identity provider:** authenticates principals and issues OIDC identity tokens and/or OAuth access tokens according to their respective purposes.
+- **RustCloud identity adapter:** validates issuer, intended audience, token lifetime and applicable claims, and maps approved `(issuer, subject)` pairs to internal principals.
+- **Application authorization and enforcement:** evaluate the verified principal, tenant membership, resource, action and applicable policy at each protected boundary; the owning domain additionally enforces business invariants and required approvals.
 - **redb:** stores RustCloud-owned application metadata and policy references, not a replacement copy of the IdP's credential database.
 - **RustFS:** stores protected business objects and encrypted recovery artifacts; object access is mediated by authorization.
 - **RustCloud operations:** controls provisioning, audit export, configuration validation, backup schedules and restore drills.
 
-**Multi-tenancy is a security boundary.** A principal from company A must not access company B's records even if both share a physical appliance or identity provider. The tenant context must be verified, not trusted from a user-controlled request field.
+**Multi-tenancy is a security boundary.** A principal from company A must not access company B's records even if both share a physical appliance, identity provider, event stream or AI service. Resolve tenant membership and resource ownership from trusted records, never from a user-controlled request field or a message header alone. Apply the same tenant checks to database queries, object-storage references, search/RAG indexes, cached results, event consumers, backups and delegated agents. Shared infrastructure does not imply shared business authority; legitimate cross-tenant sharing needs an explicit, limited and auditable grant.
 
 ## 19.9 Authorization: RBAC first, conditions where necessary
 
@@ -237,7 +237,7 @@ RustCloud should therefore support:
 - A deny-by-default rule when mappings or required claims are missing.
 - A clear explanation for administrative review: who granted access, under what policy and when.
 
-The IdP tells us who is authenticated; **the RustCloud application remains accountable for what that identity may do**.
+The IdP tells us who is authenticated; **the RustCloud application enforces access policy, while the owning business domain remains authoritative for business permissions, required approvals and invariants**. A role, group claim or OAuth scope may inform a policy decision but never bypasses resource-level checks. Policy decisions and enforcement should be explainable, auditable and deny by default when essential inputs are unavailable.
 
 ## 19.10 Machines, AI agents and marketplace extensions
 

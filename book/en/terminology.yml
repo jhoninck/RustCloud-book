@@ -399,27 +399,51 @@ terms:
     term: OpenID Connect (OIDC)
     status: proposed
     context: Identity and Security
-    definition: Authentication identity mechanism; it does not itself grant business-specific authorization.
-    source: x002-appendix.md
+    definition: >-
+      OpenID Connect identity layer on OAuth 2.0 for authenticating end users and
+      conveying verified claims to an OIDC client. Its ID token is not an
+      arbitrary API access token or a grant of business authorization. RustCloud
+      validates issuer, audience and session context, maps a stable principal,
+      and separately enforces tenant, resource, action and domain permissions.
+    source: 19-Identity-and-Access-Management.md
     preserve: true
   - id: security.authorization
     term: Authorization
     status: established
     context: Identity and Security
-    definition: Verification that a particular actor is permitted to perform a given action on a resource within a tenant and business context.
-    source: x002-appendix.md
+    definition: >-
+      Trusted decision and enforcement that a verified human, service or
+      delegated agent may perform a specified action on a particular resource
+      within a verified tenant and business context. OIDC authentication,
+      identity claims and OAuth scopes alone are not blanket permission.
+      Application boundaries enforce access policy, while the owning domain
+      validates business authority, approvals and invariants. Missing or
+      ambiguous grants deny access.
+    source: 19-Identity-and-Access-Management.md
   - id: security.policy_guardrail
     term: Policy Guardrail
     status: proposed
     context: Identity and Security
-    definition: Enforceable rule limiting permitted actions, data access, approvals and agent execution.
-    source: x002-appendix.md
+    definition: >-
+      Deterministic, reviewable constraint on permitted access, tenant scope,
+      delegated actions, tool execution, commercial decisions, data handling
+      or required human approval. Trusted enforcement points apply policy
+      decisions to API, business-command, retrieval and agent-tool boundaries;
+      an LLM prompt or recommendation is not an authorization mechanism.
+      Domain invariants remain the responsibility of the owning model.
+    source: 09-Architecture-layers.md
   - id: security.tenant_isolation
     term: Tenant Isolation
     status: proposed
     context: Identity and Security
-    definition: Prevents customer data and operations from crossing organizational boundaries without permission.
-    source: 25-tender-preparation.md
+    definition: >-
+      Enforced separation of customer-scoped identities, resources, events,
+      storage, search and AI retrieval, operations and recoveries. Tenant
+      membership and resource ownership are resolved from trusted records,
+      not an untrusted request parameter or event header. Explicit, auditable
+      cross-tenant grants may permit narrowly scoped sharing; common hardware
+      or identity infrastructure never implies shared business authority.
+    source: 19-Identity-and-Access-Management.md
   - id: ai.local_ai
     term: Local AI
     status: proposed

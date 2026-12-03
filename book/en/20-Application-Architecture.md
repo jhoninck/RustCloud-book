@@ -112,7 +112,7 @@ RustCloud should use **OpenID Connect (OIDC)** for application login where appro
 
 Zero Trust means that being connected to the office network does not automatically make a person, device or process trustworthy. Every sensitive request needs an authenticated identity, an authorization decision, suitable transport protection and an auditable outcome. Access is granted minimally and can be revoked.
 
-Identity-provider tokens are not blanket permission to read files. RustCloud's application services must evaluate tenant boundaries, ownership, explicit sharing grants and resource-specific rules. Machine-to-machine accounts require equally constrained permissions and credential rotation.
+Identity-provider tokens are not blanket permission to read files. OIDC ID tokens authenticate the client session, not arbitrary business API operations; any API access token must be validated for its intended audience and applicable scope, followed by RustCloud resource-level authorization. Application services must resolve trusted tenant membership, ownership, explicit sharing grants and resource-specific rules independently of client-provided tenant IDs. The owning domain still validates business permissions and invariants. Machine-to-machine accounts and delegated AI calls require equally constrained permissions, explicit delegation and credential rotation (Chapters 09 and 19).
 
 An appliance should have an administrative recovery process that is protected against abuse and does not silently bypass ordinary access controls.
 

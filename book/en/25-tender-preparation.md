@@ -191,7 +191,7 @@ A company might prefer one-page proposals, another detailed compliance matrices,
 | **Policy guardrails** | Enforce data handling, required review, permitted tools, commercial limits and submission authority |
 | **Audit and provenance** | Explain who changed what, which sources supported it, and which versions were approved/submitted |
 
-OIDC establishes identity, **not** authorization by itself. A separate policy-enforcement component evaluates commands; a natural-language LLM answer is not an authorization decision. A capable integration with an office editor or workspace application does not transfer business authority to that editor. External LEGO blocks may have separate licenses and must be integrated in accordance with Appendix X001.
+OIDC authenticates interactive users, **not** authorization by itself; workload/API credentials must likewise be validated for their intended audience and scope. Trusted policy enforcement evaluates actor, verified tenant, specific tender, permitted operation and delegation before commands or AI tools run. The owning Tender domain independently enforces bid/no-bid, pricing, approval and submission invariants. A natural-language LLM answer, client-supplied tenant ID, or office-editor session is not an authorization decision. External LEGO blocks may have separate licenses and must be integrated in accordance with Appendix X001.
 
 ### A concrete minimal implementation (not an ERP rollout)
 
