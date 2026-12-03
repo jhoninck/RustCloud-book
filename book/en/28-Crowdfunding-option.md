@@ -243,7 +243,7 @@ This chapter proposes **reward-based crowdfunding for evaluation and rental pilo
 
 - Kickstarter, *Setting Your Campaign Goal*: <https://updates.kickstarter.com/kickstarter-lessons/setting-your-campaign-goal/>
 - Kickstarter, *From Funded to Delivered*: <https://updates.kickstarter.com/from-funded-to-delivered-a-creators-guide-to-fulfillment/>
-- European Commission, *Crowdfunding policy*: <https://finance.ec.europa.eu/financial-markets/financial-markets-policy/crowdfunding_en>
+- European Commission, *Crowdfunding policy*: <https://finance.ec.europa.eu/financial-markets/financial-markets-policy/securities-markets/crowdfunding_en>
 - EU Regulation 2020/1503: <https://eur-lex.europa.eu/eli/reg/2020/1503/oj/eng>
 
 ## Mandatory Architecture and Commercial Rule
