@@ -22,11 +22,11 @@ Maintain corresponding files and chapter numbers:
 
 ```text
 RustCloud-book/
-├── translation.md                      # This policy
 ├── book/
 │   ├── en/                             # Canonical English edition
 │   │   ├── 00-00-Contents.md           # Canonical navigation index
 │   │   ├── 09-Architecture-layers.md
+│   │   ├── translation.md              # Canonical editorial translation policy
 │   │   ├── 25-tender-preparation.md
 │   │   ├── ...
 │   │   └── images/
@@ -148,7 +148,7 @@ Any translated passage containing **must**, **shall**, **may**, **prohibited**, 
 
 ## 7. Copyable ChatGPT translation prompt
 
-> Translate the following **approved RustCloud Book chapter** from English to **[Dutch (Belgium) / French (Belgium)]**. English is the canonical source. Preserve all business meanings, DDD bounded-context distinctions, normative obligations, chapter numbers, Markdown structure, tables, citations, disclaimers, image references, and license language. Keep code, Rust identifiers, domain-event names, NATS subjects, JSON keys, paths, URLs, product names, and technical contracts unchanged. Translate natural-language prose and captions accurately for Belgian SMEs and technical readers. Use the approved RustCloud terminology in `translation.md`. Do not invent, delete, soften, strengthen, or silently correct facts or promises. Return the **complete translated Markdown** first; put any ambiguities or possible source errors in a separate review note outside the manuscript. English source path: **[path]**. Source commit SHA: **[SHA]**. Approved English chapter follows: **[paste complete chapter]**.
+> Translate the following **approved RustCloud Book chapter** from English to **[Dutch (Belgium) / French (Belgium)]**. English is the canonical source. Preserve all business meanings, DDD bounded-context distinctions, normative obligations, chapter numbers, Markdown structure, tables, citations, disclaimers, image references, and license language. Keep code, Rust identifiers, domain-event names, NATS subjects, JSON keys, paths, URLs, product names, and technical contracts unchanged. Translate natural-language prose and captions accurately for Belgian SMEs and technical readers. Use the approved RustCloud terminology in `book/en/terminology.yml` and the translation guidance in `book/en/translation.md`. Do not invent, delete, soften, strengthen, or silently correct facts or promises. Return the **complete translated Markdown** first; put any ambiguities or possible source errors in a separate review note outside the manuscript. English source path: **[path]**. Source commit SHA: **[SHA]**. Approved English chapter follows: **[paste complete chapter]**.
 
 ## 8. Required editorial checklist
 

@@ -1,8 +1,8 @@
-# BOBEX Integration — Specialization of Tender Preparation
+# Chapter 26 — BOBEX Integration: Marketplace Source Mapping and Tender Preparation
 
 > **RustCloud Book — Chapter 26 architectural clarification**  
 > **Parent capability:** [Chapter 25 — Tender Preparation](25-tender-preparation.md)  
-> **Specialization:** this chapter defines the BOBEX adapter and mappings for the generic Tender Preparation capability.  
+> **Integration scope:** this chapter defines BOBEX-specific adapters and explicit mappings into the independent Marketplace and Tender Preparation capabilities as applicable.  
 > **Status:** Proposed architectural mapping; BOBEX source fields, actual supported interfaces and any externally observable statuses require verification against the applicable account and current provider documentation. No BOBEX API or event feed is assumed.
 
 ## 1. Purpose
@@ -14,20 +14,20 @@ Chapter 25 defines the reusable business concepts, commands, events, workflow st
 **Dependency direction:** the BOBEX adapter translates into the separately governed Tender Preparation and Marketplace contracts where applicable. Neither generic context depends on BOBEX. The BOBEX adapter does not merge the two contexts or transfer their business authority to the source platform.
 
 ```text
-Chapter 25 — Tender Preparation
-  Canonical business language, contracts and workflows
-                        |
-                 specializes into
-                        v
-Chapter 26 — BOBEX Integration
-  Source-qualified BOBEX adapter, mappings and extensions
-  (can also use Chapter 27 Marketplace contracts)
+          Chapter 26 — BOBEX source adapter
+                     |
+          explicit context mappings
+               /           \
+              v             v
+Chapter 25 — Tender     Chapter 27 — Business
+Preparation (if the     Marketplace (if the
+Tender context         Marketplace context
+accepts the request)   accepts the request)
 
-Other integrations use the same parent capability:
-  Public procurement | Email | Industry portals | CRM
+Other sources may connect to either context under their own contracts.
 ```
 
-In this document, *inheritance* means **reuse and specialization of domain contracts**, not necessarily object-oriented class inheritance.
+Here *reuse* means explicit mapping to a context’s governed contracts, not object-oriented inheritance or a dependency between the Tender and Marketplace domain models.
 
 ## 2. Mandatory Architecture Rule — Generic Domain First
 
@@ -35,9 +35,9 @@ In this document, *inheritance* means **reuse and specialization of domain contr
 
 This rule applies across the **Business, Application, and Infrastructure Layers**. DDD's Ubiquitous Language keeps the same business action recognizable to business users, developers, integrations, and AI agents. Where BOBEX uses different words, an explicit mapping translates them into the owning Tender Preparation context's vocabulary; that vocabulary is not a global standard for unrelated Bounded Contexts.
 
-## 3. What Is Inherited and What Is Specialized?
+## 3. What Is Reused and What Is Source-Specific?
 
-| Concern | Chapter 25: inherited foundation | Chapter 26: BOBEX specialization |
+| Concern | Chapter 25: Tender contract, when applicable | Chapter 26: BOBEX source mapping |
 |---|---|---|
 | Business vocabulary | Opportunity, requirement, bid decision, proposal, submission, outcome | Translate BOBEX-specific terminology through an anti-corruption layer |
 | Commands | Request discovery, qualification, research, drafting, approval and submission | Implement supported BOBEX-related commands with source-specific validation |
@@ -50,9 +50,9 @@ This rule applies across the **Business, Application, and Infrastructure Layers*
 
 ## 4. Business Event Messages
 
-### 4.1 Canonical events originate in the parent domain
+### 4.1 Canonical Tender events originate in their owning context
 
-Illustrative Chapter 25 event names are shown below. **These are proposed examples, not claims about the existing event list in Chapter 26.** Their final spellings must match the canonical names adopted in Chapter 25.
+Illustrative Chapter 25 event names are shown below. **These are proposed Tender-context examples, not claims about BOBEX platform event names or a deployed event feed.** Their final spellings must match the published contracts adopted in Chapter 25.
 
 | Canonical event | Business meaning | Possible BOBEX trigger (to verify) |
 |---|---|---|

@@ -1,6 +1,4 @@
----
-
-## Tender Preparation as a Self-Learning Business Application
+# Chapter 25 — Tender Preparation as a Self-Learning Business Application
 
 > **Status:** proposed RustCloud architecture and product requirements; not an assertion of implemented features.
 >

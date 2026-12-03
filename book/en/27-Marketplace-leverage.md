@@ -10,11 +10,11 @@
 
 A marketplace is more than a catalog of listings. It coordinates **business opportunities among multiple independent participants**, from discovery and matching through offers, acceptance, delivery, feedback, and possible disputes. RustCloud should provide these capabilities as **reusable LEGO Business Building Blocks**, governed by a shared DDD vocabulary, business-event contracts, identity, authorization, and company-specific learning.
 
-This chapter **extends the generic Tender Preparation capability of Chapter 25** to marketplace participation. It does not replace that model and must not redefine its commands or events. Marketplace-specific concepts are introduced only where they carry a genuinely different business meaning. The result must remain readable by business stakeholders without a coding background.
+This chapter defines a **separate Business Marketplace bounded context**, which may coordinate with the generic Tender Preparation capability of Chapter 25 when a particular opportunity actually enters a tender workflow. It does not inherit the Tender domain model or redefine that context’s commands or events. Marketplace-specific concepts have their own business meaning and accountable owners. The result must remain readable by business stakeholders without a coding background.
 
-> **Mandatory architecture rule — compose, do not duplicate.** Marketplace processes MUST reuse Chapter 25's tender-preparation concepts when a request leads to qualification, quotation, proposal, approval, or submission. They MUST define separate Marketplace concepts for listings, participants, matching, commitments, fulfillment, disputes, and reputation. Cross-context translations MUST be explicit, auditable, and versioned.
+> **Mandatory architecture rule — compose, do not conflate.** Marketplace processes MUST retain their own governed meanings for listings, participants, matching, offers, commitments, fulfillment, disputes, and reputation. Where an authorized workflow actually enters Tender Preparation, it MUST use Chapter 25’s published contracts through explicit, auditable, versioned context mappings. A Marketplace offer, acceptance or submission is not automatically a Tender proposal, Bid Decision or `TenderSubmitted` fact.
 
-This is **domain contract reuse and specialization**, not object-oriented class inheritance and not a requirement to deploy a particular microservice layout.
+This is **cross-context composition and translation**, not object-oriented class inheritance and not a requirement to deploy a particular microservice layout.
 
 ### BOBEX is also a marketplace
 
@@ -37,7 +37,7 @@ Other integrations: industry marketplaces, procurement portals,
 partner networks, and company-specific marketplaces.
 ```
 
-The diagram denotes **business-capability reuse**, not a software dependency in which Chapter 25 imports Chapter 27. The core Tender bounded context must remain independent of any marketplace or vendor.
+The diagram illustrates a possible integration, **not** a required dependency or a claim that every Marketplace offer passes through Tender Preparation. The Tender and Marketplace bounded contexts remain independent of one another and of any external vendor.
 
 ## 2. Historical illustration and explicit disclaimer
 
