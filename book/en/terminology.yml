@@ -553,49 +553,96 @@ terms:
     term: Tender Opportunity
     status: proposed
     context: Tender Preparation
-    definition: Potential request or opportunity to which the company might respond; not every external lead is a formal tender.
+    definition: >-
+      Candidate buyer request, invitation, lead or procurement notice that the
+      owning Tender Preparation context has discovered or registered for
+      evaluation. Preserve the source type, provenance, source ID, access
+      limitations and deadline; an external quotation lead is not automatically
+      a formal tender, approved bid or contractual commitment.
     source: 25-tender-preparation.md
   - id: tender.tender_requirements
     term: Tender Requirements
     status: proposed
     context: Tender Preparation
-    definition: Conditions, mandatory criteria and evaluation rules of a tender, traceable to buyer evidence.
+    definition: >-
+      Versioned interpretation of buyer-attributable mandatory criteria,
+      evaluation factors, deliverables, deadlines, forms and amendments for a
+      specified Tender Opportunity. Maintain exact source references and
+      unresolved ambiguities; extracting requirements is not proof of compliance
+      or permission to submit. Material source revisions trigger review of
+      dependent decisions and proposals.
     source: 25-tender-preparation.md
   - id: tender.bid_decision
     term: Bid Decision
     status: proposed
     context: Tender Preparation
-    definition: Accountable bid/no-bid determination made after reviewing fit, capacity, profitability and risk.
+    definition: >-
+      Recorded authorized decision to pursue or decline a specified Tender
+      Opportunity after evaluating current requirements, capabilities, capacity,
+      profitability and risk. Capture decision maker, supporting assumptions and
+      source revision; permission to bid does not approve pricing, a Proposal, a
+      Commercial Offer or Submission.
     source: 25-tender-preparation.md
   - id: tender.research_evidence
     term: Research Evidence
     status: proposed
     context: Tender Preparation
-    definition: Verifiable information with source identity and retrieval details used to support a proposal.
+    definition: >-
+      Attributable, access-controlled source material or observed claims used to
+      evaluate a tender and support a response, with source identity, relevant
+      passage, retrieval/version time, reliability and reuse conditions. An
+      external assertion or extracted passage is not automatically a verified
+      requirement, qualification, approved claim or business decision; revisions
+      and superseded evidence remain traceable.
     source: 25-tender-preparation.md
   - id: tender.proposal
     term: Proposal
     status: proposed
     context: Tender Preparation
-    definition: Versioned commercial and technical response that may be drafted before it is approved.
+    definition: >-
+      Versioned technical and business response prepared for a Tender
+      Opportunity, with cited requirements coverage, assumptions, review status
+      and unresolved issues. A draft can be generated with AI assistance;
+      approval is a separate authorized decision tied to an exact revision, and
+      does not by itself establish commercial binding terms or verified
+      Submission.
     source: 25-tender-preparation.md
   - id: tender.commercial_offer
     term: Commercial Offer
     status: proposed
     context: Tender Preparation
-    definition: Scope, pricing, validity and conditions offered under appropriate commercial approval.
+    definition: >-
+      Explicit commercial commitment proposed for a defined buyer and scope,
+      with pricing, validity, exclusions, delivery conditions and governing
+      revision. Its preparation or draft status is not approval; authorized
+      commercial review and applicable legal acceptance rules determine when the
+      company may issue or become bound by the offer. Distinct from a technical
+      Proposal or Bid Decision.
     source: 25-tender-preparation.md
   - id: tender.submission
     term: Submission
     status: proposed
     context: Tender Preparation
-    definition: Verified delivery of an approved response to a buyer through an authorized channel.
+    definition: >-
+      Authorized transmission of an identified approved Proposal and applicable
+      Commercial Offer revision to the correct buyer or portal under applicable
+      deadline, format and signature rules, verified by a retained destination
+      receipt or comparably reliable confirmation. An upload attempt, sent
+      message, transport acknowledgment, approval or buyer acceptance is not
+      interchangeable with verified submission; uncertain outcomes require
+      reconciliation.
     source: 25-tender-preparation.md
   - id: tender.tender_learning
     term: Tender Learning
     status: proposed
     context: Tender Preparation
-    definition: Reviewed lessons and preferences from tender edits and outcomes that may improve later responses.
+    definition: >-
+      Tenant-scoped, reviewable and reversible improvement to tender evidence
+      selection, templates, drafting preferences or workflow recommendations
+      based on attributable edits, outcomes and feedback. An accepted learning
+      revision is recorded with owner, provenance, effective version and
+      retention controls; observed behavior does not silently change approved
+      business rules, cross-tenant knowledge or model weights.
     source: 25-tender-preparation.md
   - id: tender.bobex_integration
     term: BOBEX Integration

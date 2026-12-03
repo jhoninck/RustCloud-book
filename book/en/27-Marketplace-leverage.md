@@ -105,7 +105,7 @@ When marketplace participation leads to a tender or quotation workflow, reuse Ch
 | `TenderOutcomeRecorded` | The tender outcome has been verified and recorded |
 | `TenderLearningAccepted` | A reviewed learning suggestion has been accepted |
 
-Not all marketplace offers are tenders. A listing may remain entirely within the Marketplace bounded context until the company decides it requires Tender Preparation. **Do not emit `TenderSubmitted` merely because a marketplace message was sent; require the Chapter 25 receipt and validation criteria.**
+Not all marketplace offers are tenders. A listing or request for quotation may remain entirely within the Marketplace bounded context until an owning service determines that Tender Preparation is needed. Map source requests, research evidence and requirements explicitly; `MarketplaceOfferSubmitted` is a fact in the Marketplace context and must not automatically be translated to `TenderSubmitted`. A Tender Bid Decision does not authorize Marketplace Offer Acceptance or a binding Commercial Offer. **Do not emit `TenderSubmitted` merely because a marketplace message was sent; require the Chapter 25 approved revision, authorized destination, receipt and validation criteria.**
 
 ### 5.2 Marketplace-specific events
 

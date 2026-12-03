@@ -2,7 +2,7 @@
 
 > **RustCloud Book — Chapter 26 architectural clarification**  
 > **Parent capability:** [Chapter 25 — Tender Preparation](25-tender-preparation.md)  
-> **Specialization:** [Chapter 26 — BOBEX Integration](26-Boboex-integration.md)  
+> **Specialization:** this chapter defines the BOBEX adapter and mappings for the generic Tender Preparation capability.  
 > **Status:** Proposed architecture contract; existing BOBEX event names and integration interfaces require reconciliation with Chapter 26.
 
 ## 1. Purpose
@@ -60,11 +60,11 @@ Illustrative Chapter 25 event names are shown below. **These are proposed exampl
 | `BidDecisionRecorded` | An authorized bid/no-bid decision has been made | Supplier accepts or declines proceeding |
 | `ResearchEvidenceRecorded` | Relevant evidence was captured with provenance | External or company research supplements the request |
 | `ProposalDraftCreated` | A draft proposal version exists | A BOBEX-related quotation is drafted |
-| `ProposalApproved` | An authorized reviewer approves a specific version | Pricing, scope and commitments are approved |
-| `TenderSubmitted` | A submission is verified as completed | A supported BOBEX submission channel confirms receipt |
+| `ProposalApproved` | An authorized reviewer approves a specific proposal revision; commercial terms may require distinct approval | The responsible reviewer approves the exact prepared BOBEX response; platform draft status alone is insufficient |
+| `TenderSubmitted` | The approved revision reaches the authorized destination with verified receipt | A supported BOBEX channel returns verifiable receipt for the specific submission revision; a send attempt or notification is insufficient |
 | `TenderAwarded` / `TenderLost` | The opportunity outcome is verified | Customer or platform outcome is captured |
 
-A BOBEX *lead* may not be a formal *tender*. The adapter must preserve the original source classification and may map it to a more general opportunity concept until the business criteria for a tender are met. Do not equate unrelated lifecycle states just because their labels look similar.
+A BOBEX *lead* or quotation request may not be a formal *tender*. The adapter must preserve the external source classification, record the original BOBEX request and its revision as Research Evidence, and map to a Tender Opportunity only under the owning context’s criteria. Extraction of a BOBEX request is not proof of requirements compliance. Supplier willingness to respond is not automatically an authorized Bid Decision; preparing a quotation is not approval of a Commercial Offer; pressing a send button is not verified Submission. Only verifiable channel receipts may support `TenderSubmitted`, and a later buyer selection is a separate outcome. Do not equate unrelated lifecycle states just because their labels look similar.
 
 ### 4.2 Commands are not events
 
