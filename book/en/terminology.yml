@@ -1,0 +1,407 @@
+# RustCloud Canonical English Terminology Registry
+# English is the source of truth. This file defines stable glossary IDs and
+# preferred English terms; it does not prescribe Dutch or French translations.
+# Future locales can add translations keyed by the same IDs without changing
+# English definitions or machine-readable identifiers.
+#
+# Status meanings:
+#   established: documented architectural principle or terminology
+#   proposed:   documented design proposal, not necessarily implemented
+#
+# Usage:
+#   - Edit canonical definitions here first, then review translations.
+#   - Preserve exact command, event, protocol, product and license identifiers.
+#   - Meanings apply within their bounded contexts; do not force unrelated
+#     contexts to share a term where the business meaning differs.
+#   - Do not claim that a proposed capability is already operational.
+#   - Technical source chapter references are relative to book/en/.
+version: 1
+language: en
+authority: book/en
+source_policy: translation.md
+maintainer: RustCloud Book contributors
+principles:
+  english_authority: English meanings are authoritative; translations never redefine the domain.
+  ubiquitous_language: Use consistent business language across the Business, Application and Infrastructure Layers within each bounded context.
+  explicit_context_mapping: Translate concepts between bounded contexts through explicit mappings or anti-corruption layers.
+  identifier_stability: Do not translate machine identifiers, event types, code symbols, version strings, paths or license IDs.
+  status_integrity: Keep proposed architecture distinct from implemented capabilities.
+  human_readability: Business event timelines and workflows should be readable by non-programmers.
+  licensing_integrity: A technical integration boundary does not itself remove a component's legal obligations.
+terms:
+  - id: architecture.business_layer
+    term: Business Layer
+    status: established
+    context: Architecture
+    definition: The work, rules, authority and outcomes of an organization, independent of software products.
+    source: 09-Architecture-layers.md
+  - id: architecture.business_service_layer
+    term: Business Service Layer
+    status: established
+    context: Architecture
+    definition: Understandable reusable contracts through which business capabilities are requested or offered.
+    source: 09-Architecture-layers.md
+  - id: architecture.application_layer
+    term: Application Layer
+    status: established
+    context: Architecture
+    definition: Software that performs or assists business activities, including applications, integrations and AI tools.
+    source: 09-Architecture-layers.md
+  - id: architecture.application_service_layer
+    term: Application Service Layer
+    status: established
+    context: Architecture
+    definition: Documented interfaces that expose software capabilities while shielding business workflows from implementation changes.
+    source: 09-Architecture-layers.md
+  - id: architecture.infrastructure_layer
+    term: Infrastructure Layer
+    status: established
+    context: Architecture
+    definition: Compute, storage, network, execution and device resources required for software operation.
+    source: 09-Architecture-layers.md
+  - id: architecture.infrastructure_service_layer
+    term: Infrastructure Service Layer
+    status: established
+    context: Architecture
+    definition: Controlled interfaces exposing technical resources and operational contracts to applications.
+    source: 09-Architecture-layers.md
+  - id: architecture.cross_cutting_requirement
+    term: Cross-Cutting Requirement
+    status: established
+    context: Architecture
+    definition: A requirement such as privacy or security that applies across all three layers rather than forming another business layer.
+    source: 09-Architecture-layers.md
+  - id: ddd.domain_driven_design
+    term: Domain-Driven Design (DDD)
+    status: established
+    context: DDD
+    definition: An approach aligning software models and interfaces with explicit business domain meaning and boundaries.
+    source: 25-tender-preparation.md
+  - id: ddd.ubiquitous_language
+    term: Ubiquitous Language
+    status: established
+    context: DDD
+    definition: Shared domain vocabulary recognizable through business requirements, applications, event contracts and AI tools within a bounded context.
+    source: 25-tender-preparation.md
+  - id: ddd.bounded_context
+    term: Bounded Context
+    status: established
+    context: DDD
+    definition: Explicit boundary within which a domain vocabulary and model have a consistent meaning.
+    source: 25-tender-preparation.md
+  - id: ddd.anti_corruption_layer
+    term: Anti-Corruption Layer
+    status: established
+    context: DDD
+    definition: An adapter that translates external concepts into canonical domain concepts without changing their meaning or copying protected implementation code.
+    source: 26-BOBEX-specialization-of-tender-preparation.md
+  - id: blocks.business_building_block
+    term: Business Building Block (BBB)
+    status: proposed
+    context: Business Blocks
+    definition: Independently managed business capability with explicit domain contracts and integration obligations.
+    source: x001-appendix.md
+  - id: blocks.business_block_manifest
+    term: Business Block Manifest
+    status: proposed
+    context: Business Blocks
+    definition: Machine-readable declaration of a block's capabilities, commands, events, interfaces, identity and licensing provenance.
+    source: x001-appendix.md
+  - id: blocks.license_aware_composition
+    term: License-Aware Composition
+    status: proposed
+    context: Business Blocks
+    definition: Integration practice that records and respects the license obligations of each component and the actual combined work.
+    source: x001-appendix.md
+  - id: blocks.integration_boundary
+    term: Integration Boundary
+    status: proposed
+    context: Business Blocks
+    definition: An explicit technical contract between blocks; not by itself a legal exception to copyleft licensing.
+    source: x001-appendix.md
+  - id: blocks.independent_implementation
+    term: Independent Implementation
+    status: proposed
+    context: Business Blocks
+    definition: Original implementation of requirements without copying protected source expression from another program.
+    source: x001-appendix.md
+  - id: messages.business_command
+    term: Business Command
+    status: proposed
+    context: Messaging
+    definition: Request for an authorized domain service to attempt an action; the request may be denied or fail.
+    source: 25-tender-preparation.md
+  - id: messages.business_event
+    term: Business Event
+    status: proposed
+    context: Messaging
+    definition: A recorded fact asserting a business action or state transition has happened after validation.
+    source: 25-tender-preparation.md
+  - id: messages.event_envelope
+    term: Event Envelope
+    status: proposed
+    context: Messaging
+    definition: Message metadata describing identity, event type/version, tenant, time, actor, provenance and correlation, separate from the event payload.
+    source: 25-tender-preparation.md
+  - id: messages.correlation_id
+    term: Correlation ID
+    status: proposed
+    context: Messaging
+    definition: Identifier connecting related messages within one business workflow or process.
+    source: 25-tender-preparation.md
+  - id: messages.causation_id
+    term: Causation ID
+    status: proposed
+    context: Messaging
+    definition: Identifier of the operation or message that caused an event.
+    source: 25-tender-preparation.md
+  - id: messages.event_provenance
+    term: Event Provenance
+    status: proposed
+    context: Messaging
+    definition: Traceable evidence of the actor, source and circumstances behind an asserted event.
+    source: 25-tender-preparation.md
+  - id: messages.idempotent_consumer
+    term: Idempotent Consumer
+    status: proposed
+    context: Messaging
+    definition: Event handler that prevents repeated message delivery from creating duplicate business effects.
+    source: 25-tender-preparation.md
+  - id: messages.outbox_pattern
+    term: Outbox Pattern
+    status: proposed
+    context: Messaging
+    definition: Persistence pattern coordinating an authoritative state change with reliable later event publication.
+    source: 25-tender-preparation.md
+  - id: messages.nats
+    term: NATS
+    status: proposed
+    context: Messaging
+    definition: Candidate asynchronous communication backbone; its transport does not determine domain meaning or authorization.
+    source: 25-tender-preparation.md
+    preserve: true
+  - id: messages.jetstream
+    term: JetStream
+    status: proposed
+    context: Messaging
+    definition: NATS facility considered for durable events, subscriptions and replay.
+    source: 25-tender-preparation.md
+    preserve: true
+  - id: messages.cloudevents
+    term: CloudEvents
+    status: proposed
+    context: Messaging
+    definition: Event metadata conventions proposed as a basis for interoperable RustCloud event envelopes.
+    source: 25-tender-preparation.md
+    preserve: true
+  - id: security.oidc
+    term: OpenID Connect (OIDC)
+    status: proposed
+    context: Identity and Security
+    definition: Authentication identity mechanism; it does not itself grant business-specific authorization.
+    source: x002-appendix.md
+    preserve: true
+  - id: security.authorization
+    term: Authorization
+    status: established
+    context: Identity and Security
+    definition: Verification that a particular actor is permitted to perform a given action on a resource within a tenant and business context.
+    source: x002-appendix.md
+  - id: security.policy_guardrail
+    term: Policy Guardrail
+    status: proposed
+    context: Identity and Security
+    definition: Enforceable rule limiting permitted actions, data access, approvals and agent execution.
+    source: x002-appendix.md
+  - id: security.tenant_isolation
+    term: Tenant Isolation
+    status: proposed
+    context: Identity and Security
+    definition: Prevents customer data and operations from crossing organizational boundaries without permission.
+    source: 25-tender-preparation.md
+  - id: ai.local_ai
+    term: Local AI
+    status: proposed
+    context: AI
+    definition: AI processing on customer-controlled infrastructure where deployment requirements permit.
+    source: x002-appendix.md
+  - id: ai.llm
+    term: Large Language Model (LLM)
+    status: proposed
+    context: AI
+    definition: Model used to assist analysis, drafting and reasoning; it does not independently approve binding business decisions.
+    source: 25-tender-preparation.md
+  - id: ai.rag
+    term: Retrieval-Augmented Generation (RAG)
+    status: proposed
+    context: AI
+    definition: AI generation grounded in retrieved, governed source material rather than assumed knowledge or unrestricted model training.
+    source: x002-appendix.md
+  - id: ai.agent_memory
+    term: Agent Memory
+    status: proposed
+    context: AI
+    definition: Governed persistent information used by agents, requiring provenance, retention and deletion controls where personal data is involved.
+    source: x002-appendix.md
+  - id: ai.company_specific_learning
+    term: Company-Specific Learning
+    status: proposed
+    context: AI
+    definition: Tenant-isolated improvement from reviewed feedback, templates and workflow preferences rather than silent cross-company model training.
+    source: 25-tender-preparation.md
+  - id: tender.tender_opportunity
+    term: Tender Opportunity
+    status: proposed
+    context: Tender Preparation
+    definition: Potential request or opportunity to which the company might respond; not every external lead is a formal tender.
+    source: 25-tender-preparation.md
+  - id: tender.tender_requirements
+    term: Tender Requirements
+    status: proposed
+    context: Tender Preparation
+    definition: Conditions, mandatory criteria and evaluation rules of a tender, traceable to buyer evidence.
+    source: 25-tender-preparation.md
+  - id: tender.bid_decision
+    term: Bid Decision
+    status: proposed
+    context: Tender Preparation
+    definition: Accountable bid/no-bid determination made after reviewing fit, capacity, profitability and risk.
+    source: 25-tender-preparation.md
+  - id: tender.research_evidence
+    term: Research Evidence
+    status: proposed
+    context: Tender Preparation
+    definition: Verifiable information with source identity and retrieval details used to support a proposal.
+    source: 25-tender-preparation.md
+  - id: tender.proposal
+    term: Proposal
+    status: proposed
+    context: Tender Preparation
+    definition: Versioned commercial and technical response that may be drafted before it is approved.
+    source: 25-tender-preparation.md
+  - id: tender.commercial_offer
+    term: Commercial Offer
+    status: proposed
+    context: Tender Preparation
+    definition: Scope, pricing, validity and conditions offered under appropriate commercial approval.
+    source: 25-tender-preparation.md
+  - id: tender.submission
+    term: Submission
+    status: proposed
+    context: Tender Preparation
+    definition: Verified delivery of an approved response to a buyer through an authorized channel.
+    source: 25-tender-preparation.md
+  - id: tender.tender_learning
+    term: Tender Learning
+    status: proposed
+    context: Tender Preparation
+    definition: Reviewed lessons and preferences from tender edits and outcomes that may improve later responses.
+    source: 25-tender-preparation.md
+  - id: tender.bobex_integration
+    term: BOBEX Integration
+    status: proposed
+    context: Tender Preparation
+    definition: Specialization of generic Tender Preparation contracts for BOBEX-originated leads and quotations, with explicit mappings.
+    source: 26-BOBEX-specialization-of-tender-preparation.md
+  - id: privacy.data_subject
+    term: Data Subject
+    status: proposed
+    context: Privacy
+    definition: An identifiable natural person whose personal data is processed.
+    source: x002-appendix.md
+  - id: privacy.erasure_request
+    term: Erasure Request
+    status: proposed
+    context: Privacy
+    definition: Request to assess deletion of personal data under applicable legal conditions.
+    source: x002-appendix.md
+  - id: privacy.erasure_decision
+    term: Erasure Decision
+    status: proposed
+    context: Privacy
+    definition: Authorized determination of erasure scope, applicable exceptions and constraints.
+    source: x002-appendix.md
+  - id: privacy.data_holding
+    term: Data Holding
+    status: proposed
+    context: Privacy
+    definition: Known location or derivative of personal data for inventory and retention handling.
+    source: x002-appendix.md
+  - id: privacy.erasure_task
+    term: Erasure Task
+    status: proposed
+    context: Privacy
+    definition: Assigned, idempotent personal-data action to be performed by a specific block.
+    source: x002-appendix.md
+  - id: privacy.erasure_receipt
+    term: Erasure Receipt
+    status: proposed
+    context: Privacy
+    definition: Verifiable evidence that a specific block performed its authorized privacy action.
+    source: x002-appendix.md
+  - id: privacy.retention_exception
+    term: Retention Exception
+    status: proposed
+    context: Privacy
+    definition: Lawfully justified reason to preserve specified information despite an erasure request.
+    source: x002-appendix.md
+  - id: privacy.right_to_erasure
+    term: Right to Erasure (Right to Be Forgotten)
+    status: established
+    context: Privacy
+    definition: Conditional GDPR Article 17 right requiring erasure when its grounds apply, subject to statutory exceptions.
+    source: x002-appendix.md
+  - id: commercial.infochain_certified_deployment
+    term: Infochain-Certified Deployment
+    status: proposed
+    context: Commercial Distribution
+    definition: Deployment certified and supported through Infochain's own commercial programs, distinct from underlying open-source software freedoms.
+    source: x001-appendix.md
+  - id: commercial.customer_controlled_infrastructure
+    term: Customer-Controlled Infrastructure
+    status: proposed
+    context: Commercial Distribution
+    definition: Infrastructure operated under customer control, which alone does not guarantee legal compliance.
+    source: x002-appendix.md
+  - id: commercial.channel_reseller
+    term: Channel Reseller
+    status: proposed
+    context: Commercial Distribution
+    definition: Commercial partner bringing RustCloud to customers through a defined sales, onboarding or distribution role.
+    source: 29-channel-resellers.md
+machine_identifiers:
+  # The strings below are exact identifiers appearing in currently examined
+  # chapters. They remain untranslated; inclusion does not mean an API exists.
+  - ExtractTenderRequirements
+  - RecordBidDecision
+  - DraftProposal
+  - ApproveProposal
+  - SubmitTender
+  - TenderOpportunityDiscovered
+  - TenderOpportunityRegistered
+  - TenderRequirementsExtracted
+  - BidDecisionRecorded
+  - ResearchEvidenceRecorded
+  - ProposalDraftCreated
+  - ProposalApproved
+  - TenderSubmitted
+  - TenderOutcomeRecorded
+  - TenderLearningAccepted
+  - PersonalDataErasureRequested
+  - PersonalDataErasureAuthorized
+  - PersonalDataErased
+  - PersonalDataErasureCompleted
+  - rustcloud.tender.proposal.draft-created.v1
+  - rustcloud.privacy.erasure.requested.v1
+  - rustcloud.privacy.erasure.completed.v1
+protected_names:
+  - RustCloud
+  - Infochain
+  - BOBEX
+  - NATS
+  - JetStream
+  - OIDC
+  - CloudEvents
+  - AGPLv3
+  - GDPR
+  - CC BY-SA 4.0
