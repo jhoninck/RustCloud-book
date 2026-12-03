@@ -160,7 +160,7 @@ Sources: [ROCm compatibility for Ryzen](https://rocm.docs.amd.com/projects/radeo
 
 ### 13.6.5 An operating model that fits rental
 
-The customer pays for an ongoing service rather than buying experimental AI hardware. Infochain N.V. retains ownership of its rented appliances under the applicable contract and can standardize OS images, hardware inventory, backups and replacements. A compact, common x86-64 platform is a sensible starting hypothesis for this model.
+The customer pays for an ongoing service rather than buying experimental AI hardware. Infochain N.V. retains ownership of its rented appliances under the applicable contract and can standardize OS images, hardware inventory, backups and replacements. A customer controls authorized business-data processing and day-to-day use under the agreed access boundaries, but neither a rental nor a vendor-certified image by itself transfers title, grants Infochain unrestricted access, or establishes a general legal or cybersecurity certification. A compact, common x86-64 platform is a sensible starting hypothesis for this model.
 
 The business case must include **hardware financing, failure rates, replacement stock, electricity, transport, on-site labor, warranties and end-of-life recycling**. Performance per euro at purchase is only one part of total cost of ownership.
 

@@ -772,19 +772,39 @@ terms:
     term: Infochain-Certified Deployment
     status: proposed
     context: Commercial Distribution
-    definition: Deployment certified and supported through Infochain's own commercial programs, distinct from underlying open-source software freedoms.
+    definition: >-
+      Official Infochain commercial designation for a particular deployed
+      hardware/software configuration and release that has passed documented
+      testing, integration, security and support acceptance criteria within an
+      explicit scope and validity period. Changes may require revalidation.
+      It does not assert statutory accreditation or GDPR certification, make
+      unsupported third-party builds unlawful, or narrow recipients' rights
+      under the applicable open-source licenses.
     source: x001-appendix.md
   - id: commercial.customer_controlled_infrastructure
     term: Customer-Controlled Infrastructure
     status: proposed
     context: Commercial Distribution
-    definition: Infrastructure operated under customer control, which alone does not guarantee legal compliance.
-    source: x002-appendix.md
+    definition: >-
+      Deployment arrangement in which the customer governs authorized business
+      workloads, data, identity, configuration choices and operational access
+      under documented interfaces and contracts. Customer control does not
+      require legal ownership of rented hardware, imply unrestricted vendor or
+      partner access, guarantee offline operation, or by itself establish GDPR
+      compliance. Infochain retains title to its official rented appliances.
+    source: 00-Introduction.md
   - id: commercial.channel_reseller
     term: Channel Reseller
     status: proposed
     context: Commercial Distribution
-    definition: Commercial partner bringing RustCloud to customers through a defined sales, onboarding or distribution role.
+    definition: >-
+      Contractually authorized telecom-oriented commercial partner that refers,
+      markets, arranges or supports RustCloud appliance rentals or associated
+      services within a stated sales and onboarding scope. Primary channels are
+      telecom service providers and independent telecom shop owners; equipment
+      wholesalers may support the upstream supply chain. Reseller status does
+      not automatically confer hardware ownership, software certification,
+      technical administration rights, or GDPR controller/processor status.
     source: 29-channel-resellers.md
 machine_identifiers:
   # The strings below are exact identifiers appearing in currently examined

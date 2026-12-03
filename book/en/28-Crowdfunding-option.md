@@ -59,6 +59,8 @@ Offer clear, verifiable deployment choices:
 | Customer-controlled private infrastructure | Hosted at a location chosen by the customer, subject to contractual arrangements | Governed by customer-configured access and network policies | Optional managed configuration and monitoring |
 | EU-hosted managed deployment (future option) | An EU data center with documented processing and subcontracting arrangements | Contractually and technically controlled | Optional managed service, with GDPR controller/processor terms |
 
+**Customer-control boundary:** Customer-Controlled Infrastructure is a governance and access arrangement, not a claim that customers acquire title to Infochain-rented hardware or that their chosen systems automatically meet GDPR. Infochain-Certified Deployment, where offered, is a documented official build/configuration and support assurance, not a public-sector approval or replacement for each component’s open-source license. Telecom Channel Resellers can facilitate onboarding and referrals but cannot assume certification, unrestricted support access or controller/processor status from that commercial role alone.
+
 **Privacy implementation reference:** see [Appendix X002 — Privacy by Design, GDPR and the Right to Erasure](x002-appendix.md) for cross-block erasure, event minimization, AI-memory deletion, backup recovery and verification requirements. Chapter 28 describes the customer offer; Appendix X002 describes the technical privacy contract.
 
 **Technical requirements for an EU-first campaign:**

@@ -10,7 +10,7 @@ RustCloud should reach European small and medium-sized businesses through partne
 
 RustCloud is not positioning itself as another computer to be sold through conventional PC retail. Its value is a **customer-controlled business appliance and a growing set of interoperable Business Building Blocks**: local data and AI capabilities, business workflows, identity, security, ongoing updates and optional professional service.
 
-**Channel rule:** Computer shops and traditional PC resellers are **not a target channel** in this strategy. Partners are selected for their telecom/customer-service relationship and capacity to activate, support or supply a recurring business service—not for their skill in selling generic computing hardware.
+**Channel role boundary:** A **Channel Reseller** is a contractually authorized telecom-oriented distribution, referral, onboarding or service partner—not automatically the hardware owner, seller of record, qualified technician, support operator or Data Processor. Infochain retains ownership of rented official appliances. **Computer shops and traditional PC resellers are not a target channel** in this strategy. Partners are selected for their telecom/customer-service relationship and capacity to activate, support or supply a recurring business service—not for their skill in selling generic computing hardware.
 
 The first commercial focus is the **EU market**, where local operational control, GDPR responsibilities, data protection and predictable support can be meaningful differentiators. Local installation does not by itself establish GDPR compliance; both Infochain and partners must meet their actual legal obligations.
 
@@ -40,13 +40,13 @@ A shop needs a short demonstration, a small number of clearly described offers, 
 
 A qualifying wholesaler may procure or stock approved networking, compute, storage or appliance hardware for Infochain and its telecom-channel partners. This is business-to-business equipment procurement, not a sale of a RustCloud appliance to an end customer. This role is particularly useful when an EU rollout requires local stock, returns handling and predictable delivery.
 
-The wholesaler may distribute **approved device configurations**, but should not independently claim Infochain certification or modify a certified image without an agreed revalidation process. Any import, manufacturer or distributor duties depend on the real supply chain and applicable EU product legislation.
+The wholesaler may supply **approved device configurations**, but may use an **Infochain-Certified Deployment** designation only for a specifically identified, tested configuration and authorized certification scope; alterations require applicable revalidation. This designation is an Infochain commercial assurance, not a governmental accreditation, a GDPR compliance certificate or an exclusive right to run the open-source software. Any import, manufacturer or distributor duties depend on the real supply chain and applicable EU product legislation.
 
 ## 29.3 Why the model is different from PC resale
 
 A conventional PC reseller primarily sells a computing product. The RustCloud channel primarily offers a **working business capability** and a trusted support relationship.
 
-The proposition to a business customer is not “buy a server and learn to administer it.” It is: **run your business applications, data and local AI under your control, with a clear path to installation and support**.
+The proposition to a business customer is not “buy a server and learn to administer it.” It is: **rent an Infochain-owned appliance to run your business applications, data and local AI under your governed control, with defined installation and support**. Customer-Controlled Infrastructure refers to control over permitted operations, not legal title to rented hardware or unrestricted control over support credentials, approved image changes or third-party processing.
 
 This channel is intentionally narrow. It should not expand into generic computer retail merely to maximize outlet count.
 
@@ -61,7 +61,7 @@ The physical appliance is an entry point, not the whole product. An offer can co
 5. **Intelligence Block:** local LLM inference, governed tools and company-specific knowledge.
 6. **Support Block:** activation, software updates, health checks, incident response and optional SLA.
 
-Every block needs a clear owner, dependencies, service scope, license classification and support boundary. A change to one block should not require redefining the entire commercial arrangement.
+Every block needs a clear owner, dependencies, service scope, license classification and support boundary. A channel offer must identify the contracting rental provider, any seller/agent of record, customer data and access controller, certified configuration/version (if claimed), warranty/support owner, and who may activate, update, replace or recover the appliance. A change to one block should not require redefining the entire commercial arrangement.
 
 This inherits Chapter 09's Business Building Blocks approach and the licensing boundaries in `x001-appendix.md`. Different blocks retain their own license obligations; **technical modularity alone does not determine legal separation of software works**.
 
@@ -90,12 +90,12 @@ Within the **Channel Sales and Delivery** bounded context, the following terms s
 | Term | Definition |
 | --- | --- |
 | **Channel Partner** | An authorized organization participating in RustCloud distribution or services |
-| **Partner Role** | Telecom Provider, Independent Telecom Shop or Equipment Wholesaler |
+| **Partner Role** | Telecom Service Provider or Independent Telecom Shop as primary Channel Reseller roles; Equipment Wholesaler is an optional upstream supply-chain role, not automatically a customer-facing reseller |
 | **Customer Lead** | A possible customer relationship, subject to lawful collection and handling |
 | **Customer Opportunity** | A qualified potential sale or deployment |
 | **Offer** | A proposed combination of blocks, equipment and services |
 | **Customer Order** | Accepted commercial order with defined seller and contractual terms |
-| **Certified Device** | Device/configuration that has passed the applicable Infochain certification requirements |
+| **Certified Device** | Specific device and software configuration confirmed against a documented Infochain testing and support scope; not evidence of statutory certification or exclusivity over licensed software |
 | **Device Activation** | Controlled initialization and customer handover of a device |
 | **Service Agreement** | Contract defining optional support obligations and service levels |
 | **Support Case** | Request for help, incident or maintenance action |

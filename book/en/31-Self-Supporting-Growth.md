@@ -39,7 +39,7 @@ Company names and logos belong to their respective owners and are used for ident
 
 [Nextcloud](https://nextcloud.com/) offers freely available, self-hostable collaboration software alongside enterprise offerings, professional support, and a partner ecosystem. It is a useful case for financing continued work through organizational customers while retaining a broadly accessible software base.
 
-**Relevance to RustCloud:** Infochain can sell supported, certified deployment and integration without treating open-source software as exclusively owned by its service provider. Customer redistribution rights and each component's applicable license remain intact.
+**Relevance to RustCloud:** Infochain can charge for an **Infochain-Certified Deployment**—a defined, tested release/configuration, installation and support scope—without treating open-source software as exclusively owned by its service provider. Certification must not imply statutory accreditation or make independent lawful builds forbidden. Customer redistribution rights and each component's applicable license remain intact.
 
 ### 31.3.3 37signals / Basecamp — disciplined, profitable product growth <img src="https://cdn.simpleicons.org/basecamp" alt="Basecamp logo" width="36" />
 
@@ -163,7 +163,7 @@ An AI suggestion is not an approved price, contract, spending decision, customer
 >
 > Growth should be the consequence of a sustainable ecosystem—not a prerequisite financed indefinitely by external capital.
 
-The goal is not maximum short-term adoption at any cost. It is a durable European ecosystem in which open software, customer-controlled appliances, optional Infochain services, telecom-oriented distribution, and reusable LEGO Business Building Blocks support one another.
+The goal is not maximum short-term adoption at any cost. It is a durable European ecosystem in which open software, **Customer-Controlled Infrastructure** (including Infochain-owned rented appliances), optional Infochain services, telecom-oriented **Channel Resellers**, and reusable LEGO Business Building Blocks support one another. Channel revenue and certified support must remain commercially distinguishable from hardware ownership, data-processing authority and open-source license rights.
 
 ## 31.10 References and further reading
 

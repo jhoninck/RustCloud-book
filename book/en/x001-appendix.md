@@ -118,7 +118,7 @@ When AGPLv3 applies, review at least the following:
 
 Infochain may offer **officially built and tested packages, certified devices, managed installations, monitoring, updates, maintenance, warranties, training, and service-level agreements** for a fee or only to selected customers. The company is not ordinarily required to make every official binary build publicly available merely because it publishes source code.
 
-Recipients of AGPL-covered binaries must retain the rights granted by AGPLv3. Other businesses can offer independent installation and support under their own branding, subject to applicable law and trademark rules. An official **Infochain Certified** mark can identify genuine certification and support, but should not imply exclusive rights to install, compile, or redistribute open-source software.
+Recipients of AGPL-covered binaries must retain the rights granted by AGPLv3. Other businesses can offer independent installation and support under their own branding, subject to applicable law and trademark rules. An official **Infochain-Certified Deployment** designation can identify a defined, verified build/configuration, supported release and applicable testing/support obligations, but does not confer governmental accreditation, GDPR certification, or exclusive rights to install, compile, or redistribute open-source software. Define the certificate owner, covered hardware and software versions, test evidence, validity and revalidation triggers; a partner may make the claim only under the documented mark and contract permissions.
 
 Suggested repository separation:
 
