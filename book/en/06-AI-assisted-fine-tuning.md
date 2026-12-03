@@ -302,7 +302,7 @@ Rust adds strong compile-time guarantees and useful diagnostics to that establis
 - Martin Fowler, [Testing Guide](https://martinfowler.com/testing/) — testing and test-driven development resources.
 - Rust Project, [The Rust Programming Language: Writing Automated Tests](https://doc.rust-lang.org/book/ch11-00-testing.html).
 - Rust Project, [Instrumentation-based Code Coverage](https://doc.rust-lang.org/rustc/instrument-coverage.html).
-- ISTQB, [Certified Tester Foundation Level syllabus](https://istqb.org/certifications/certified-tester-foundation-level/) — test design, statement coverage, and branch coverage.
+- ISTQB, [Certified Tester Foundation Level syllabus](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) — test design, statement coverage, and branch coverage.
 - [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-llvm-cov) — Rust coverage reporting.
 - [`cargo-mutants`](https://mutants.rs/) — mutation testing for Rust.
 - [`cargo-nextest`](https://nexte.st/) — Rust test runner.

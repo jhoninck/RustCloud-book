@@ -42,7 +42,7 @@ These projects are **illustrations of product packaging and market validation**,
 
 **Reference links (examples; review commercial availability and current figures before publication):**
 
-- Olares One product/campaign retrospective: <https://one.olares.com/products/olares-one>
+- Olares One product/campaign retrospective: <https://shop.olares.com/products/olares-one>
 - Olares campaign announcement: <https://www.olares.com/blog/olares-one-hits-1m-redefining-personal-ai/>
 - ZimaBoard original campaign record: <https://www.backerkit.com/projects/icewhaletech/zimaboard-single-board-server-for-creators>
 - ZimaBoard 2 campaign: <https://www.kickstarter.com/projects/icewhaletech/zimaboard-2-hack-out-new-rules>

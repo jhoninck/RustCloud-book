@@ -396,7 +396,7 @@ The next chapters can examine the concrete VM generator, service interfaces, and
 - [Cloud Hypervisor — REST API documentation](https://github.com/cloud-hypervisor/cloud-hypervisor/blob/main/docs/api.md)
 - [Ansible — Playbooks and reusable automation](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks.html)
 - [Rust — Official documentation](https://www.rust-lang.org/learn)
-- [OWASP — Software supply-chain security guidance](https://owasp.org/www-project-software-component-verification-standard/)
+- [OWASP — Software supply-chain security guidance](https://owasp.org/projects/software-component-verification-standard)
 - [European Commission — Data protection in the EU](https://commission.europa.eu/law/law-topic/data-protection_en)
 
 *Editorial note: descriptions of RustCloud package conventions, controllers, quality gates, and marketplace processes in this chapter are design proposals. They require implementation, testing, operational review, and validation before production claims can be made.*

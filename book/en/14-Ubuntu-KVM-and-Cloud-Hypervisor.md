@@ -281,7 +281,7 @@ The next chapter can examine *how the selected VM infrastructure will be generat
 7. [Proxmox VE product overview](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview).
 8. [Proxmox VE architecture and virtualization technologies](https://github.com/proxmox/pve-docs/blob/master/pve-intro.adoc).
 9. [VMware vSphere](https://www.vmware.com/products/cloud-infrastructure/vsphere).
-10. [Broadcom: VMware licensing changes](https://knowledge.broadcom.com/external/article/313548/vmware-end-of-availability-of-perpetual-licensing-and-saas-services.html).
+10. [Broadcom: VMware licensing changes](https://knowledge.broadcom.com/external/article/309138/vmware-end-of-availability-of-perpetual.html).
 11. [libvirt: QEMU/KVM driver](https://www.libvirt.org/drvqemu.html).
 
 *The descriptions above reflect publicly documented capabilities and the proposed RustCloud requirements as of December 2026. Features, licensing and support conditions may change. The analysis is not a vendor certification or independent performance benchmark.*
