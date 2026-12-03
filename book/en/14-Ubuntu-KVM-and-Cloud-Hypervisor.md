@@ -97,6 +97,8 @@ Its documented capabilities include:
 - Snapshot/restore and live migration subject to documented prerequisites and compatibility limits.
 - VirtIO-oriented devices and support for selected PCI passthrough configurations.
 
+**Version-specific qualification (Cloud Hypervisor v55.0, released 19 November 2026):** the upstream release requires a host Linux kernel of **at least 6.8**; live migration has an explicit supported version-compatibility policy (migration *from* the previous two releases, not unrestricted backwards migration); and Intel TDX support was removed pending reimplementation. These details belong to the cited v55.0 release, not to an unpinned RustCloud deployment. The RustCloud acceptance matrix must lock the Cloud Hypervisor release, Ubuntu kernel, CPU architecture, guest images, device configuration and snapshot/migration path before promising portability or recovery. See the [v55.0 release notes](https://www.cloudhypervisor.org/blog/cloud-hypervisor-v55.0-released/) and [upstream release documentation](https://github.com/cloud-hypervisor/cloud-hypervisor/releases).
+
 The critical attraction for RustCloud is not that Cloud Hypervisor magically handles everything. It is that **a focused Rust VMM can be driven by our own small, testable Rust orchestration layer**.
 
 For example, the control plane can translate a versioned VM manifest into Cloud Hypervisor configuration, create the disk image, configure networking and call API actions such as `/vm.create` and `/vm.boot`. We can build fleet-specific policies without taking ownership of a large existing virtualization management product.

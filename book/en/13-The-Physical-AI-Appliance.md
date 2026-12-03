@@ -112,7 +112,7 @@ Sources: [Apple M3 family announcement](https://www.apple.com/newsroom/2023/10/a
 
 **The RustCloud appliance is a Linux server first.** Our intended software controls include KVM-based virtualization, host-managed Linux firewalling, reproducible operating-system installation and a tightly controlled update pipeline. A Mac running macOS is not a native Ubuntu/KVM appliance.
 
-**Linux on Apple Silicon is improving but is not interchangeable with supported Linux on x86.** Asahi Linux announced support for M3-series Macs in September 2026, but hardware support varies by model and the M3 Ultra Mac Studio was not supported in that announcement. Making a fleet depend on that port would create avoidable platform qualification work.
+**Linux on Apple Silicon is improving but is not interchangeable with supported Linux on x86.** Asahi Linux announced support for selected M3-series Macs in September 2026, but specifically reported that M3 GPU acceleration and full display-controller support were not yet available; the M3 Ultra Mac Studio was also not supported in that announcement. These are source-dated limitations, not a claim about all future Apple Silicon releases. Making a fleet depend on that port would create avoidable platform qualification work.
 
 **macOS virtualization is not Linux KVM.** Apple's virtualization mechanisms may be useful for other applications, but our Cloud Hypervisor controller and host policies would need adaptation rather than simple reuse.
 

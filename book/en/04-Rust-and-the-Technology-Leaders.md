@@ -156,7 +156,7 @@ The next chapter examines how this philosophy becomes more important when AI sys
 
 ## References and further reading
 
-1. Linux Kernel Documentation, **Rust** (support introduced in Linux 6.1): https://www.kernel.org/doc/html/v6.7/rust/index.html
+1. Linux Kernel Documentation, **Rust** (support introduced in Linux 6.1): https://www.kernel.org/doc/html/latest/rust/index.html. For the historical 6.7-era description of experimental support, see https://www.kernel.org/doc/html/v6.7/rust/index.html; do not treat its then-current maturity assessment as a December 2026 status report.
 2. Inside Rust Blog, **Program management update — End of 2025** (19 December 2025): https://blog.rust-lang.org/inside-rust/2025/12/19/program-management-update--end-of-2025/
 3. LWN.net, **The (successful) end of the kernel Rust experiment** (10 December 2025): https://lwn.net/Articles/1049831/
 4. Elon Musk, **X post discussing Rust and C** (10 November 2026): https://x.com/elonmusk/status/2120220004578963572 — publicly mirrored at https://teapaw.org/elonmusk/status/2120220004578963572

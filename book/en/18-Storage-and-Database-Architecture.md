@@ -51,7 +51,7 @@ RustFS is attractive to RustCloud for five reasons:
 
 **Second: storage portability.** A stable S3-compatible boundary reduces dependence on a single infrastructure provider. Compatibility must still be verified for the particular operations RustCloud uses; S3 compatibility is not identical across products.
 
-**Third: replication options.** RustFS documents bucket replication and site replication, including object versions and delete markers. This can simplify remote-copy delivery compared with implementing a replication engine from scratch. Actual feature behavior, status reporting, error handling, and upgrade compatibility must be tested against a pinned release.
+**Third: replication options.** RustFS documents bucket replication and site replication, including object versions and delete markers. This can simplify remote-copy delivery compared with implementing a replication engine from scratch. **RustFS site replication is asynchronous:** a confirmed source write does not prove that the other site has received it. The site-replication documentation also describes synchronization of supported IAM configuration, so access-control changes and replication credentials need separate threat and recovery reviews. Site replication is not an application cutover, a measured recovery-point objective or an independent backup. Actual feature behavior, lag monitoring, status reporting, error handling, and upgrade compatibility must be tested against a pinned release.
 
 **Fourth: a possible recovery repository.** Database checkpoints, VM manifests, configuration exports, and backup manifests can be stored as versioned objects alongside business data, with clear namespaces and retention controls.
 

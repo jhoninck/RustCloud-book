@@ -100,7 +100,7 @@ These roles may use the same technology, but they must **not** rely on the same 
 
 ### Replication is not backup
 
-Replication quickly copies changes between stores. That can be convenient, but it can also propagate a mistaken overwrite, compromised object or deletion. Versioning and retention can help recover earlier object states; neither substitutes for an independently controlled backup policy.
+Replication copies changes between stores, but RustFS **site replication is asynchronous** and does not itself configure DNS failover, application recovery or cutover. A source-site write acknowledgment is not evidence that a remote object version arrived, so any recovery-point target must be measured and monitored. Replication can also propagate a mistaken overwrite, compromised object, deletion or supported identity/policy changes between linked sites. Versioning and retention can help recover earlier object states; neither substitutes for an independently controlled backup policy. See the [RustFS site-replication guidance](https://github.com/rustfs/docs.rustfs.com/blob/main/content/en/operations/high-availability/site-replication.md).
 
 A real backup preserves **historical, recoverable, protected checkpoints** and is checked by performing restores. We may use RustFS replication as a transport or additional redundancy layer, but the **backup controller** decides what becomes a trusted restore point and how long it is retained.
 
