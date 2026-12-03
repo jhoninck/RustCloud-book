@@ -32,7 +32,7 @@ This chapter separates five concepts that are often confused:
 | Application | Authenticate sessions; enforce object- and action-level authorization | The document service checks whether a user may download a particular file |
 | Infrastructure | Protect IAM services, signing keys, administration and network paths | Isolated identity VM, restricted admin access, encrypted backups |
 
-Each layer exposes a well-defined service interface. Business applications must not depend on the tables or internal implementation of a particular identity server. The infrastructure layer must not grant business rights merely because traffic comes from a trusted VLAN.
+Each of the three layers exposes a documented service interface, not a separate fourth, fifth, or sixth layer. Infrastructure identity mechanisms authenticate principals; application boundaries enforce access checks; the owning business domain defines and validates business authorization and invariants. Business applications must not depend on the tables or internal implementation of a particular identity server. The infrastructure layer must not grant business rights merely because traffic comes from a trusted VLAN.
 
 ## 19.3 Zero Trust: a principle, not a product
 

@@ -12,7 +12,7 @@ Preparing a tender is a business outcome: identify an opportunity, understand wh
 
 RustCloud must **not** reproduce an enormous fixed procedure catalog. Each company already has its own vocabulary, markets, evidence, approval culture, partners, pricing practices, writing style and appetite for risk. RustCloud should observe and support that work through a **small set of understandable business events, reusable Business Building Blocks, and company-specific learning**. A workflow is a suggested route toward an outcome, not a maze of obligatory screens.
 
-**Mandatory rule — business readability:** In each bounded context, the same Ubiquitous Language must be recognizable from the Business Layer through Application Services and Infrastructure event contracts. The versioned RustCloud Interface Contracts described in Chapter 09 preserve this meaning while specifying authorization, schemas and compatibility at the relevant service boundaries. A commercial manager should be able to read an event timeline and understand what happened without understanding the implementation. Different bounded contexts may use different terms, but translations must be explicit; shared transport metadata must not overwrite context-specific meaning.
+**Mandatory rule — business readability:** Within each Bounded Context, the same Ubiquitous Language must be recognizable from the Business Layer through Application Services and the infrastructure-carried events and audit records; infrastructure does not own domain-event meanings. The versioned RustCloud Interface Contracts described in Chapter 09 preserve this meaning while specifying authorization, schemas and compatibility at the relevant service boundaries. A commercial manager should be able to read an event timeline and understand what happened without understanding the implementation. Different bounded contexts may use different terms, but translations must be explicit; shared transport metadata must not overwrite context-specific meaning.
 
 **Mandatory rule — accountable automation:** An LLM may research, summarize, classify and *draft*. It may propose commands, but it does not independently approve prices, assert qualifications, sign commitments, accept contractual obligations or submit a bid. Domain services validate commands; authorized people approve consequential decisions.
 
@@ -178,9 +178,9 @@ A company might prefer one-page proposals, another detailed compliance matrices,
 
 | Architecture responsibility | Tender example |
 | --- | --- |
-| **Business Layer / Services** | Define `Tender`, `BidDecision`, `Proposal`, `Approval`, accountability, quality standards and outcomes |
-| **Application Layer / Services** | Orchestrate collecting, searching, extraction, drafting, reviewing and submission through replaceable apps and adapters |
-| **Infrastructure Layer / Services** | Provide identity primitives, NATS transport, secure files, compute, model runtime, storage, monitoring and recovery |
+| **Business Layer / Business Service interface** | Own the meaning and invariants of `Tender`, `BidDecision`, `Proposal`, and `Approval`; expose governed business intentions and authoritative outcomes |
+| **Application Layer / Application Service interface** | Orchestrate collecting, searching, extraction, drafting, and review through replaceable apps and adapters; submit business mutations to the owning domain service |
+| **Infrastructure Layer / Infrastructure Service interface** | Provide identity mechanisms, NATS transport, secure files, compute, model runtime, storage, monitoring, and recovery without approving business transitions |
 | **Cross-cutting DDD / Ubiquitous Language** | Preserve recognizable terminology from business decisions to commands, events, UI and audit timeline |
 | **OIDC + authorization** | Authenticate user/service; check tenant, role, delegation, object-level access and approval authority at each command |
 | **Policy guardrails** | Enforce data handling, required review, permitted tools, commercial limits and submission authority |

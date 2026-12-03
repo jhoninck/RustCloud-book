@@ -80,37 +80,43 @@ terms:
     term: Business Layer
     status: established
     context: Architecture
-    definition: The work, rules, authority and outcomes of an organization, independent of software products.
+    definition: >-
+      The architectural concern for domain meaning, rules, invariants, business authority and outcomes within each Bounded Context; independent of a particular application or infrastructure product. The domain model retains authority over valid business transitions.
     source: 09-Architecture-layers.md
   - id: architecture.business_service_layer
     term: Business Service Layer
     status: established
     context: Architecture
-    definition: Understandable reusable contracts through which business capabilities are requested or offered.
+    definition: >-
+      The Business Layer's governed service interface, not an additional architecture layer. It exposes business intentions and authoritative outcomes to authorized callers through versioned RustCloud Interface Contracts while the owning domain model enforces invariants.
     source: 09-Architecture-layers.md
   - id: architecture.application_layer
     term: Application Layer
     status: established
     context: Architecture
-    definition: Software that performs or assists business activities, including applications, integrations and AI tools.
+    definition: >-
+      The architectural concern for coordinating use cases and composing applications, integrations and AI tools. It requests governed domain operations and does not become the source of business invariants or authoritative business decisions.
     source: 09-Architecture-layers.md
   - id: architecture.application_service_layer
     term: Application Service Layer
     status: established
     context: Architecture
-    definition: Documented interfaces that expose software capabilities while shielding business workflows from implementation changes.
+    definition: >-
+      The Application Layer's documented service interface, not an additional architecture layer. It exposes and orchestrates use cases and software capabilities with explicit contracts, authorization and compatibility without redefining domain meaning.
     source: 09-Architecture-layers.md
   - id: architecture.infrastructure_layer
     term: Infrastructure Layer
     status: established
     context: Architecture
-    definition: Compute, storage, network, execution and device resources required for software operation.
+    definition: >-
+      The architectural concern for compute, storage, network, messaging, identity mechanisms, execution and operations. It implements technical facilities and transports domain-produced facts without owning business decisions or domain-event meanings.
     source: 09-Architecture-layers.md
   - id: architecture.infrastructure_service_layer
     term: Infrastructure Service Layer
     status: established
     context: Architecture
-    definition: Controlled interfaces exposing technical resources and operational contracts to applications.
+    definition: >-
+      The Infrastructure Layer's controlled service interface, not an additional architecture layer. It supplies technical facilities and operational guarantees through documented contracts; it does not authorize or invent business outcomes.
     source: 09-Architecture-layers.md
   - id: architecture.cross_cutting_requirement
     term: Cross-Cutting Requirement

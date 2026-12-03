@@ -1,8 +1,12 @@
-Before we go and define any architectural components we need to define the architecture layers.
-Three layers exist
-A business layer with above that a business service layer, the users access the business service layer
-An application layer with above that the application service layer, the business components accesses these services
-An infrastructure layer with above that the infrastructure service layer, the application components access these services.
+# 09 — Architecture Layers
+
+RustCloud distinguishes **three architectural layers** and **three corresponding service interfaces**. The service interfaces are boundaries of their respective layers, **not three additional architectural layers**:
+
+1. **Business Layer — Business Service interface:** defines the domain's business concepts, rules, decisions, authority, and outcomes within each Bounded Context. People and authorized clients request business capabilities through governed Business Service contracts; the domain model retains authority over business invariants.
+2. **Application Layer — Application Service interface:** coordinates use cases, integrations, user interaction, and AI tools. Application Services offer documented capabilities to their consumers and invoke authorized domain operations; they neither redefine domain meaning nor independently approve business decisions.
+3. **Infrastructure Layer — Infrastructure Service interface:** supplies compute, storage, messaging, identity mechanisms, and operations through controlled technical contracts. Infrastructure transports and stores authorized results but does not decide whether a business transition is valid.
+
+These are **RustCloud's architectural distinctions**, not a claim that Eric Evans defined this exact three-layer diagram. DDD's Bounded Contexts, Ubiquitous Language, Aggregates, and domain rules retain their own meanings. The interfaces are specified through RustCloud Interface Contracts (defined below).
 
 ## Business Building Blocks: The Composable Architecture
 
@@ -20,11 +24,11 @@ This is a **foundational architectural requirement** of RustCloud, not a claim t
 
 ### Relationship to the three layers
 
-| Existing layer | Role of its service layer | Example building blocks |
+| Architectural layer | Service interface responsibility | Illustrative capabilities and components |
 | --- | --- | --- |
-| **Business** | Business Services expose domain operations to people, organizations, and authorized agents. | Workspace, Document, Contract, Customer, Approval, Project |
-| **Application** | Application Services implement use cases, coordinate domain blocks, and connect external applications. | Workflow coordinator, office-editor adapter, search projection, agent tool gateway |
-| **Infrastructure** | Infrastructure Services provide transport, identity integration, storage, policy evaluation, and observability. | NATS/JetStream, OIDC integration, policy decision service, database adapters, audit storage |
+| **Business** | Business Service contracts expose governed business intentions and outcomes while the domain model enforces its rules. | Contract approval, customer management, project decisions — possible Business Building Blocks when Chapter 09's block criteria are met |
+| **Application** | Application Service contracts expose and coordinate use cases, applications, and authorized adapters. | Workflow coordinator, office-editor adapter, search projection, agent tool gateway — not automatically Business Building Blocks |
+| **Infrastructure** | Infrastructure Service contracts expose technical facilities without authority over domain outcomes. | NATS/JetStream, OIDC integration, policy decision service, database adapters, audit storage — infrastructure components, not automatically Business Building Blocks |
 
 **Dependency direction:** Business rules must not depend on NATS, a particular identity provider, an LLM, or a particular editor. Business and application layers define ports and contracts; adapters in the appropriate layer implement them. Infrastructure does not acquire authority to decide domain facts merely because it delivers messages.
 
@@ -129,10 +133,10 @@ For example, the business phrase **“approve an invoice”** remains evident fr
 
 | Layer or boundary | Recognizable expression | Meaning |
 | --- | --- | --- |
-| Business Layer | `Invoice.approve()` | The Invoice aggregate enforces the business rule for approval. |
-| Business Service | `ApproveInvoice` | A business-facing operation for authorized actors. |
+| Business Layer | Invoice approval is permitted only under the owning domain's rules | Business meaning and approval policy remain authoritative within the Invoice Bounded Context. |
+| Business Service interface | `ApproveInvoice` | A governed request for approval; the owning domain model/aggregate enforces its invariants. |
 | Application Layer | `ApproveInvoice` use case | Orchestrates the approval request without redefining its meaning. |
-| Infrastructure Layer | `InvoiceRepository`, `InvoiceApproved` event publication | Persists the invoice and transports evidence of the committed approval. |
+| Infrastructure Layer | `InvoiceRepository` persistence adapter; publication of `InvoiceApproved` | Stores the committed state and transports the domain-produced event without redefining its meaning. |
 | Audit and monitoring | `InvoiceApproved` with invoice ID, actor, and correlation ID | Makes the action understandable and traceable to non-developers. |
 | Authorized AI tools | `approve_invoice` tool mapped to `ApproveInvoice` | Uses the same business concept behind a policy-enforced interface. |
 

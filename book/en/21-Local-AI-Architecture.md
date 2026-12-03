@@ -106,7 +106,7 @@ The core architecture from Chapter 18 remains intact:
 | **RustFS** | Original documents, approved model files, relevant large artifacts, generated deliverables and recoverable object versions |
 | **redb** | Transactional indexes, job state, approved configuration, object references, model catalog and metadata that fit a key-value model |
 | **AI runtime** | Loads approved model artifacts and performs inference; it is not the authoritative store of business records |
-| **Application service** | Owns business permissions and validates business mutations |
+| **Application service** | Enforces authenticated access and application-level authorization, routes proposed mutations to the owning business service; domain rules and final business authority remain with the domain model |
 | **Backup controller** | Coordinates consistent checkpoints across object data, metadata and configurations |
 
 A model weight file can be large and relatively easy to download again, while a customer's annotated documents, permission tables and workflow results may be irreplaceable. The recovery plan should classify artifacts accordingly instead of blindly backing up everything at the same frequency.
