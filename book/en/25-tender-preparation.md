@@ -90,7 +90,7 @@ A **Business Command** asks the responsible business service to attempt an actio
 
 **Event naming:** Within the *Tender* bounded context, use readable domain names in documentation and stable machine-readable types such as `rustcloud.tender.proposal.draft-created.v1`. The event type identifies meaning; the message transport (for example, NATS) does not determine meaning.
 
-**Illustrative event envelope** (CloudEvents-inspired, with RustCloud-specific extension attributes):
+**Illustrative CloudEvents 1.0 JSON envelope** (Chapter 09 defines RustCloud extensions and provenance; all identifiers are examples):
 
 ```json
 {
@@ -105,19 +105,22 @@ A **Business Command** asks the responsible business service to attempt an actio
   "actorid": "agent-drafting-01",
   "correlationid": "workflow-TND-2042",
   "causationid": "cmd-draft-118",
-  "schema_version": 1,
+  "schemaversion": "1",
   "data": {
     "tender_id": "TND-2042",
     "proposal_id": "PR-1",
     "revision": 1,
     "status": "draft",
-    "source_evidence_ids": ["evidence-7", "evidence-9"],
+    "source_evidence_ids": [
+      "evidence-7",
+      "evidence-9"
+    ],
     "requires_human_review": true
   }
 }
 ```
 
-The example IDs and date are illustrative. In implementation, define a schema for every event type, controlled vocabulary for status, and explicit handling for personal or confidential data. **Do not place complete tender files, personal records or confidential pricing in NATS event payloads**: reference access-controlled documents instead.
+The example IDs and date are illustrative. The `correlationid` links the tender workflow; `causationid` identifies the triggering command, which is not the same thing. `source` identifies the authorized publisher; source evidence remains separately attributable through protected records. In implementation, define a schema for every event type, controlled vocabulary for status, and explicit handling for personal or confidential data. **Do not place complete tender files, personal records or confidential pricing in NATS event payloads**: reference access-controlled documents instead.
 
 Published business-event contracts must include or securely resolve: event ID, event type and version, owning context and authorized publisher, tenant, tender identity, time, actor/delegation, correlation and causation IDs, provenance, source version and relevant access classification. These metadata fields establish traceability; they do not prove the event is true by themselves. Consumers must tolerate duplicate and out-of-order delivery. Maintain an outbox at the authoritative state-owning service or use an equivalent consistency mechanism; use idempotent handlers and durable event processing where appropriate. Where another context consumes the fact, publish an explicitly mapped Integration Event rather than exposing internal domain state by default.
 

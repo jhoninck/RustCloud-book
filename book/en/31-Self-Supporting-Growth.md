@@ -138,7 +138,7 @@ The Ubiquitous Language from Chapter 09 applies equally to commercial processes.
 | `BusinessBlockReleased` | A reviewed version becomes available | Product Development |
 | `DevelopmentInvestmentApproved` | An authorized reinvestment decision is recorded | Finance |
 
-These are **proposed domain-event contracts**, not evidence that they already exist in the RustCloud runtime. Formal event schemas must include version, tenant, event ID, business object reference, provenance, time, and correlation ID, while minimizing personal data.
+These are **proposed domain-event contracts**, not evidence that they already exist in the RustCloud runtime. Formal published-event contracts must follow the Chapter 09 envelope profile: event ID, owning-context and authorized-publisher provenance, event type/schema version, tenant, business object reference, time, and correlation ID; causation identifies the immediate triggering command or event when applicable, rather than the whole growth journey. Minimize personal data and keep external evidence independently attributable.
 
 Events record completed facts. A command such as `ActivateAppliance` or `ApproveDevelopmentInvestment` is a request that the responsible service must validate before producing an event. NATS/JetStream transports messages but does not decide business policy; OIDC authenticates actors and guardrails authorize their proposed actions.
 

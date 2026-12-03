@@ -76,7 +76,7 @@ Only the service responsible for the owning domain model may establish an author
 
 ### 4.3 Suggested event envelope
 
-Use the canonical Chapter 25 contract and CloudEvents-compatible conventions where selected:
+Use the Chapter 09 Event Envelope profile and the Chapter 25 published-contract conventions. RustCloud extensions use `tenantid`, `correlationid` and `causationid`, not underscored top-level attributes:
 
 ```json
 {
@@ -86,19 +86,21 @@ Use the canonical Chapter 25 contract and CloudEvents-compatible conventions whe
   "type": "rustcloud.tender.opportunity.discovered.v1",
   "subject": "opportunity/opportunity-123",
   "time": "2026-12-02T14:00:00Z",
-  "tenant_id": "company-001",
-  "correlation_id": "process-456",
+  "tenantid": "company-001",
+  "correlationid": "process-456",
   "data": {
     "opportunity_id": "opportunity-123",
     "source_system": "bobex",
     "source_record_id": "external-id",
     "source_kind": "quotation-request",
     "evidence_reference": "evidence-789"
-  }
+  },
+  "datacontenttype": "application/json",
+  "causationid": "cmd-register-opportunity-456"
 }
 ```
 
-The `source` identifies the **RustCloud service asserting the canonical event**; `source_system` and `source_record_id` retain BOBEX provenance. External IDs and payloads must be validated and sanitized. Sensitive data should live in access-controlled stores and be referenced, not unnecessarily copied across events.
+The `source` identifies the **authorized RustCloud publisher** of the verified event; `source_system` and `source_record_id` retain BOBEX provenance in the business payload, and a protected audit record should preserve retrieval, mapping and verification evidence. The illustrative `causationid` identifies the registering command rather than the BOBEX notification itself. External IDs and payloads must be validated and sanitized. Sensitive data should live in access-controlled stores and be referenced, not unnecessarily copied across events.
 
 ## 5. Specialized Workflow
 

@@ -130,7 +130,7 @@ Commands request an action; **events report a business fact that has occurred**.
 
 All names are **proposed contracts** to be validated against existing RustCloud domain terminology before implementation. Event publication may use NATS/JetStream, but the business meaning must not depend on transport technology.
 
-### 29.7.1 Minimal event envelope
+### 29.7.1 Illustrative event envelope
 
 ```json
 {
@@ -139,17 +139,20 @@ All names are **proposed contracts** to be validated against existing RustCloud 
   "source": "rustcloud.channel-sales",
   "type": "rustcloud.channel.customer-opportunity-qualified.v1",
   "subject": "opportunity/opp-203",
-  "tenant_id": "tenant-41",
-  "correlation_id": "journey-203",
+  "tenantid": "tenant-41",
+  "correlationid": "journey-203",
   "data": {
     "opportunity_id": "opp-203",
     "partner_id": "partner-17",
     "recommended_offer_type": "business-appliance"
-  }
+  },
+  "time": "2026-12-02T12:00:00Z",
+  "datacontenttype": "application/json",
+  "causationid": "cmd-qualify-opportunity-203"
 }
 ```
 
-The example uses references rather than names, emails or contact details. Even pseudonymous references may remain personal data; access and retention controls still apply. In production, the event should also include the required CloudEvents timestamp and schema metadata, plus appropriate authentication and provenance checks.
+The example follows the Chapter 09 CloudEvents 1.0 profile. Its `time` is illustrative (CloudEvents makes `time` optional, although RustCloud expects an occurrence timestamp or a protected, resolvable equivalent); `datacontenttype` identifies JSON data, not a validated domain schema. The `correlationid` groups the channel journey and `causationid` references its triggering command. The example uses references rather than names, emails or contact details. Even pseudonymous references may remain personal data; access, provenance, schema-version policy and retention controls still apply.
 
 ## 29.8 Trust, authorization, privacy and AI
 

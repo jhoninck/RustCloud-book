@@ -151,7 +151,7 @@ An accepted offer **does not automatically prove payment, delivery, or lawful co
 
 ### 5.4 Proposed event envelope
 
-Use the Chapter 25 CloudEvents-inspired envelope and conventions, preserving tenant, actor, correlation, causation, provenance, access classification, and version. Example:
+Use the Chapter 09 Event Envelope profile and Chapter 25 conventions, preserving tenant, actor, correlation, causation, provenance, access classification, and version. Example:
 
 ```json
 {
@@ -166,7 +166,7 @@ Use the Chapter 25 CloudEvents-inspired envelope and conventions, preserving ten
   "actorid": "user-17",
   "correlationid": "workflow-L-202",
   "causationid": "cmd-publish-202",
-  "schema_version": 1,
+  "schemaversion": "1",
   "data": {
     "marketplace_id": "M-01",
     "listing_id": "L-202",
@@ -180,7 +180,7 @@ Use the Chapter 25 CloudEvents-inspired envelope and conventions, preserving ten
 }
 ```
 
-Example values are illustrative. The `source` is the RustCloud publisher asserting the validated event; the original external platform is captured separately in source provenance. Define schemas and compatibility rules before implementation; do not silently rename Chapter 25 fields. Event payloads should reference protected records instead of distributing personally identifiable information, confidential bids, or contract documents on the bus.
+Example values are illustrative. The `source` identifies the authorized RustCloud publisher of the validated event; the original external platform is captured separately in source provenance. The `correlationid` follows the listing journey and `causationid` identifies its triggering command; the IDs are not interchangeable. Define schemas and compatibility rules before implementation; do not silently rename Chapter 25 fields. Event payloads should reference protected records instead of distributing personally identifiable information, confidential bids, or contract documents on the bus.
 
 ## 6. Workflow: small, understandable, adaptive steps
 

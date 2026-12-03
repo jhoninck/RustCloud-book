@@ -88,7 +88,7 @@ A case may finish with `ErasurePartiallyCompleted` when lawful exceptions remain
 
 Use versioned, bounded-context-qualified names: e.g. `rustcloud.privacy.erasure.requested.v1`, `rustcloud.privacy.erasure.completed.v1`. The platform should maintain a registry of event schemas; event strings cannot be freely redefined by each application.
 
-**Illustrative CloudEvents-compatible envelope** (pseudonymous reference only):
+**Illustrative CloudEvents 1.0 JSON envelope** using the Chapter 09 extension profile (pseudonymous references only):
 
 ```json
 {
@@ -99,17 +99,18 @@ Use versioned, bounded-context-qualified names: e.g. `rustcloud.privacy.erasure.
   "subject": "erasure-case/case-874",
   "time": "2026-12-02T12:00:00Z",
   "datacontenttype": "application/json",
-  "tenant_id": "tenant-42",
-  "correlation_id": "case-874",
+  "tenantid": "tenant-42",
+  "correlationid": "case-874",
   "data": {
     "erasure_case_id": "case-874",
     "subject_ref": "subject-93",
     "scope": "assessment-required"
-  }
+  },
+  "causationid": "cmd-register-erasure-874"
 }
 ```
 
-References, event IDs and case IDs may themselves constitute personal data if linkable to a person; secure and retain them accordingly.
+The `correlationid` links the erasure case across participating contexts; the `causationid` points to the specific validated request that triggered this recorded fact. Neither ID proves erasure occurred. An external request and each downstream completion receipt retain separately attributable source evidence. References, event IDs and case IDs may themselves constitute personal data if linkable to a person; secure and retain them accordingly, including the metadata in this envelope.
 
 ## X002.6 NATS, JetStream and Event Sourcing
 

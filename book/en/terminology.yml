@@ -277,25 +277,48 @@ terms:
     term: Event Envelope
     status: proposed
     context: Messaging
-    definition: Message metadata describing identity, event type/version, tenant, time, actor, provenance and correlation, separate from the event payload.
+    definition: >-
+      Message wrapper separating CloudEvents 1.0 context attributes and
+      declared RustCloud extension metadata from business-specific `data`.
+      It identifies a published occurrence (`source` plus `id`), event type,
+      tenant, time, appropriate actor/delegation references, correlation,
+      causation, and schema/provenance references. Extension attribute names
+      use lowercase ASCII letters and digits, e.g. `tenantid`, `correlationid`,
+      `causationid`; underscored business fields remain permitted inside `data`.
+      The envelope alone does not prove the underlying fact or authorization.
     source: 25-tender-preparation.md
   - id: messages.correlation_id
     term: Correlation ID
     status: proposed
     context: Messaging
-    definition: Identifier connecting related messages within one business workflow or process.
+    definition: >-
+      Identifier connecting messages and work belonging to one business journey,
+      including across services and Bounded Contexts. It groups related facts
+      and requests; it does not identify their direct causes or confer authority.
+      RustCloud publishes it as the `correlationid` envelope extension.
     source: 25-tender-preparation.md
   - id: messages.causation_id
     term: Causation ID
     status: proposed
     context: Messaging
-    definition: Identifier of the operation or message that caused an event.
+    definition: >-
+      Identifier of the immediate preceding command or event that directly
+      caused a published event. Unlike a correlation identifier, it records a
+      direct causal link; roots and cases without a unique predecessor require
+      an explicit contract rule. RustCloud uses the `causationid` extension.
     source: 25-tender-preparation.md
   - id: messages.event_provenance
     term: Event Provenance
     status: proposed
     context: Messaging
-    definition: Traceable evidence of the actor, source and circumstances behind an asserted event.
+    definition: >-
+      Traceable attribution and supporting evidence for a published fact:
+      the authorized RustCloud publisher, owning domain context, trusted actor
+      or delegation, original external source and record references where
+      relevant, validation decision, and source version or evidence references.
+      `source` identifies the CloudEvents publisher, not automatically the
+      external system supplying evidence. Provenance metadata supports audit
+      but does not by itself prove truth, consent or legal compliance.
     source: 25-tender-preparation.md
   - id: messages.idempotent_consumer
     term: Idempotent Consumer

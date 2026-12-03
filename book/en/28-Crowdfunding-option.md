@@ -160,7 +160,7 @@ rustcloud.onboarding.business-block.activated.v1
 rustcloud.services.service-agreement.accepted.v1
 ```
 
-A CloudEvents-compatible event example (illustrative identifiers):
+An illustrative CloudEvents 1.0 JSON event using the Chapter 09 envelope profile (identifiers and causation are examples, not evidence of an actual deployment):
 
 ```json
 {
@@ -171,18 +171,19 @@ A CloudEvents-compatible event example (illustrative identifiers):
   "subject": "device-build/build-123",
   "time": "2026-12-02T12:00:00Z",
   "datacontenttype": "application/json",
-  "tenant_id": "infochain",
-  "correlation_id": "pledge-456",
+  "tenantid": "infochain",
+  "correlationid": "pledge-456",
   "data": {
     "build_id": "build-123",
     "hardware_profile": "rustcloud-ready-v1",
     "software_manifest_id": "sbom-123",
     "certification_profile": "infochain-certified-v1"
-  }
+  },
+  "causationid": "cmd-certify-build-123"
 }
 ```
 
-No payment details, government identity documents, delivery addresses, customer documents or secrets should appear on broadly subscribed business-event subjects. Share only necessary identifiers and secure references. Use transactional outbox, durable JetStream consumers, idempotency, schema evolution, retention limits, tenant-scoped permissions and auditable replays.
+Here `correlationid` groups the associated acquisition-to-provisioning journey, while `causationid` refers to the immediate certification request; neither establishes the identity of a payer or transfers hardware ownership. The publisher must verify the certification result and retain protected source evidence. No payment details, government identity documents, delivery addresses, customer documents or secrets should appear on broadly subscribed business-event subjects. Share only necessary identifiers and secure references. Use transactional outbox, durable JetStream consumers, idempotency, schema evolution, retention limits, tenant-scoped permissions and auditable replays.
 
 ## Scraping, Research and LLM Roles
 
