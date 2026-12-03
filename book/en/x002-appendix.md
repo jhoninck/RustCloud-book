@@ -8,6 +8,8 @@ RustCloud is intended to let European organizations operate composable Business 
 
 GDPR Article 17 establishes a conditional **right to erasure (right to be forgotten)**, not an unconditional demand to delete every historic record. The system must support applicable exceptions, such as legal retention obligations and the establishment, exercise or defence of legal claims, and record the reason for any justified partial refusal. This appendix also concerns processors, external recipients, backups and AI-derived data.
 
+**Privacy role boundaries:** A **Data Controller** determines the purposes and essential means of a particular processing operation; a **Data Processor** processes personal data on the controller's behalf under documented instructions and an applicable Article 28 arrangement. One organization may act in different roles for different processing operations. Hosting location, device rental, software authorship and administrative access do not determine the role on their own. A processor that receives a data-subject request should promptly pass it to the responsible controller through the agreed workflow and assist with rights requests; it must not independently invent an erasure basis or override documented lawful instructions. A separately responsible controller must assess its own obligations. The Privacy bounded context coordinates technical work but does not replace the legally responsible controller's decision.
+
 **Mandatory rule X002-001:** Every RustCloud-compatible block processing personal data **MUST** implement the RustCloud privacy contract or provide a documented, tested adapter that does so. Failure in one block must not be hidden by a system-wide success message.
 
 ## X002.2 Ubiquitous Language and Data Responsibility
@@ -16,13 +18,13 @@ The same DDD business terms must be recognizable in business requirements, appli
 
 | Term | Business meaning | Domain responsibility |
 | --- | --- | --- |
-| `DataSubject` | An identifiable natural person | Identity resolution with minimization and lawful verification |
-| `ErasureRequest` | A request to assess deletion of personal data | Case lifecycle, deadlines and communication |
-| `ErasureDecision` | Approved scope, exemptions and constraints | Authorized privacy/legal review |
-| `DataHolding` | A known location or derivative of personal data | Inventory, provenance and retention metadata |
-| `ErasureTask` | Work assigned to a specific block | Idempotent execution and tracking |
-| `ErasureReceipt` | Evidence of a block's completed action | Result, coverage and verification method |
-| `RetentionException` | Record retained under a documented legal ground | Restriction, review date and accountability |
+| `DataSubject` | An identified or identifiable living natural person whose personal data is processed | Subject resolution with minimization and proportionate verification; the requester may be a representative |
+| `ErasureRequest` | A data subject’s or authorized representative’s request invoking applicable erasure rights | Record as received even before verification or a decision; track controller, scope and Article 12 response dates |
+| `ErasureDecision` | Controller-accountable assessment of Article 17 grounds, holdings, lawful exceptions and applicable measures | Reasoned, reviewable determination, with scope, legal basis, actor and restrictions; not evidence of deletion |
+| `DataHolding` | Specific source, replica or derivative in which identifiable data may remain | Owning controller/processor, purpose, subject linkage, records, retention and deletion method |
+| `ErasureTask` | Authorized instruction scoped to a holding and its data-owning block | Idempotent operation, stable task ID, retries, status and reconciliation; assigning it is not deleting data |
+| `ErasureReceipt` | Attributable evidence of a particular holding-level erasure or restriction result | Authenticated issuer, task/holding reference, outcome, verification method, residuals and exceptions |
+| `RetentionException` | Item-specific justification to retain otherwise in-scope personal data under an applicable Article 17(3) ground | Cite precise basis, necessity, scope, permitted use, expiry/review and accountable decision maker |
 | `ErasureCase` | Overall coordinated process | Completion only after required tasks and exceptions are reconciled |
 
 **Business event facts are not commands.** A privacy-case event may establish that an erasure request was received or authorized, but it does not prove that every data-owning context erased its records. Each data-owning service must validate and attest its own result; the Privacy context may record an overall completion only after required receipts and exceptions are reconciled. A delivered message or a successful command acknowledgement is not proof of erasure. An LLM can draft an assessment, but must not authorize its own access, execute deletion outside approved domain commands, or publish a false completion event.
@@ -38,22 +40,22 @@ An OIDC identity asserts who is authenticated; it does not, by itself, prove the
 5. Enforce processing restrictions while a request is assessed where required, and communicate outcomes within applicable GDPR deadlines.
 6. Notify relevant recipients or processors as required under Articles 17 and 19, with evidence of attempts, failures and exceptions.
 
-The general Article 12 response window is **one month**, with an extension of up to two further months in qualifying cases and timely notice. Operational schedules must be configurable for applicable laws and controller procedures; do not treat one month as a universal technical deletion SLA.
+Under Article 12(3), the controller normally informs the requester about action taken **without undue delay and within one month of receiving the request**; where necessary because of complexity or request volume, it may extend by **up to two additional months**, but must notify the requester of the extension and reasons within the initial month. If it does not act, Article 12(4) requires a response explaining why and available remedies within the prescribed period. Verification requests must be proportionate and cannot be used to defer an otherwise actionable request indefinitely. These response deadlines are **not** a universal deadline for physically rewriting every offline backup: Article 17 additionally requires applicable erasure *without undue delay*, with safeguarded backup handling and documented restore-time reconciliation.
 
 ## X002.4 RustCloud Erasure Workflow
 
 The workflow is a coordinated saga, not an unreviewable monolithic procedure:
 
-1. **Receive** `ErasureRequest` and issue a case reference without placing directly identifying details on broadly subscribed NATS subjects.
+1. **Receive** and register `ErasureRequest` at the date received, identifying the legally responsible controller and accountable response clock; issue a case reference without placing directly identifying details on broadly subscribed NATS subjects. A request may be made in ordinary language and need not quote Article 17.
 2. **Verify** identity, agency, tenant, request scope and applicable processing restrictions.
 3. **Discover** data through registered Business Blocks and their `DataHolding` inventories, including replicas, caches, data exports, document attachments, search indexes, RAG embeddings, agent memories, backup systems and external processors.
-4. **Decide** erasure scope and any lawful retention exceptions, with human authorization where required.
-5. **Command** each block to erase, anonymize where legally and technically sufficient, or restrict identified holdings; track every task individually.
-6. **Verify** results via signed or authenticated receipts, checks against primary and derived stores, and processor acknowledgements.
+4. **Decide** per `DataHolding`: document the applicable Article 17(1) ground and, where relied upon, a **specific** Article 17(3) exception, its necessity, scope, restrictions and review. An exception for one record cannot automatically exempt all personal data or all copies; the accountable controller approves the decision.
+5. **Command** each data-owning block by a stable `ErasureTask` identifier to erase, irreversibly anonymize where legally and technically sufficient, or restrict identified holdings as decided; track pending, failed and verified outcomes separately. Pseudonymization is not erasure.
+6. **Verify** results through authenticated, holding- and task-specific `ErasureReceipt` records and independent checks of primary and derived stores. A broker acknowledgment, accepted task, processor notification or unverified self-report is not a completed erasure receipt; obtain processor evidence as required.
 7. **Protect recovery** with erasure replay checkpoints, so restoring a historical backup does not reintroduce erased data into production.
-8. **Close and communicate** only when mandatory tasks are complete, exceptions are justified, and unresolved failures are flagged accurately to the controller and requester.
+8. **Close and communicate** a truthful decision and outcome on the applicable Article 12 timeline, distinguishing complete erasure, lawful partial retention, pending processor action and failed tasks. Do not silently call a case complete while required work remains unresolved; give the requester grounds for any refusal or restriction and applicable rights information.
 
-A case may finish with `ErasurePartiallyCompleted` when lawful exceptions remain; it must not be called fully erased merely because a workflow timed out.
+A case may finish with `ErasurePartiallyCompleted` only after in-scope required tasks are reconciled and remaining lawful exceptions are specifically justified; operational failures or unknown outcomes remain **pending or failed**, not legally justified retention. A workflow timeout is never proof of erasure. Assess recipient notification under Article 19 (unless impossible or involving disproportionate effort), and Article 17(2) obligations where the controller made the data public; do not confuse a processor notification with proof that its deletion task succeeded.
 
 ## X002.5 Canonical Commands and Business Event Messages
 
@@ -75,16 +77,16 @@ A case may finish with `ErasurePartiallyCompleted` when lawful exceptions remain
 | --- | --- |
 | `PersonalDataErasureRequested` | Case was registered |
 | `PersonalDataHoldingsDiscovered` | Discovery result snapshot committed |
-| `PersonalDataErasureScopeDetermined` | Authorized legal and technical scope recorded |
+| `PersonalDataErasureScopeDetermined` | Controller-accountable decision and item-specific exception assessment recorded; not yet deletion |
 | `PersonalDataErasureAuthorized` | Approved tasks may execute |
 | `PersonalDataErasureStarted` | Execution was initiated |
-| `PersonalDataErased` | One block verified its specified action |
+| `PersonalDataErased` | One owning block verified an identified holding-level action with a protected Erasure Receipt |
 | `PersonalDataProcessingRestricted` | A block has enforced a restriction |
-| `PersonalDataRetentionRequired` | Documented exception applies to identified holdings |
+| `PersonalDataRetentionRequired` | A specific Article 17(3) justification, restrictions and review apply to identified holdings |
 | `PersonalDataErasureFailed` | A specified task failed or exhausted retries |
 | `PersonalDataRecipientNotified` | External notification was completed |
-| `PersonalDataErasurePartiallyCompleted` | Permitted exceptions remain; required tasks reconciled |
-| `PersonalDataErasureCompleted` | All in-scope erasure obligations verified |
+| `PersonalDataErasurePartiallyCompleted` | In-scope tasks reconciled and justified retained holdings remain; not an unresolved failure |
+| `PersonalDataErasureCompleted` | All in-scope data-owning actions verified and recorded; not established by broker delivery |
 
 Use versioned, bounded-context-qualified names: e.g. `rustcloud.privacy.erasure.requested.v1`, `rustcloud.privacy.erasure.completed.v1`. The platform should maintain a registry of event schemas; event strings cannot be freely redefined by each application.
 
@@ -187,6 +189,8 @@ privacy:
 8. Verify that LLM tools cannot retrieve erased personal details and cannot fabricate completion receipts.
 9. Inspect audit evidence, deadlines, tenant separation, retries and failure handling.
 
+**Role and evidence check:** A platform-operated privacy workflow is not a replacement for the controller's Article 12 response duty, Article 17 decision or Article 19 notification duties. Each `DataHolding` and `ErasureTask` has an accountable organization and bounded-context owner; separate processing roles and retention rules may apply to different records. Test that an Article 17(3) legal-claims or statutory-retention exception is applied only where necessary and does not prevent deletion of unrelated contact data.
+
 **Mandatory rule X002-006:** A block MUST NOT receive a RustCloud privacy-compatibility claim until its defined test profile passes. A failing or unreachable block must produce a visible exception, never a false global success.
 
 ## X002.11 Implementation Priorities
@@ -217,7 +221,7 @@ privacy:
 
 ## X002.13 Legal and Regulatory References
 
-- GDPR Regulation (EU) 2016/679, Articles 5, 12, 17, 19, 25 and 32: <https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/>
+- GDPR Regulation (EU) 2016/679, Articles 4(1), 4(7)–(8), 5, 12, 17, 19, 25, 28 and 32: <https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/>
 - European Commission, responding to individuals' data protection requests: <https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en>
 - European Data Protection Board, *2025 Coordinated Enforcement Framework report on the right to erasure* (published February 2026): <https://www.edpb.europa.eu/system/files/documents/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf>
 - CNIL, *Ensuring and facilitating the exercise of data subjects' rights* (AI model-specific challenges): <https://www.cnil.fr/fr/node/165882>

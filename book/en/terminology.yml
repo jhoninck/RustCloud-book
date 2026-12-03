@@ -663,49 +663,110 @@ terms:
     term: Data Subject
     status: proposed
     context: Privacy
-    definition: An identifiable natural person whose personal data is processed.
+    definition: >-
+      Identified or identifiable living natural person to whom processed personal
+      data relates. The requester may be that person or an appropriately verified
+      representative; identity verification is proportionate and distinct from
+      the controller's assessment of the requested action.
     source: x002-appendix.md
   - id: privacy.erasure_request
     term: Erasure Request
     status: proposed
     context: Privacy
-    definition: Request to assess deletion of personal data under applicable legal conditions.
+    definition: >-
+      Received expression of an individual's or authorized representative's wish
+      to erase personal data under applicable rights, recorded with date,
+      responsible controller, scope and communication channel. A valid request
+      need not cite GDPR Article 17 and is not itself an Erasure Decision,
+      authorization for deletion or evidence of completed erasure.
     source: x002-appendix.md
   - id: privacy.erasure_decision
     term: Erasure Decision
     status: proposed
     context: Privacy
-    definition: Authorized determination of erasure scope, applicable exceptions and constraints.
+    definition: >-
+      Controller-accountable, reasoned assessment of an Erasure Request against
+      the applicable Article 17(1) grounds and any narrowly applicable Article
+      17(3) exceptions, specifying Data Holdings, erasure or restriction actions,
+      review rights and responsible decision maker. A decision authorizes and
+      scopes tasks but does not verify execution or imply blanket retention.
     source: x002-appendix.md
   - id: privacy.data_holding
     term: Data Holding
     status: proposed
     context: Privacy
-    definition: Known location or derivative of personal data for inventory and retention handling.
+    definition: >-
+      Identified primary record, replica, index, log, backup, processor copy or
+      AI-derived record that contains or may link to personal data. Inventory
+      records its accountable data owner, purpose, location, subject references,
+      provenance, lifecycle and applicable retention or deletion mechanism.
     source: x002-appendix.md
   - id: privacy.erasure_task
     term: Erasure Task
     status: proposed
     context: Privacy
-    definition: Assigned, idempotent personal-data action to be performed by a specific block.
+    definition: >-
+      Stable, authorized and idempotent instruction to a named data-owning block
+      to erase, sufficiently anonymize or restrict specified Data Holdings under
+      a recorded Erasure Decision. Assignment, dispatch and broker acknowledgment
+      are not proof of completion; outcomes require separate verification and
+      replay-safe deduplication.
     source: x002-appendix.md
   - id: privacy.erasure_receipt
     term: Erasure Receipt
     status: proposed
     context: Privacy
-    definition: Verifiable evidence that a specific block performed its authorized privacy action.
+    definition: >-
+      Attributable, authenticated evidence of the result of a particular
+      Erasure Task for identified holdings, with task identifier, accountable
+      processor or data-owning service, scope, time, verification method,
+      remaining exceptions and any failure. A successful transport acknowledgment
+      or an unverified claim does not count as a completion receipt.
     source: x002-appendix.md
   - id: privacy.retention_exception
     term: Retention Exception
     status: proposed
     context: Privacy
-    definition: Lawfully justified reason to preserve specified information despite an erasure request.
+    definition: >-
+      Documented Article 17(3) or otherwise applicable lawful reason to retain
+      specific personal data despite an Erasure Request, only to the necessary
+      extent. Record legal ground, holdings, purpose, restrictions, authorized
+      decision, expiry or review and communications. The exception does not
+      justify blanket retention of unrelated records.
     source: x002-appendix.md
   - id: privacy.right_to_erasure
     term: Right to Erasure (Right to Be Forgotten)
     status: established
     context: Privacy
-    definition: Conditional GDPR Article 17 right requiring erasure when its grounds apply, subject to statutory exceptions.
+    definition: >-
+      Conditional GDPR Article 17 right to obtain erasure without undue delay
+      when applicable statutory grounds are met, subject to specific Article
+      17(3) exceptions. Controllers must assess and communicate under Article
+      12, coordinate relevant recipients under Article 19 and verify relevant
+      downstream and derived holdings; a request is not an automatic deletion.
+    source: x002-appendix.md
+  - id: privacy.data_controller
+    term: Data Controller
+    status: proposed
+    context: Privacy
+    definition: >-
+      Natural or legal person, public authority, agency or other body determining
+      the purposes and essential means of a particular personal-data processing
+      operation under GDPR Article 4(7). Accountable for lawful rights decisions,
+      communications and obligations, including where processors perform work.
+      Role is processing-specific, not assigned solely by device ownership.
+    source: x002-appendix.md
+  - id: privacy.data_processor
+    term: Data Processor
+    status: proposed
+    context: Privacy
+    definition: >-
+      Natural or legal person, public authority, agency or other body processing
+      personal data on behalf of a controller under GDPR Article 4(8) and
+      applicable Article 28 arrangements. Acts on documented instructions,
+      provides appropriate assistance and evidence for rights requests, and
+      cannot independently set another controller's erasure decisions. One
+      organization may hold different roles for different processing operations.
     source: x002-appendix.md
   - id: commercial.infochain_certified_deployment
     term: Infochain-Certified Deployment

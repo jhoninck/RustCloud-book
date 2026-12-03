@@ -316,7 +316,7 @@ Local control can reduce external dependencies and clarify data residency, but *
 
 RustCloud must address:
 
-- Defined data-controller and processor responsibilities, including support access.
+- Document the Data Controller and Data Processor roles **per processing operation**, including support access, subprocessors and contractual instructions (GDPR Articles 4 and 28). A self-hosted deployment or device rental does not itself assign those roles. Route rights requests to the accountable controller, with processors assisting as required; use the Erasure Request, Erasure Decision and holding-specific verification process in Appendix X002.
 - Data minimization and appropriate retention for accounts and logs.
 - Transparent access and administrative change records.
 - Privileged-access review, leaver deprovisioning and access recertification.

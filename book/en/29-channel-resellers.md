@@ -22,7 +22,7 @@ The first commercial focus is the **EU market**, where local operational control
 | **Independent Telecom Shop Owner** | Local access, demonstration, trust, rental referrals and first-line assistance | Local consumer and small-business relationships | Demonstrate, qualify, refer or arrange rentals, help onboard customers and route support requests |
 | **Equipment Wholesaler** *(optional)* | Stock availability, fulfilment, logistics and channel access | Typically business-to-business, supplying the channel | Source approved devices, manage inventory and shipment, track serial numbers and returns, enable partner supply |
 
-A wholesaler may introduce new resellers, but it does not automatically become the owner of the end-customer relationship. A telecom shop does not automatically become a hardware technician or data processor. Roles must be assigned explicitly by agreement.
+A wholesaler may introduce new resellers, but it does not automatically become the owner of the end-customer relationship. A telecom shop does not automatically become a hardware technician or Data Processor. For customer onboarding, direct marketing, installation and support, determine controller/processor status **per processing activity**, actual purposes and means, and Article 28 instructions where applicable. A reseller receiving an Erasure Request must route it to the responsible controller under its applicable obligations rather than assume that all customer data can be deleted without an Erasure Decision (Appendix X002).
 
 ### 29.2.1 Telecom providers
 
@@ -161,7 +161,7 @@ The example follows the Chapter 09 CloudEvents 1.0 profile. The JSON `subject` i
 - **NATS/JetStream:** transports durable published messages; follow the Chapter 09 outbox, stable event identity, consumer deduplication, acknowledgment and bounded-retry requirements. Replayed messages must not duplicate partner commissions, commercial commitments, appliance activations or customer notifications; reconcile uncertain external outcomes explicitly.
 - **LLM assistance:** may explain products, draft proposals, summarize customer requirements and support queries from approved sources; it may not approve a partner, invent stock availability, finalize prices or falsely report device activation.
 - **Data minimization:** no unnecessary customer identifiers in events, analytics or AI prompts.
-- **Right to erasure:** comply with the applicable workflows specified in `x002-appendix.md`, including lawful retention exceptions and downstream copies.
+- **Right to erasure:** route requests to the legally responsible Data Controller; coordinate provider and partner Data Holdings, holding-specific Erasure Tasks, verified Erasure Receipts, Article 19 recipients and any narrowly justified Retention Exceptions under `x002-appendix.md`.
 
 Customer-controlled processing on a rented on-premises appliance is the selling point, **not an unsupported promise that on-premises hardware automatically satisfies GDPR**.
 
