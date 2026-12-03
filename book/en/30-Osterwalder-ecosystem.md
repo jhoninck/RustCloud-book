@@ -103,7 +103,7 @@ The business model must account separately for fixed platform costs, device-leve
 
 ### 9. Revenue Streams — What can customers choose to pay for?
 
-- Certified appliance sales or approved hardware bundles.
+- Recurring rental fees for Infochain-owned, certified RustCloud appliances.
 - Installation, migration, configuration, integration, and training.
 - Optional maintenance, support, monitoring, and service-level agreements.
 - Managed upgrades, backup assistance, and operational services under customer-approved contracts.
@@ -122,7 +122,7 @@ The canvas is not nine independent lists. Its commercial logic is a sequence:
 4. **Key resources and activities** keep the platform secure, composable, understandable, and maintainable.
 5. **Revenue streams and costs** show whether hardware acquisition can lead to financially sustainable, optional long-term services.
 
-A successful campaign or device sale is not, on its own, evidence of a sustainable service business. Track installations, activation, ongoing usage, support demand, customer satisfaction, and renewal economics separately.
+A successful campaign or initial appliance rental is not, on its own, evidence of a sustainable service business. Track installations, activation, ongoing usage, support demand, customer satisfaction, and renewal economics separately.
 
 ## 30.5 Connection to the RustCloud architecture
 

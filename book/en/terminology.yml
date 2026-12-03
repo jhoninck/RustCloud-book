@@ -41,6 +41,19 @@ terms:
       subject to explicit customer choice and applicable governance controls;
       local-first does not imply offline-first or automatic GDPR compliance.
     source: 00-Introduction.md
+  - id: product.managed_ai_appliance
+    term: Managed AI Appliance
+    status: proposed
+    context: Device and Deployment
+    definition: >-
+      An Infochain-owned, rented business appliance hosting customer-controlled
+      business applications, data services and local AI, with defined
+      provisioning, security, update, support and recovery responsibilities.
+      RustCloud appliance sales are excluded. Software license rights may
+      permit independent deployments, but such deployments do not represent
+      Infochain appliance sales. Local processing does not by itself establish
+      GDPR compliance.
+    source: 00-Introduction.md
   - id: architecture.business_layer
     term: Business Layer
     status: established

@@ -16,7 +16,7 @@ The proposed cycle is:
 
 1. **Acquire customers** through documentation, word of mouth, crowdfunding, telecom providers, independent telecom shop owners, and selected equipment wholesalers.
 2. **Deploy useful systems** on customer-controlled infrastructure, with local AI and independently licensed LEGO blocks where appropriate.
-3. **Earn revenue** from devices, integration, optional installation, maintenance, certification, and support.
+3. **Earn revenue** from recurring appliance rental, integration, installation, maintenance, certification, and support.
 4. **Reinvest the contribution** remaining after hardware, logistics, channel compensation, service obligations, compliance, and operating costs.
 5. **Improve reusable blocks** in response to validated customer needs rather than creating one-off custom software for each sale.
 6. **Increase retention and referrals** by making installations more useful and dependable over time.
@@ -98,7 +98,7 @@ Traditional computer shops are not the target channel.
 
 ### Revenue
 
-Possible sources are appliance sales or leasing, professional onboarding, supported configuration, optional maintenance, integration, certification, and customer-funded development of broadly reusable blocks. Open-source licensing rights remain distinct from paid services and official branding.
+Possible sources are recurring appliance rental, professional onboarding, supported configuration, optional maintenance, integration, certification, and customer-funded development of broadly reusable blocks. RustCloud appliances are not sold to end customers. Open-source licensing rights remain distinct from paid services and official branding.
 
 ### Product development
 
@@ -128,12 +128,12 @@ The Ubiquitous Language from Chapter 09 applies equally to commercial processes.
 | Proposed business event | Meaning | Primary context |
 | --- | --- | --- |
 | `CustomerAcquired` | A new commercial relationship is established | Customer Relationships |
-| `ApplianceOrdered` | An accepted order is recorded | Sales |
+| `ApplianceRentalAgreed` | An authorized rental agreement is recorded | Rental Contract |
 | `ApplianceActivated` | A deployed appliance passes activation checks | Deployment |
 | `SupportContractActivated` | A support agreement becomes effective | Support |
 | `SupportContractRenewed` | A support agreement is renewed | Support |
 | `CustomerReferred` | A customer-originated introduction is recorded | Customer Relationships |
-| `PartnerSaleCompleted` | A qualifying partner sale has been completed | Channel Sales |
+| `PartnerRentalReferralConfirmed` | An authorized partner rental referral has been confirmed | Channel Relationships |
 | `BusinessBlockRequested` | A capability need is formally recorded | Product Development |
 | `BusinessBlockReleased` | A reviewed version becomes available | Product Development |
 | `DevelopmentInvestmentApproved` | An authorized reinvestment decision is recorded | Finance |

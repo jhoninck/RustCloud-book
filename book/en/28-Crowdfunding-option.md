@@ -3,7 +3,7 @@
 
 # 28 — Crowdfunding Option: EU-First Customer Acquisition Through Hardware and Services
 
-> **Status:** Proposed RustCloud/Infochain commercial architecture. The examples below are independent external projects, not RustCloud partners, endorsements, or evidence that RustCloud has launched a campaign. This section describes a possible **reward-based pre-order campaign**, not an offer of securities or investment returns.
+> **Status:** Proposed RustCloud/Infochain commercial architecture. The examples below are independent external projects, not RustCloud partners, endorsements, or evidence that RustCloud has launched a campaign. This section describes a possible **reward-based customer-acquisition and rental-pilot campaign**, not a device pre-order, a transfer of hardware ownership, or an offer of securities or investment returns.
 
 ## Objective: Acquire Customers, Not Merely Capital
 
@@ -15,9 +15,9 @@ The desired outcome is not merely a high pledge total. It is a qualified communi
 
 The initial campaign is **EU-first**, prioritizing small and medium-sized businesses, professional service firms and organizations that value European data protection, independent operations and local AI. Shipping, language coverage, country-specific consumer obligations and device conformity must be selected according to verified delivery capability; **EU-first does not imply immediate availability in every EU Member State**.
 
-**Positioning:** *RustCloud — Your Business. Your Data. Your AI.* The official device is a practical way for a customer to operate RustCloud on infrastructure they control, while Infochain offers optional onboarding, integration, certified configurations and support.
+**Positioning:** *RustCloud — Your Business. Your Data. Your AI.* The rented official device is a practical way for a customer to control its local data and workloads while Infochain retains ownership of the appliance hardware and offers agreed onboarding, integration, maintenance and support.
 
-**GDPR accuracy is mandatory:** SaaS is not inherently incompatible with GDPR. Properly designed SaaS and cloud services can comply, including through lawful controller/processor arrangements, security controls and mechanisms for applicable international transfers. Customer-owned/on-premises deployment can reduce reliance on external data processors and data transfers, but **does not automatically make a company GDPR-compliant**: the customer remains responsible for lawful processing, rights requests, retention, access control, breach handling and other applicable requirements.
+**GDPR accuracy is mandatory:** SaaS is not inherently incompatible with GDPR. Properly designed SaaS and cloud services can comply, including through lawful controller/processor arrangements, security controls and mechanisms for applicable international transfers. Customer-controlled/on-premises deployment can reduce reliance on external data processors and data transfers, but **does not automatically make a company GDPR-compliant**: the customer remains responsible for lawful processing, rights requests, retention, access control, breach handling and other applicable requirements.
 
 The campaign's differentiator is therefore **control, verifiability and choice**, not a blanket legal claim against SaaS.
 
@@ -55,7 +55,7 @@ Offer clear, verifiable deployment choices:
 
 | Deployment | Data location and control | External access | Commercial services |
 | --- | --- | --- | --- |
-| Customer-owned appliance | Business data stored on hardware controlled by the customer | Disabled by default unless an integration is explicitly enabled | Optional installation, security maintenance, recovery support |
+| Infochain-owned rented appliance on customer premises | Customer governs its business data and authorized use; Infochain owns the appliance hardware | Disabled by default unless an integration is explicitly enabled | Contracted rental, installation, security maintenance and recovery support |
 | Customer-controlled private infrastructure | Hosted at a location chosen by the customer, subject to contractual arrangements | Governed by customer-configured access and network policies | Optional managed configuration and monitoring |
 | EU-hosted managed deployment (future option) | An EU data center with documented processing and subcontracting arrangements | Contractually and technically controlled | Optional managed service, with GDPR controller/processor terms |
 
@@ -67,7 +67,7 @@ Offer clear, verifiable deployment choices:
 - Require affirmative, granular configuration of remote AI tools, telemetry, support access and optional cloud connectors; document data destinations and retention.
 - Provide encryption in transit and at rest where appropriate, tenant separation, OIDC-based identity integration, audit logs, backup and recovery controls, user-access management, retention/deletion facilities, and tested software updates.
 - Keep sensitive personal data and confidential business records out of broadly subscribed NATS business-event payloads. Publish necessary identifiers and secure references only.
-- Establish processing-role documentation (controller, processor, subprocessor) based on who actually determines purposes and means and who can access personal data; selling hardware alone is not the same as processing data on the customer's behalf.
+- Establish processing-role documentation (controller, processor, subprocessor) based on who actually determines purposes and means and who can access personal data; owning or renting hardware alone does not determine whether Infochain processes personal data on the customer's behalf.
 - Document data portability, customer exit and restoration from backups so the customer can operate without continued Infochain services.
 - For any international data transfer, assess GDPR Chapter V requirements and any necessary safeguards; EU hosting alone is not a guarantee of no transfers if remote access or subprocessors are involved.
 - Never claim **“GDPR certified,” “fully compliant,” “no data leaves the EU,” or “zero external access”** unless the claim is independently supportable for the specific deployment and configuration.
@@ -82,11 +82,11 @@ Organize reward options around *what is actually delivered*, rather than vague a
 | --- | --- | --- |
 | Community supporter | Development updates, public demos and feedback access | Community participation |
 | RustCloud evaluation kit | Documented install and evaluation material, only if actually deliverable | Assisted evaluation |
-| RustCloud Ready device | Defined hardware specification, tested operating image, setup instructions, declared warranty | Installation, updates, monitoring or support |
-| Small-business pilot | Device plus explicitly scoped initial configuration and workshop | Business Block configuration and integration |
-| Design partner | Pilot hardware, scheduled discovery sessions, feedback and agreed deliverables | Longer-term deployment or co-development contract |
+| RustCloud rental pilot | Time-limited use of an Infochain-owned appliance, tested operating image and clearly stated return conditions | Optional continuation under a rental and support agreement |
+| Small-business pilot | Time-limited appliance rental plus scoped initial configuration and workshop | Continued rental, Business Block configuration and integration |
+| Design partner | Temporary use of rented pilot hardware, scheduled discovery sessions, feedback and agreed deliverables | Longer-term rental or co-development contract |
 
-The campaign must publish the actual specifications, included software, expected delivery window, geographic availability, taxes, shipping charges, warranty and support scope. **Do not promise feature-complete software, guaranteed AI performance, lifetime support, or unlimited integrations unless operationally and contractually justified.**
+The campaign must publish the actual specifications, included software, rental duration and fees, expected delivery window, geographic availability, taxes, shipment and return charges, equipment ownership, damage and replacement rules, and support scope. **Do not promise feature-complete software, guaranteed AI performance, lifetime support, or unlimited integrations unless operationally and contractually justified.**
 
 **Source freedom and commercial services:** Any AGPLv3-covered source and binaries remain subject to AGPLv3, including applicable redistribution and corresponding-source duties. Infochain may control its own official certification, branded services and support contracts, but cannot take away freedoms granted to recipients by covered software licenses. See [Appendix X001](x001-appendix.md) for the licensing boundaries; review the final hardware/distribution terms legally.
 
@@ -97,8 +97,8 @@ The following is an adaptable workflow, **not an SAP-style collection of compuls
 1. **Demonstrate the problem.** Explain document fragmentation, disconnected business workflows and uncertainty around externally hosted AI; show a working RustCloud demonstration.
 2. **Capture interest with consent.** Record prospective customer needs, company segment, hardware preferences and contact permissions.
 3. **Qualify a business use case.** Identify the first beneficial Business Building Blocks: documents, tender preparation, marketplace participation, CRM or another domain.
-4. **Offer a clear reward.** Make the device configuration, services, exclusions and delivery conditions understandable before accepting a pledge.
-5. **Confirm campaign outcome.** Record the platform's verified funding and payment outcome, distinguishing a pledge from a completed purchase or fulfilled order.
+4. **Offer a clear reward.** Make the rental period, device configuration, ownership, return obligations, services, exclusions and delivery conditions understandable before accepting a pledge.
+5. **Confirm campaign outcome.** Record the platform's verified funding and payment outcome, distinguishing a pledge from an executed rental agreement or fulfilled service commitment.
 6. **Provision the device.** Manufacture or source parts, test firmware/software, record software bills of materials, and prepare required source and installation information.
 7. **Deliver and onboard.** Ship, confirm receipt, configure tenant identity, explain data ownership and obtain permission for optional services.
 8. **Learn through actual usage.** Invite feedback and analyze aggregate product needs; do not silently train on customer documents or business data.
@@ -234,7 +234,7 @@ Personal data protection and product cybersecurity are related but separate lega
 
 ## Funding and Legal Classification
 
-This chapter proposes **reward/pre-order crowdfunding**, not equity crowdfunding, transferable securities or investor returns. The EU European Crowdfunding Service Providers Regulation (EU) 2020/1503 primarily addresses investment- and lending-based crowdfunding for business; a reward-based campaign has a different regulatory profile but still needs review of applicable consumer, tax, platform, privacy and product laws. Infochain should obtain jurisdiction-specific advice before launch.
+This chapter proposes **reward-based crowdfunding for evaluation and rental pilots**, not device pre-orders, equity crowdfunding, transferable securities or investor returns. The EU European Crowdfunding Service Providers Regulation (EU) 2020/1503 primarily addresses investment- and lending-based crowdfunding for business; a reward-based campaign has a different regulatory profile but still needs review of applicable consumer, tax, platform, privacy and product laws. Infochain should obtain jurisdiction-specific advice before launch.
 
 **Further references:**
 

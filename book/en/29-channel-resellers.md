@@ -19,14 +19,14 @@ The first commercial focus is the **EU market**, where local operational control
 | Business role | Primary contribution | Customer relationship | Expected responsibility |
 | --- | --- | --- | --- |
 | **Telecom Service Provider** | Connectivity, business subscriptions, installation and managed service offerings | Direct business account relationship | Qualify demand, bundle eligible services, provision connectivity, coordinate activation and support |
-| **Independent Telecom Shop Owner** | Local access, demonstration, trust, sales and first-line assistance | Local consumer and small-business relationships | Demonstrate, qualify, refer or sell, help onboard customers and route support requests |
+| **Independent Telecom Shop Owner** | Local access, demonstration, trust, rental referrals and first-line assistance | Local consumer and small-business relationships | Demonstrate, qualify, refer or arrange rentals, help onboard customers and route support requests |
 | **Equipment Wholesaler** *(optional)* | Stock availability, fulfilment, logistics and channel access | Typically business-to-business, supplying the channel | Source approved devices, manage inventory and shipment, track serial numbers and returns, enable partner supply |
 
 A wholesaler may introduce new resellers, but it does not automatically become the owner of the end-customer relationship. A telecom shop does not automatically become a hardware technician or data processor. Roles must be assigned explicitly by agreement.
 
 ### 29.2.1 Telecom providers
 
-Telecom providers can offer RustCloud alongside business internet, secure networking, managed connectivity, telephony and continuity services. Their recurring-service experience matters more than a one-off appliance sale.
+Telecom providers can offer RustCloud alongside business internet, secure networking, managed connectivity, telephony and continuity services. Their recurring-service experience aligns with RustCloud appliance rental rather than one-off device sales.
 
 Possible offer: **Business connection + RustCloud appliance + activation + optional Infochain-certified maintenance**. The exact bundled services, invoices and responsibilities are contractual decisions.
 
@@ -38,7 +38,7 @@ A shop needs a short demonstration, a small number of clearly described offers, 
 
 ### 29.2.3 Equipment wholesalers
 
-A qualifying wholesaler may purchase or stock approved networking, compute, storage or appliance hardware and supply it to telecom-channel partners. This role is particularly useful when an EU rollout requires local stock, returns handling and predictable delivery.
+A qualifying wholesaler may procure or stock approved networking, compute, storage or appliance hardware for Infochain and its telecom-channel partners. This is business-to-business equipment procurement, not a sale of a RustCloud appliance to an end customer. This role is particularly useful when an EU rollout requires local stock, returns handling and predictable delivery.
 
 The wholesaler may distribute **approved device configurations**, but should not independently claim Infochain certification or modify a certified image without an agreed revalidation process. Any import, manufacturer or distributor duties depend on the real supply chain and applicable EU product legislation.
 
@@ -160,11 +160,11 @@ The example uses references rather than names, emails or contact details. Even p
 - **Data minimization:** no unnecessary customer identifiers in events, analytics or AI prompts.
 - **Right to erasure:** comply with the applicable workflows specified in `x002-appendix.md`, including lawful retention exceptions and downstream copies.
 
-Customer-owned deployment should be a selling point, **not an unsupported promise that on-premises hardware automatically satisfies GDPR**.
+Customer-controlled processing on a rented on-premises appliance is the selling point, **not an unsupported promise that on-premises hardware automatically satisfies GDPR**.
 
 ## 29.9 Partner economics without premature assumptions
 
-The channel model may support resale margins, referrals, activation fees, recurring service revenue and wholesale discounts. **No fixed percentage or exclusivity commitment is assumed here.** Each agreement must explicitly identify:
+The channel model may support rental referral commissions, activation fees, recurring service revenue and equipment procurement discounts; it does not offer end-customer RustCloud appliance resale margins. **No fixed percentage or exclusivity commitment is assumed here.** Each agreement must explicitly identify:
 
 - Who is seller of record and who invoices the customer.
 - Who owns the end-customer relationship and handles privacy requests.
@@ -174,7 +174,7 @@ The channel model may support resale margins, referrals, activation fees, recurr
 - Who bears returns, warranty, payment, stock and customer-service obligations.
 - What happens if a partner exits the network or a customer changes provider.
 
-Partners should not gain unnecessary access to customer documents or LLM memories solely because they sold the appliance.
+Partners should not gain unnecessary access to customer documents or LLM memories solely because they arranged the appliance rental.
 
 ## 29.10 Hardware compliance and open-source boundaries
 

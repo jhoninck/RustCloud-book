@@ -8,7 +8,7 @@
 
 ## 13.1 The question is not “Which chip is fastest?”
 
-RustCloud is intended to be a **rented, locally installed business appliance**. It must keep files, business applications and private AI working at an SME's premises, and it must be reproducible, centrally maintained and replaceable when hardware fails. The appliance is part of a business service, not a personal AI workstation or a benchmark demonstration.
+RustCloud provides a **rented, locally installed Managed AI Appliance**, with Infochain retaining ownership of the rented hardware. Device sales are outside this business model; independently built deployments permitted by applicable software licenses are a separate matter, not an Infochain appliance sale. It must keep files, business applications and private AI working at an SME's premises, and it must be reproducible, centrally maintained and replaceable when hardware fails. The appliance is part of a business service, not a personal AI workstation or a benchmark demonstration.
 
 Consequently, a winning processor does not necessarily make a winning appliance. The right comparison considers the *entire operational system*:
 
