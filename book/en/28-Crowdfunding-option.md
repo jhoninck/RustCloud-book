@@ -147,7 +147,7 @@ An event records a **verified occurrence** and is not itself a request to perfor
 | `ImprovementProposalApproved` | Authorized review accepts a proposed change | Roadmap, implementation |
 | `RefundConfirmed` | Refund verified with payment provider | Finance, customer relationship |
 
-**Not every integration must use every event.** The relevant bounded context owns its state and authoritative events; external crowdfunding platforms are evidence sources, not the domain authority for unrelated processes.
+**Not every integration must use every event.** Each listed name is a *proposed* contract whose authoritative owner and external evidence requirements must be specified before implementation. In particular, pledges, payment confirmations, campaign funding, shipment and delivery may first arrive as third-party assertions; the responsible RustCloud context must validate the applicable receipt or trusted provider response before recording its own fact. The relevant Bounded Context owns its state and authoritative events; an external crowdfunding platform may be authoritative for its own platform transactions but not for unrelated RustCloud domain outcomes. Published cross-context events require versioned mappings and authorized producers.
 
 Suggested NATS subject convention:
 

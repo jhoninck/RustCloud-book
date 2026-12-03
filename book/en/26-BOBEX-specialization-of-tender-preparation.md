@@ -72,7 +72,7 @@ A BOBEX *lead* may not be a formal *tender*. The adapter must preserve the origi
 - **Domain event:** `ProposalDraftCreated` records a fact after a successful operation.
 - **External notification:** a BOBEX message or status update is evidence, **not automatically an authoritative RustCloud event**.
 
-Only the owning RustCloud domain service may emit its authoritative state-change event after validation and persistence. LLMs and scrapers may propose commands or attach evidence; they must not forge `ProposalApproved`, `TenderSubmitted`, or `TenderAwarded`.
+Only the service responsible for the owning domain model may establish an authoritative RustCloud state-change event after validation and persistence. An authorized publisher may relay a versioned integration representation of that fact, but must not independently assert it. A BOBEX notification, receipt, or status change stays attributable to BOBEX until mapped and verified under the receiving RustCloud context; it cannot be republished as `ProposalApproved`, `TenderSubmitted`, or `TenderAwarded` solely because its wording looks similar. LLMs and scrapers may propose commands or attach evidence, not forge domain outcomes.
 
 ### 4.3 Suggested event envelope
 

@@ -47,6 +47,8 @@ These are **domain concepts and logical responsibilities**, not nine automatical
 | **9. Submit** | Have the correct files and signatures reached the correct destination on time? | `TenderSubmissionRequested`, `TenderSubmitted` | Authorized person performs/authorizes submission |
 | **10. Learn** | What changed, what worked, what failed, and what should be reused? | `TenderOutcomeRecorded`, `TenderLearningAccepted` | Validate lessons before they become reusable guidance |
 
+Names ending in `Requested` in this table (for example `ProposalReviewRequested`) denote **recorded facts that a request was submitted** when emitted as events; they are not the imperative commands that ask the service to act. A submitted request can be recorded even if the requested review, approval or submission has not yet happened. The command and the recorded-request event require separate contracts and distinct outcomes.
+
 Not all tenders need all steps in the same order. Steps can be skipped, repeated or run concurrently when the company's policy and the buyer's rules permit. **Submission deadlines, mandatory forms, signature requirements and official corrections are constraints, not optional workflow preferences.** A new corrigendum or clarification may send the tender back to requirements review and regenerate affected proposal sections.
 
 #### Example: the business-event journey
@@ -71,7 +73,7 @@ This is an illustrative journey, **not an enforced global state machine**. Each 
 
 ### Business messages: facts, requests and decisions
 
-A business event describes something that **has happened**, expressed in past tense. A command asks a block to attempt something; it can succeed or be rejected. A policy decision determines whether a command may proceed and whether review is necessary.
+A **Business Command** asks the responsible business service to attempt an action; it may be denied, fail, or have no state-changing outcome. A **Domain Event** records a fact established by the owning model after its relevant validation and state change. RustCloud uses **Business Event** as the general, stakeholder-readable description of a verified business fact. Where a fact is distributed to other contexts, its published **Integration Event** must have a separately governed, versioned contract; external notifications and transport acknowledgements are evidence, not automatically authoritative domain events. A policy decision determines whether a command may proceed and whether review is necessary.
 
 | Kind | Example | Meaning |
 | --- | --- | --- |
@@ -117,7 +119,7 @@ A business event describes something that **has happened**, expressed in past te
 
 The example IDs and date are illustrative. In implementation, define a schema for every event type, controlled vocabulary for status, and explicit handling for personal or confidential data. **Do not place complete tender files, personal records or confidential pricing in NATS event payloads**: reference access-controlled documents instead.
 
-Business messages must include or resolve: event ID, event type and version, tenant, tender identity, time, actor/delegation, correlation and causation IDs, provenance, source version and relevant access classification. Event consumers must tolerate duplicate and out-of-order delivery. Maintain an outbox at the state-owning service; use idempotent handlers and durable event processing where appropriate.
+Published business-event contracts must include or securely resolve: event ID, event type and version, owning context and authorized publisher, tenant, tender identity, time, actor/delegation, correlation and causation IDs, provenance, source version and relevant access classification. These metadata fields establish traceability; they do not prove the event is true by themselves. Consumers must tolerate duplicate and out-of-order delivery. Maintain an outbox at the authoritative state-owning service or use an equivalent consistency mechanism; use idempotent handlers and durable event processing where appropriate. Where another context consumes the fact, publish an explicitly mapped Integration Event rather than exposing internal domain state by default.
 
 **Transport design:** NATS with JetStream is a candidate backbone for asynchronous publication, subscriptions and replay. It does not replace DDD invariants, a transactional source of truth, authorization or workflow state. HTTP/other APIs may still be used for synchronous commands; NATS subjects are an implementation detail behind stable business contracts.
 

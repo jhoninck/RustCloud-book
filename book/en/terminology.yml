@@ -234,14 +234,45 @@ terms:
     term: Business Command
     status: proposed
     context: Messaging
-    definition: Request for an authorized domain service to attempt an action; the request may be denied or fail.
+    definition: >-
+      Request to the responsible business service to attempt an intended business
+      action under identity, tenant, authorization and domain rules. A command
+      can be rejected or fail; its delivery or acceptance does not prove a
+      business outcome. It is not a domain event.
     source: 25-tender-preparation.md
   - id: messages.business_event
     term: Business Event
     status: proposed
     context: Messaging
-    definition: A recorded fact asserting a business action or state transition has happened after validation.
+    definition: >-
+      RustCloud stakeholder-facing term for a verified, recorded business fact
+      meaningful within an identified Bounded Context. Its authoritative meaning
+      comes from the responsible domain model, not an external notification,
+      LLM assertion, transport acknowledgement or NATS subject. Published facts
+      crossing service or context boundaries use governed Integration Event
+      contracts and explicit semantic mappings.
     source: 25-tender-preparation.md
+  - id: messages.domain_event
+    term: Domain Event
+    status: proposed
+    context: DDD and Messaging
+    definition: >-
+      A significant fact that has occurred in a domain model within its owning
+      Bounded Context. Its meaning and validity belong to that model; recording
+      or publishing the fact does not grant consumers authority to change it.
+      A Domain Event is not automatically a public cross-context message.
+    source: 09-Architecture-layers.md
+  - id: messages.integration_event
+    term: Integration Event
+    status: proposed
+    context: RustCloud Messaging
+    definition: >-
+      A versioned, explicitly published Interface Contract representing an
+      authoritative outcome for authorized consumers across service or Bounded
+      Context boundaries. Its publisher must be accountable, and translations,
+      data minimization, delivery and compatibility requirements must be defined.
+      It does not create the underlying domain fact or guarantee consumer success.
+    source: 09-Architecture-layers.md
   - id: messages.event_envelope
     term: Event Envelope
     status: proposed

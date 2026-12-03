@@ -53,17 +53,17 @@ The three service boundaries expose different responsibilities: **Business Servi
 
 Each Business Building Block declares the Bounded Context or contexts in which it operates and uses the owning context’s Ubiquitous Language; it does not create a new domain model merely by being packaged separately. A context may contain several blocks, and a cross-context composition must document its mappings. A shared event envelope provides consistent metadata, while each context owns the meaning and evolution of its event payloads. Cross-context integrations use explicit translation or **anti-corruption layers**; they do not assume that two applications use words such as “document,” “workspace,” or “approval” identically.
 
-The distinction between commands and events is mandatory:
+The distinction between commands and events is mandatory. A **Business Command** is a request to attempt a business action; it is not evidence that the action occurred. A **Domain Event** describes a relevant fact that has occurred within the owning Bounded Context. **Business Event** is RustCloud's reader-facing general term for a verified business fact; not every technical notification or externally supplied message qualifies. An **Integration Event** is a deliberately published, versioned representation of an authoritative fact for authorized consumers across a service or context boundary. An internal domain event does not automatically become a public integration contract, and the published representation may need an explicit context mapping and privacy filtering.
 
-1. A user, service, workflow, or agent submits a **command** to the owning business service.
+1. A user, service, workflow, or agent submits a **command** to the responsible business service.
 2. The service authenticates the caller and checks tenant scope, authorization, policy, and domain invariants.
-3. The aggregate performs or rejects the state transition.
-4. A successful committed transition emits one or more **domain events**, normally persisted with the state change using a transactional outbox or equivalent reliable mechanism.
-5. Subscribed consumers build projections or initiate subsequent authorized commands; they do not bypass the owning aggregate.
+3. The owning domain model (an Aggregate or an appropriate Domain Service, according to its model) validates and performs or rejects the transition. A rejected request is not a successful business event; a recorded rejection or review request may itself be a distinct event if that fact matters to the domain.
+4. The responsible service persists the authoritative outcome and its domain event(s) consistently, using a transactional outbox or equivalent reliable publication mechanism when distributing events asynchronously.
+5. The publishing boundary maps validated outcomes into approved Integration Event contracts, where needed. Subscribed consumers build projections or initiate subsequent authorized commands; they cannot create or change the source context's facts merely by publishing to a subject.
 
 Recommended event-envelope fields include event ID, event type and version, producer/context, subject/entity ID, UTC timestamp, tenant ID, actor and delegation provenance, correlation ID, causation ID, schema reference, and payload. The [CloudEvents](https://cloudevents.io/) specification is a useful baseline; RustCloud-specific fields must be documented as extensions. Sensitive tokens and unnecessary personal data must not be copied into events.
 
-For example, `rustcloud.contracts.contract.approved.v1` is an event name, not a global instruction. The Contracts bounded context is responsible for defining what an approved contract means.
+For example, `rustcloud.contracts.contract.approved.v1` is a proposed published event type, not a global instruction. The Contracts Bounded Context owns the meaning and validation of contract approval; its authorized publisher owns the publication contract, not the underlying business fact. External systems, adapters and LLMs may supply evidence or request commands, but must not assert `ContractApproved` as if they were the owning domain.
 
 ### Event backbone and reliability
 

@@ -25,7 +25,7 @@ The same DDD business terms must be recognizable in business requirements, appli
 | `RetentionException` | Record retained under a documented legal ground | Restriction, review date and accountability |
 | `ErasureCase` | Overall coordinated process | Completion only after required tasks and exceptions are reconciled |
 
-**Business event facts are not commands.** An LLM can draft an assessment, but must not authorize its own access, execute deletion outside approved domain commands, or publish a false completion event.
+**Business event facts are not commands.** A privacy-case event may establish that an erasure request was received or authorized, but it does not prove that every data-owning context erased its records. Each data-owning service must validate and attest its own result; the Privacy context may record an overall completion only after required receipts and exceptions are reconciled. A delivered message or a successful command acknowledgement is not proof of erasure. An LLM can draft an assessment, but must not authorize its own access, execute deletion outside approved domain commands, or publish a false completion event.
 
 ## X002.3 Roles, Identity and Guardrails
 

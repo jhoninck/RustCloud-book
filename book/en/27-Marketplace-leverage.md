@@ -85,7 +85,7 @@ These are **logical boundaries**, not a mandated number of servers, databases, s
 
 ## 5. Business events: established facts, not instructions
 
-Commands request an action and may be denied. Events record a validated fact after the responsible domain service changes state. Policy decisions determine whether the requested action is permitted or requires approval.
+Commands request an action and may be denied. Domain events record facts validated by their owning Bounded Context. A published marketplace event is a versioned Integration Event when consumed across service or context boundaries; the publisher must derive it from an authorized, committed outcome with explicit mapping. An external marketplace notification or delivery acknowledgement is evidence, not itself proof of a RustCloud business transition. Policy decisions determine whether the requested action is permitted or requires approval.
 
 ### 5.1 Reused events from Chapter 25
 
