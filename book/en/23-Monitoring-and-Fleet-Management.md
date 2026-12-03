@@ -177,7 +177,7 @@ A support session should follow this sequence:
 5. Commands, approvals, configuration changes and outcomes are logged locally.
 6. Access is automatically revoked at expiry or customer cancellation.
 
-Break-glass access for severe emergencies needs a separately documented, highly restricted policy; it must not quietly bypass the customer’s authorization. A support agreement may enable proactive intervention for predefined safety operations, but the customer must understand and control that delegation.
+Break-glass access for severe emergencies needs a separately documented, highly restricted policy; it must not quietly bypass the customer’s authorization. A support agreement may enable proactive intervention for predefined safety operations, but the customer must understand and control that delegation. This **Delegated Authority** is scoped by customer, named support actor or service, device, permitted operation and expiry, with auditable revocation and no implied access to business files. The deterministic Rust management agent is not, merely by its name, an AI Agent; a model-driven proposal must still pass the same trusted execution and customer-approval rules (Chapter 09).
 
 **Never expose unrestricted SSH, the Cloud Hypervisor API, a database port or a general-purpose remote desktop to the public Internet as the ordinary fleet-management design.** A WireGuard-based path is an option, but tunnel admission alone does not grant administrator permissions.
 

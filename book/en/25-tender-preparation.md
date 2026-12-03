@@ -160,7 +160,7 @@ The LLM block helps the company **understand and write**, rather than replacing 
 
 **Deterministic rule:** Eligibility thresholds, arithmetic, financial calculations, expiration dates, required-document checks, policy decisions and submission deadlines must be verified by code or an accountable person, not accepted from LLM output alone.
 
-**Execution rule:** AI may propose `DraftProposal` or `RequestTenderReview`. Only domain services may commit authoritative events; only explicitly authorized actors may approve commitments or release final submissions. Tool permissions are scoped per user, tenant, task, document and risk level. External models receive only data permitted by company policy; sensitive tenders may require local processing.
+**Execution rule:** AI may propose `DraftProposal` or `RequestTenderReview`. Only owning domain services may validate and commit authoritative facts; only explicitly authorized people may approve binding commitments or release final submissions. The trusted tool gateway checks each proposed action against verified delegated scope (user, tenant, tender, task, document, permitted tool and expiry), not against an agent-provided claim of permission. Human Approval for `ApproveProposal` or `SubmitTender` must bind to the reviewed proposal/submission version, recipient or destination and material commercial terms; edits or expired permission require renewed approval before execution. An approval record is not a `TenderSubmitted` receipt. External models receive only data permitted by company policy; sensitive tenders may require local processing (Chapters 09 and 19).
 
 ### Company-specific learning: controlled improvement, not silent model drift
 

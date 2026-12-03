@@ -444,6 +444,51 @@ terms:
       cross-tenant grants may permit narrowly scoped sharing; common hardware
       or identity infrastructure never implies shared business authority.
     source: 19-Identity-and-Access-Management.md
+  - id: ai.ai_agent
+    term: AI Agent
+    status: proposed
+    context: AI and Application Services
+    definition: >-
+      Goal-directed software component using a language model or other AI to
+      plan steps and propose typed tool calls or business commands. Its model,
+      plan and output convey no independent permission or domain authority;
+      each proposed action passes verified delegation, tool policy and any
+      required approval. Distinct from a deterministic host management agent.
+    source: 09-Architecture-layers.md
+  - id: ai.tool_execution
+    term: Tool Execution
+    status: proposed
+    context: AI and Application Services
+    definition: >-
+      Invocation of a capability by a trusted tool gateway after server-side
+      validation of typed arguments, caller identity, delegated tenant/resource
+      scope, risk policy and any action-specific approval. It is not equivalent
+      to an LLM suggestion or a committed domain transition. External side
+      effects need idempotency, protected credentials, audit and reconciliation.
+    source: 21-Local-AI-Architecture.md
+  - id: security.human_approval
+    term: Human Approval
+    status: proposed
+    context: Business Authorization and AI
+    definition: >-
+      An auditable, risk-based decision by an authorized person regarding a
+      specifically identified action, relevant business resource, material
+      parameters and version. Trusted execution rechecks the grant, its scope
+      and expiry before acting; a modified action needs renewed approval.
+      Approval itself does not attest that execution succeeded.
+    source: 09-Architecture-layers.md
+  - id: security.delegated_authority
+    term: Delegated Authority
+    status: proposed
+    context: Identity and Security
+    definition: >-
+      Explicit, time-bounded and revocable grant allowing a named principal or
+      service to act for another verified principal within stated tenant,
+      resource, action and purpose limits. Effective permission cannot exceed
+      the principal's lawful authority or the delegate's own access policy.
+      An agent's workload identity, prompt or chain of agents does not expand
+      the grant; each tool and domain boundary revalidates it.
+    source: 19-Identity-and-Access-Management.md
   - id: ai.local_ai
     term: Local AI
     status: proposed

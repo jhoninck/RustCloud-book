@@ -248,8 +248,8 @@ These actors must **not share a permanent, all-powerful service account**.
 - Every service or agent has a named machine identity and intended audience.
 - Prefer short-lived credentials, key rotation, TLS and narrowly scoped service-to-service grants.
 - Marketplace applications declare requested permissions before installation.
-- AI tools act on behalf of an authorized user with constrained, logged permissions, not blanket access to all company files.
-- User approval is required for sensitive externally visible actions where appropriate.
+- AI tools act on behalf of an authorized user only through a verifiable, revocable delegation limited by actor, tenant, resource, action, purpose and expiry; the agent's workload identity cannot expand that grant.
+- Sensitive or binding actions require risk-appropriate human approval for the specific intended effects and parameters, checked again by the execution service before use. A prior approval cannot silently authorize modified tool arguments, a new target or a later unrelated operation.
 - Secrets and signing keys are stored separately from ordinary application objects.
 - Revoke compromised credentials and identify all affected dependent services.
 

@@ -132,6 +132,8 @@ Minimum controls include:
 
 ## 21.9 — An assistant can propose; applications execute
 
+An **AI Agent** may select tools and propose a series of actions, but a generated tool call is not a trusted instruction. **Tool Execution** runs through the authenticated application-service gateway and is distinct from a Business Command committed by the owning domain. **Delegated Authority** is explicitly scoped, revocable permission to act for a verified principal; merely using the agent's service credentials does not supply the user's permissions. **Human Approval** authorizes an identified action and its material parameters, not the agent's whole future plan. The gateway revalidates approval, scope, tenant and arguments immediately before any consequential effect (Chapters 09 and 19).
+
 We should distinguish **reading**, **drafting** and **executing**:
 
 | Capability | Default treatment |
@@ -139,8 +141,8 @@ We should distinguish **reading**, **drafting** and **executing**:
 | Summarize a document the user can read | Allowed within resource and privacy limits |
 | Draft a reply or translation | Return a draft; user reviews |
 | Create a draft quotation | Allowed if the business application permits it |
-| Send a quotation, email or contract | Explicit user authorization and confirmation |
-| Change prices, pay invoices, delete records or alter access | Higher-risk approval workflow; often separate role or two-person control |
+| Send a quotation, email or contract | Confirm the specific recipient, content or controlled version, and send operation with an authorized human under applicable policy; revalidate before sending |
+| Change prices, pay invoices, delete records or alter access | Higher-risk, action-specific approval workflow; use an independent role or two-person control when policy requires it; a prior generic agent confirmation is insufficient |
 | Run shell commands, install packages or change VM/network configuration | Denied by default; dedicated restricted administrative workflow only |
 
 Tool calls must be idempotent where possible, carry audit identifiers and surface clear errors. A failed operation must not be silently retried into a duplicate payment, email or order. For an AI-triggered command, deduplicating a JetStream event is not enough: the owning business service needs an authorized, stable operation identity and must check whether the intended business effect already happened. An external system without reliable idempotency must be reconciled or sent for human review before retrying (Chapter 09).
