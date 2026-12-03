@@ -6,7 +6,9 @@ RustCloud distinguishes **three architectural layers** and **three corresponding
 2. **Application Layer — Application Service interface:** coordinates use cases, integrations, user interaction, and AI tools. Application Services offer documented capabilities to their consumers and invoke authorized domain operations; they neither redefine domain meaning nor independently approve business decisions.
 3. **Infrastructure Layer — Infrastructure Service interface:** supplies compute, storage, messaging, identity mechanisms, and operations through controlled technical contracts. Infrastructure transports and stores authorized results but does not decide whether a business transition is valid.
 
-These are **RustCloud's architectural distinctions**, not a claim that Eric Evans defined this exact three-layer diagram. DDD's Bounded Contexts, Ubiquitous Language, Aggregates, and domain rules retain their own meanings. The interfaces are specified through RustCloud Interface Contracts (defined below).
+These are **RustCloud's architectural distinctions**, not a claim that Eric Evans defined this exact three-layer diagram. **Domain-Driven Design (DDD)** is the collaborative approach of exploring the business domain and making its model explicit in software. Domain experts and developers refine a Ubiquitous Language within each Bounded Context, distinguish domain rules from infrastructure choices, and map relationships between contexts. DDD does **not** prescribe a fixed RustCloud layer count, one universal vocabulary, one microservice per bounded context, or a particular event broker. The interfaces are specified through RustCloud Interface Contracts (defined below).
+
+**Cross-Cutting Requirements**—including security, privacy, tenant isolation, accessibility, auditability, data retention and operational resilience—apply to relevant responsibilities and interfaces **across all three layers**. They are not a fourth layer, an additional service interface, a replacement for bounded-context domain rules or proof that a system already complies. Assign enforceable controls, accountable owners and verification criteria at every affected boundary; Appendix X002 and the policy rules below provide concrete examples.
 
 ## Business Building Blocks: The Composable Architecture
 
@@ -121,7 +123,7 @@ A DDD adapter is **not a license-conversion mechanism**. Renaming classes, repla
 
 ### RustCloud Business Block Specification (RBBS)
 
-Every conforming block should publish a **machine-readable manifest** and corresponding human-readable documentation containing at least:
+Every conforming block should publish a **Business Block Manifest**—a machine-readable, versioned declaration of the block’s ownership, bounded-context relationships, business capabilities, Interface Contracts, security, dependencies, operations and source/license provenance—along with corresponding human-readable documentation containing at least:
 
 | Contract area | Required declaration |
 | --- | --- |
@@ -132,6 +134,8 @@ Every conforming block should publish a **machine-readable manifest** and corres
 | AI interoperability | Discoverable tools, input/output schemas, risk level, approval gates |
 | Operations | Dependencies, failure behavior, idempotency, observability, retention |
 | Compliance | License, source provenance, redistribution constraints, data classifications |
+
+The manifest is a declaration for validation, cataloguing and lifecycle governance, **not** the executable domain model, an automatic certification, a substitute for versioned Interface Contracts, or evidence that software licensing is resolved. Appendix X001 gives an illustrative YAML shape; it is **not yet a ratified parser schema**. Manifest content must be reconciled with actual implementations, contract tests, permission rules, distributed artifacts and licenses.
 
 A block is **replaceable** only if a replacement passes contract, semantic, authorization, data-migration, and operational compatibility tests. Matching an API shape alone is not sufficient.
 

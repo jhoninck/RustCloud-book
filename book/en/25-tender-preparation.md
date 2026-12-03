@@ -190,7 +190,8 @@ A company might prefer one-page proposals, another detailed compliance matrices,
 | **Business Layer / Business Service interface** | Own the meaning and invariants of `Tender`, `BidDecision`, `Proposal`, and `Approval`; expose governed business intentions and authoritative outcomes |
 | **Application Layer / Application Service interface** | Orchestrate collecting, searching, extraction, drafting, and review through replaceable apps and adapters; submit business mutations to the owning domain service |
 | **Infrastructure Layer / Infrastructure Service interface** | Provide identity mechanisms, NATS transport, secure files, compute, model runtime, storage, monitoring, and recovery without approving business transitions |
-| **Cross-cutting DDD / Ubiquitous Language** | Preserve recognizable terminology from business decisions to commands, events, UI and audit timeline |
+| **DDD / bounded-context Ubiquitous Language** | Preserve the Tender model’s recognizable terms from business decisions to commands, events, UI and audit timeline; translate explicitly at context boundaries |
+| **Cross-Cutting Requirements** | Enforce privacy, tenant isolation, security, accessibility, audit and recovery controls wherever affected across the three architectural layers; they are not another layer or business domain |
 | **OIDC + authorization** | Authenticate user/service; check tenant, role, delegation, object-level access and approval authority at each command |
 | **Policy guardrails** | Enforce data handling, required review, permitted tools, commercial limits and submission authority |
 | **Audit and provenance** | Explain who changed what, which sources supported it, and which versions were approved/submitted |

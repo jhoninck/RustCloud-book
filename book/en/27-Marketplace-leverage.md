@@ -296,7 +296,7 @@ license:
   external_dependencies: reviewed-separately
 ```
 
-This is a **conceptual manifest**. Field names, event schemas, and package identifiers must be aligned with the eventual RustCloud Business Block Specification (RBBS).
+This is a **conceptual Business Block Manifest**, not a valid or approved deployment manifest. Field names, event schemas, bounded-context ownership, Interface Contracts, tenant/authorization rules, source provenance and license declarations must be aligned with the eventual RustCloud Business Block Specification (RBBS), Chapter 09 and Appendix X001 before implementation. This example does not by itself establish interoperability, source-code independence or license compliance.
 
 ## 12. Acceptance criteria
 

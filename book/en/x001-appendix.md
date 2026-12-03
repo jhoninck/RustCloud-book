@@ -8,7 +8,7 @@
 
 RustCloud aims to assemble many independently developed **Business Building Blocks (BBBs)** into one coherent business environment. Some blocks may be permissively licensed, some copyleft licensed (including AGPLv3), some dual-licensed, and some proprietary. RustCloud should maximize interoperability without unnecessarily imposing a third-party block's license on independently developed parts of the platform.
 
-This appendix defines a **license-aware integration architecture**. It is not a promise that an AGPLv3 component can always be isolated from the remainder of an assembly. Whether several components legally constitute separate programs, an aggregate, or a combined/derivative work depends on the specific code, interfaces, integration, and applicable law.
+This appendix defines **License-Aware Composition**: assess the actual component sources, copyright holders, SPDX license expressions, dependencies, modifications, linking, distribution, remote network use and recipient rights before composing or shipping blocks; retain evidence in each Business Block Manifest. It is not a promise that an AGPLv3 component can always be isolated from the remainder of an assembly. Whether several components legally constitute separate programs, an aggregate, or a combined/derivative work depends on the specific code, interfaces, integration, and applicable law. Record unresolved classifications and obtain qualified legal review where material rather than claiming that a technical boundary settles them.
 
 **Mandatory rule X001-01 — No license laundering:** Renaming symbols, globally replacing domain events, wrapping code in DDD contexts, running it in another container, or moving it to another repository **does not by itself remove** copyright or AGPL obligations.
 
@@ -38,13 +38,17 @@ Classify every external block before adoption:
 | **D — Direct fork or modified upstream** | Modified AGPL application or engine | Retain applicable AGPL obligations, including relevant source offers |
 | **E — Commercially licensed integration** | Editor licensed from copyright holders under negotiated terms | Follow signed license; verify all needed rights and third-party dependencies |
 
+**Integration Boundary** means the documented technical separation through which blocks exchange governed commands, events, queries or API calls. It supports replaceability and domain isolation but is **not itself a copyright boundary or copyleft exception**. An Anti-Corruption Layer maps models across Bounded Contexts and may sit at such a boundary; neither pattern changes the license of copied or combined code.
+
 **Mandatory rule X001-02 — Boundaries are evidence, not immunity:** A NATS subject, HTTP API, plugin interface, process boundary, container, executable, or microservice can improve modularity. None is a legal safe harbor on its own. Review the degree of code sharing, coupling, purpose and actual manner of interaction.
+
+**Independent Implementation** means an originally authored realization of permitted, documented requirements and behavior, without copying protected expression from upstream implementations. Provenance review should cover contributed and AI-generated code, included dependencies, compatible licenses and permissions; clean-room style precautions may help where legally appropriate but do not by themselves guarantee non-infringement, patent rights or unrestricted redistribution.
 
 **Mandatory rule X001-03 — Do not copy upstream implementations into adapters:** Anti-Corruption Layers may translate publicly documented data and behavior, but any borrowed code must have a documented license basis. Prefer original adapters and ordinary interoperable protocols.
 
 ## X001.4 The RustCloud Business Block manifest
 
-Each block **MUST** ship an auditable manifest recording the following fields; this example is illustrative, not a standardized parser schema:
+Each block **MUST** ship an auditable **Business Block Manifest** recording the following fields and the applicable Interface Contract and licensing evidence. The manifest must match the actual shipped component and be reviewed again after material source, dependency, integration or distribution changes; a `reviewStatus` field is not legal clearance or Infochain certification. The example is illustrative, **not a standardized parser schema**:
 
 ```yaml
 apiVersion: rustcloud.io/v1alpha1

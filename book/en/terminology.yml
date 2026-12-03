@@ -122,14 +122,26 @@ terms:
     term: Cross-Cutting Requirement
     status: established
     context: Architecture
-    definition: A requirement such as privacy or security that applies across all three layers rather than forming another business layer.
+    definition: >-
+      Requirement affecting several architectural layers or service boundaries,
+      such as privacy, security, tenant isolation, accessibility, auditability or
+      resilience. Assign accountable owners, enforceable controls and verification
+      at each affected boundary; it is not a fourth RustCloud architectural layer,
+      an extra service-interface layer, or a substitute for a bounded context's
+      business invariants.
     source: 09-Architecture-layers.md
   - id: ddd.domain_driven_design
     term: Domain-Driven Design (DDD)
     status: established
     context: DDD
-    definition: An approach aligning software models and interfaces with explicit business domain meaning and boundaries.
-    source: 25-tender-preparation.md
+    definition: >-
+      Collaborative software design approach introduced by Eric Evans that
+      explores a business domain and expresses a useful model through close work
+      between domain experts and developers. A Ubiquitous Language applies within
+      each Bounded Context; Context Maps identify relationships and translations.
+      DDD does not prescribe RustCloud's three-layer scheme, a single global
+      model, a microservice per context or a specific message transport.
+    source: 09-Architecture-layers.md
   - id: ddd.ubiquitous_language
     term: Ubiquitous Language
     status: established
@@ -210,25 +222,51 @@ terms:
     term: Business Block Manifest
     status: proposed
     context: Business Blocks
-    definition: Machine-readable declaration of a block's capabilities, commands, events, interfaces, identity and licensing provenance.
-    source: x001-appendix.md
+    definition: >-
+      Machine-readable, versioned and auditable declaration of a Business Building
+      Block's identity, accountable owner, participating Bounded Contexts,
+      business capabilities, governed Interface Contracts, commands/events,
+      authorization and tenant scope, dependencies, operations, data
+      classifications and license/source provenance. Validate it against the
+      implementation and artifacts. A proposed YAML example is not yet a ratified
+      parser schema or proof of certification or licensing compliance.
+    source: 09-Architecture-layers.md
   - id: blocks.license_aware_composition
     term: License-Aware Composition
     status: proposed
     context: Business Blocks
-    definition: Integration practice that records and respects the license obligations of each component and the actual combined work.
+    definition: >-
+      Practice of inventorying and respecting each component's actual copyright
+      provenance, SPDX license terms, dependencies, modifications, interfaces,
+      manner of coupling, distribution and applicable network-use obligations when
+      assembling RustCloud blocks. Keep evidence and review legal classification
+      of any combined work. Merely wrapping software, using a service boundary or
+      normalizing events does not remove copyleft or other rights and duties.
     source: x001-appendix.md
   - id: blocks.integration_boundary
     term: Integration Boundary
     status: proposed
     context: Business Blocks
-    definition: An explicit technical contract between blocks; not by itself a legal exception to copyleft licensing.
+    definition: >-
+      Documented technical boundary between interoperating blocks, described
+      through versioned Interface Contracts for commands, events, queries or APIs
+      and explicit ownership and authorization. It can preserve domain-model
+      isolation and replaceability, but a separate process, network protocol or
+      Anti-Corruption Layer is not automatically a copyright boundary, legal safe
+      harbor or exception to copyleft licensing.
     source: x001-appendix.md
   - id: blocks.independent_implementation
     term: Independent Implementation
     status: proposed
     context: Business Blocks
-    definition: Original implementation of requirements without copying protected source expression from another program.
+    definition: >-
+      Originally authored implementation of permitted requirements and
+      interoperable behavior without copying protected source expression from
+      another implementation. Requires provenance and license review of authored,
+      generated and dependency code and verification of applicable permissions.
+      Independent design or a clean-room approach does not by itself establish
+      patent clearance, legal non-infringement or a right to ignore upstream
+      license obligations when code is actually reused.
     source: x001-appendix.md
   - id: messages.business_command
     term: Business Command
