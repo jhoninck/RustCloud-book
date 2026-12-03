@@ -6,6 +6,8 @@
 
 ## 1. Purpose and scope
 
+**Terminology boundary:** This chapter defines the **Business Marketplace**: a marketplace for commercial opportunities among buyers, suppliers, and other authorized participants. It is distinct from the **RustCloud Improvement Marketplace** (Chapter 07), which governs proposals, sponsorship, implementation, testing, and release of software improvements. These are separate business contexts, even when they share RustCloud identity, policy, messaging, and Business Building Block interfaces. An integration between them requires an explicit context mapping; neither reuses the other's domain-event names merely because both are called marketplaces.
+
 A marketplace is more than a catalog of listings. It coordinates **business opportunities among multiple independent participants**, from discovery and matching through offers, acceptance, delivery, feedback, and possible disputes. RustCloud should provide these capabilities as **reusable LEGO Business Building Blocks**, governed by a shared DDD vocabulary, business-event contracts, identity, authorization, and company-specific learning.
 
 This chapter **extends the generic Tender Preparation capability of Chapter 25** to marketplace participation. It does not replace that model and must not redefine its commands or events. Marketplace-specific concepts are introduced only where they carry a genuinely different business meaning. The result must remain readable by business stakeholders without a coding background.

@@ -53,7 +53,7 @@ The platform should also distinguish an *application* from an *integration*. A w
 
 ## 7.4. The improvement marketplace is the core product
 
-A normal app store distributes finished applications. **The RustCloud Improvement Marketplace also distributes a process for making them better.**
+A normal app store distributes finished applications. **The RustCloud Improvement Marketplace also distributes a process for making them better.** Its domain is the lifecycle of *software improvements*: proposals, sponsorship, specifications, implementation, independent acceptance, release, and maintenance. It is not the **Business Marketplace** described in [Chapter 27](27-Marketplace-leverage.md), whose domain is commercial listings, matches, offers, commitments, and fulfillment. Both can reuse RustCloud identity, governance, and event infrastructure, but their business meanings and event contracts remain separate.
 
 A business user notices that a wholesaler integration is missing. Another user requests a French-language quotation template. A third wants a different inventory reconciliation rule. Traditionally, each customer pays independently for custom development or waits for a vendor's roadmap.
 

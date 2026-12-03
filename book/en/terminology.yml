@@ -29,6 +29,28 @@ principles:
   human_readability: Business event timelines and workflows should be readable by non-programmers.
   licensing_integrity: A technical integration boundary does not itself remove a component's legal obligations.
 terms:
+  - id: ecosystem.improvement_marketplace
+    term: Improvement Marketplace
+    status: proposed
+    context: Software Improvement Ecosystem
+    definition: >-
+      Governed RustCloud capability for proposing, sponsoring, specifying,
+      implementing, independently testing, approving, distributing and
+      maintaining software improvements and integration packages. Its business
+      events represent software-contribution and release outcomes, not buyer–supplier
+      transactions. It is distinct from the Business Marketplace.
+    source: 07-Software-Eco-System.md
+  - id: marketplace.business_marketplace
+    term: Business Marketplace
+    status: proposed
+    context: Marketplace
+    definition: >-
+      Governed business venue connecting authorized participants for commercial
+      listings, matching, offers, commitments, fulfillment, disputes and feedback.
+      It may compose Tender Preparation capabilities as defined in Chapter 25,
+      and BOBEX is a specialization integrating these business capabilities.
+      It is distinct from the Improvement Marketplace.
+    source: 27-Marketplace-leverage.md
   - id: architecture.local_first
     term: Local-First
     status: proposed
