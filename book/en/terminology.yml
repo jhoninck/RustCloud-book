@@ -29,6 +29,18 @@ principles:
   human_readability: Business event timelines and workflows should be readable by non-programmers.
   licensing_integrity: A technical integration boundary does not itself remove a component's legal obligations.
 terms:
+  - id: architecture.local_first
+    term: Local-First
+    status: proposed
+    context: Architecture
+    definition: >-
+      Architectural preference for running essential business services, customer
+      data storage, identity and routine AI processing on customer-controlled
+      infrastructure without an unavoidable external SaaS dependency.
+      Permitted external integrations, remote support and offsite backups remain
+      subject to explicit customer choice and applicable governance controls;
+      local-first does not imply offline-first or automatic GDPR compliance.
+    source: 00-Introduction.md
   - id: architecture.business_layer
     term: Business Layer
     status: established
