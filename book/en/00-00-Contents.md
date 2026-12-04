@@ -42,6 +42,7 @@
 
 - [X001 — License Boundaries for Business Building Blocks](x001-appendix.md)
 - [X002 — Privacy by Design, GDPR and the Right to Erasure](x002-appendix.md)
+- [X003 — Managing Technical Debt and Technology Decisions](x003-appendix.md)
 
 ## Editorial Governance
 
