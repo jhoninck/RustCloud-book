@@ -1,8 +1,10 @@
 # RustCloud — Proof-of-Concept Chapters
 
 **Status:** test specifications; not executed on the Ryzen AI Max+ 395.  
-**Documentation baseline:** RustCloud book commit `812f2b9` (Appendix X003 technical-debt governance).  
-**Host prerequisite:** [Build Stage 001 — Ubuntu 26.04.1 LTS on Strix Halo](../001-ubuntu-26.04.1-strix-halo.md).
+**Architecture baseline:** RustCloud book through commit `812f2b9` (Appendix X003 technical-debt governance).  
+**POC documentation:** added in commit `7678f7e`; neither POC has been executed.  
+**Build documentation index:** [RustCloud build guide](../README.md).  
+**Host prerequisite:** [Stage 001 — Ubuntu 26.04.1 LTS on Strix Halo](../001-ubuntu-26.04.1-strix-halo.md).
 
 Read in this order:
 
