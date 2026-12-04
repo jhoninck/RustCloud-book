@@ -73,6 +73,13 @@ Choosing redb does **not** mean abandoning embedded databases. It means choosing
 
 The selection is therefore **redb for RustCloud-owned metadata**, **not redb for every application inside RustCloud**. Mail, identity, office, and third-party marketplace products may keep their own persistence engines behind supported APIs. In particular, replacing Kanidm's internal database is a separate, high-risk project that must not be assumed possible without extensive work and upstream review.
 
+**Database interoperability rule — including PostgreSQL.** RustCloud does **not** mandate a single database engine or a single shared database for all Business Building Blocks. **PostgreSQL is an acceptable, supported-by-policy exception** for an independently deployed application that genuinely requires it, provided its exact version, license, local-first operation, tenant isolation, migrations, backup/restore, upgrade path and resource costs pass the normal acceptance tests. It is an **application-specific dependency**, not a replacement for RustCloud-owned redb metadata, a default requirement for every appliance, or a reason to join separate Bounded Contexts through shared SQL tables. Other upstream-supported embedded or service databases may be evaluated on the same basis.
+
+For example, **Kanidm remains an OIDC identity-provider candidate with its own embedded storage and replication**. Its [upstream FAQ](https://kanidm.github.io/kanidm/stable/frequently_asked_questions.html) explicitly rejects swapping its SQLite-backed key-value store for PostgreSQL or another SQL server. RustCloud applications use Kanidm's published identity protocols and enforce their own authorization; they must **not** read or write Kanidm's internal database. Conversely, an application that needs PostgreSQL may authenticate users via Kanidm OIDC without requiring Kanidm itself to use PostgreSQL.
+
+**Operational boundary:** each application owns its schema and migrations; backups must restore a consistent application state (including relevant file objects) rather than assuming a cross-database atomic transaction. NATS/JetStream may distribute authorized **references and integration events**, not database rows as shared state or file contents. Cross-context data exchange uses versioned Interface Contracts, idempotent consumers and explicitly tested recovery/reconciliation. Any proposed file-server product must show a runnable proof of concept for these boundaries before adoption.
+
+
 ### 18.4.2 What belongs in redb
 
 For the file-management MVP, we can model a small set of explicit tables and indexes:
