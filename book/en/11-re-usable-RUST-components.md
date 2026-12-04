@@ -68,8 +68,11 @@ The following is a research inventory, not an approved bill of materials. Projec
 | [Loco.rs](https://github.com/loco-rs/loco) | Rust application framework | Does it simplify a defined application service, or duplicate our chosen stack? |
 | [Dioxus](https://github.com/DioxusLabs/dioxus) | Shared Rust UI development for web, desktop and mobile | Does it meet native-client, sync, accessibility and platform integration needs? |
 | [Tauri](https://github.com/tauri-apps/tauri) | Rust-backed desktop/mobile application shell | Which UI stack, permissions and native plugins are required? |
+| [videocall-rs](https://github.com/security-union/videocall-rs) | Rust video/voice conferencing components: NATS-backed relays, WebTransport/WebSocket clients, and an iOS/Android SDK | Do the [media servers](https://github.com/security-union/videocall-rs/tree/main/actix-api), [mobile SDK](https://github.com/security-union/videocall-rs/tree/main/videocall-sdk), and [license files](https://github.com/security-union/videocall-rs) satisfy RustCloud's integration, security and maintenance tests? |
 
 Other candidates—such as the Rust-based Stalwart mail platform, Axum backend framework and Candle AI tooling—deserve the same process, but will not be declared mandatory here. **Desktop and mobile are first-class product surfaces, not optional wrappers around a website; Dioxus and Tauri therefore need direct evaluation in this chapter.**
+
+For communications, `videocall-rs` is particularly worth testing: its upstream repository describes a shared Rust client, a Dioxus browser interface, iOS/Android bindings through UniFFI, and media servers exchanging packets through NATS. An **SDK is not a finished mobile workplace application**. Before reuse, pin an upstream revision, check the MIT/Apache-2.0 licensing and transitive dependencies, and test camera/microphone permissions, reconnect behavior, authentication and tenant isolation on actual devices. Chapter 20 describes the user-facing meeting requirement; Chapter 09 remains authoritative for NATS responsibilities.
 
 ## 11.5 Desktop and mobile clients: a first-class requirement
 

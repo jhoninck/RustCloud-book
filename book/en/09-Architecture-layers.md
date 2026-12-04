@@ -83,6 +83,8 @@ For example, `rustcloud.contracts.contract.approved.v1` is a proposed published 
 
 NATS Core may support request/reply and transient notifications. **JetStream** may support durable delivery, replay, and consumer checkpoints. These are infrastructure facilities; they do not replace databases or aggregate invariants.
 
+A practical example beyond business events is a video meeting. A conferencing service may use **NATS Core pub/sub to relay short-lived audio/video packets** between media servers, as the Rust project [videocall-rs](https://github.com/security-union/videocall-rs) does. This is a separate, latency-sensitive **media path**: dropped or late media packets must not be replayed as durable business events. Meeting creation, participant permissions and any recording decision remain governed application/business operations, with their own authorized contracts and audit requirements. The component evaluation follows in Chapter 11; the user-facing meeting workflow follows in Chapter 20.
+
 **Delivery reliability is a sequence of separate obligations, not an exactly-once business-effect guarantee:**
 
 1. **Transactional Outbox:** when a domain transition commits, store the authoritative state change and an immutable outgoing-event record in the *same local durable transaction*, or provide a demonstrably equivalent consistency guarantee. An outbox relay publishes only committed records and retries failures. If the broker stored a publication but its acknowledgment was lost, the relay may publish it again; retain the stable event identity and avoid issuing a second business fact.

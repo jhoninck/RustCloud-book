@@ -65,7 +65,9 @@ Teams expect direct messages, group discussions, channels, notifications and lin
 
 Like Nextcloud's collaboration offering, RustCloud should make it possible to launch a meeting from a project, calendar entry or conversation. Typical capabilities include participant invitations, camera and microphone, screen sharing and meeting links.
 
-**WebRTC** is a key open standard for real-time communications, but WebRTC alone is not a video-conference server. Depending on scale and topology, the design may need signaling, STUN/TURN traversal, an SFU/media service, identity integration, recording policies and capacity management. A local appliance may run small meetings, while bigger meetings may justify an optional external media service. This must be measured, not assumed.
+One reusable implementation candidate is [videocall-rs](https://github.com/security-union/videocall-rs), introduced in Chapter 11. It already provides Rust-based meeting and media components, browser clients and a mobile SDK. Its media servers relay audio/video over WebTransport (with WebSocket fallback) using NATS; Chapter 09 explains why this short-lived media traffic is not a durable business event. A first RustCloud experiment should be modest: host a two-person meeting, join from a browser and a mobile test device, and measure audio quality, reconnect behavior and resource use on the appliance.
+
+**WebRTC** remains an important standard to evaluate, but it is not the only transport architecture. A WebRTC-based implementation may require signaling, STUN/TURN and an SFU; the `videocall-rs` approach uses server relays instead. Whichever implementation is selected must integrate verified identity, meeting permissions, tenant isolation, consent and capacity limits. Transport encryption is **not automatically end-to-end encryption**. IP voice inside a meeting also does **not** provide SIP/PSTN telephone calling; external telephony would require its own gateway and contracts. Larger meetings and mobile support must be measured, not promised.
 
 ### Projects and business applications
 
@@ -173,7 +175,7 @@ Open interfaces protect customers against lock-in and make the application marke
 | Internal object storage | S3-compatible APIs through RustFS |
 | Email | SMTP and IMAP |
 | Calendar and contacts | CalDAV and CardDAV where implemented |
-| Live meetings | WebRTC and associated networking protocols |
+| Live meetings | Evaluated WebRTC or WebTransport/WebSocket media transport; separate authenticated meeting APIs |
 | Application interfaces | Documented HTTP APIs, and gRPC where justified |
 | Export and migration | Documented formats, metadata and reproducible export procedures |
 
