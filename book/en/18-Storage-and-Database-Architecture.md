@@ -80,6 +80,8 @@ For example, **Kanidm remains an OIDC identity-provider candidate with its own e
 **Operational boundary:** each application owns its schema and migrations; backups must restore a consistent application state (including relevant file objects) rather than assuming a cross-database atomic transaction. NATS/JetStream may distribute authorized **references and integration events**, not database rows as shared state or file contents. Cross-context data exchange uses versioned Interface Contracts, idempotent consumers and explicitly tested recovery/reconciliation. Any proposed file-server product must show a runnable proof of concept for these boundaries before adoption.
 
 
+The file-server comparison in Chapters 10 and 11 will therefore test [OxiCloud](https://github.com/AtalayaLabs/OxiCloud), whose upstream Compose configuration uses PostgreSQL, alongside [OpenCloud](https://github.com/opencloud-eu/opencloud), which has its own supported persistence design. Neither product requires RustCloud to replace redb or bypass the application’s supported file API. The acceptance decision follows evidence from a running POC, not database uniformity.
+
 ### 18.4.2 What belongs in redb
 
 For the file-management MVP, we can model a small set of explicit tables and indexes:
@@ -106,6 +108,12 @@ The selected redb version, durability settings, filesystem behavior, concurrent 
 ### 18.4.4 Why Turso is no longer the default
 
 Turso remains a valid open-source SQL technology and may be useful for other components. We are not rejecting it as unsafe. The engineering decision is to avoid making RustCloud's core file metadata depend on a SQL layer whose broader functionality we do not currently require, while minimizing external roadmap dependence. redb is the **chosen implementation candidate**, to be validated through the MVP, not an already production-certified result.
+
+### 18.4.5 File-reference events do not transport files
+
+In the proposed document workflow, an upload or version change first establishes its **authoritative file metadata and accessible object version**. A local transaction then records any outgoing reference event in the same durable boundary as the relevant metadata change, or the integration must provide an explicitly tested equivalent. JetStream may deliver this event at least once. The event contains only opaque file/version identifiers, tenant scope and the minimum metadata required for the consumer's task; it is **not** a substitute for the RustFS object or an access token. A consumer resolves the reference through an authorized file API, checks object-level permissions, and retrieves bytes through a separate authenticated channel. Reconciliation and idempotent processing remain necessary when object writes, metadata commits or publications fail.
+
+A third-party file server with its own PostgreSQL or filesystem persistence cannot be assumed to share RustCloud's redb/outbox transaction. Its connector needs a documented change-feed or reliable reconciliation mechanism, with tests for duplicate, missing and out-of-order notifications. An internal vendor NATS event is not itself an authoritative RustCloud event.
 
 ## 18.5 The consistency problem between the database and objects
 

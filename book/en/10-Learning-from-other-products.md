@@ -39,6 +39,15 @@ We must learn two things at the same time:
 
 The outcome of this chapter is **a method of investigation**, not a prematurely chosen technology stack.
 
+### File-platform feature benchmark: Nextcloud and ownCloud Infinite Scale
+
+For the **file-server** decision, the primary user-experience benchmarks are [Nextcloud Files](https://docs.nextcloud.com/server/stable/user_manual/en/files/index.html) and [ownCloud Infinite Scale](https://doc.owncloud.com/ocis/8.2/admin/architecture/architecture.html). This narrows the file-server comparison without replacing this chapter's broader workplace-product research. Nextcloud provides particularly useful references for [sharing](https://docs.nextcloud.com/server/stable/user_manual/en/files/sharing.html), [version history](https://docs.nextcloud.com/server/stable/user_manual/en/files/version_control.html), and [desktop/mobile sync](https://docs.nextcloud.com/server/stable/user_manual/en/files/desktop_mobile_sync.html). ownCloud Infinite Scale contributes a decomposed service model with [OIDC and a NATS event broker](https://doc.owncloud.com/ocis/8.2/admin/deployment/services/services.html).
+
+A RustCloud file-server candidate must be tested against a **specific, observable user journey**: sign in, upload a large file, organize it in a folder, share it with a restricted colleague, update it from a second device, restore an earlier version, revoke access, and recover the same metadata and bytes after a restart. Search, previews, WebDAV compatibility, office editing, offline conflicts and desktop/mobile behavior are additional acceptance tests. Treat missing functions as gaps, not promises of future parity.
+
+Two technical gates make this benchmark specific to RustCloud. **OIDC** must authenticate users while the file service enforces resource and tenant permissions. **NATS/JetStream** must carry *small, authorized file/version references and event metadata only*; the file bytes move through authenticated file APIs or storage paths, not through the event bus. Chapter 09 explains the contracts, Chapter 11 evaluates software candidates, Chapter 18 explains persistence, and Chapter 20 specifies the customer workflow. No product is selected by this benchmark alone.
+
+
 ## 10.3 — What exactly are we comparing?
 
 We should not compare unlike products as though they compete feature for feature. A complete productivity suite, a file synchronization engine, and a personal-cloud platform have different purposes.
