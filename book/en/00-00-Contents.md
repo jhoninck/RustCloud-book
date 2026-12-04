@@ -22,6 +22,7 @@
 - [18 — Storage and Database Architecture](18-Storage-and-Database-Architecture.md)
 - [19 — Identity and Access Management](19-Identity-and-Access-Management.md)
 - [20 — Application Architecture](20-Application-Architecture.md)
+- [20a — Real-Time Communications: Video, Voice and Rust-Native Clients](20a-Real-Time-Communications.md)
 - [21 — Local AI Architecture](21-Local-AI-Architecture.md)
 - [22 — Backup and Standby Recovery](22-Backup-and-Standby-Recovery.md)
 - [23 — Monitoring and Fleet Management](23-Monitoring-and-Fleet-Management.md)
