@@ -36,6 +36,10 @@ These are **domain concepts and logical responsibilities**, not nine automatical
 
 ### Workflow: an adaptable path from opportunity to outcome
 
+For a **small mobile participation POC**, a company may start a Case Management instance from a published, versioned template holding assigned roles, form definitions, deadline and references to controlled document versions. A limited **CMMN** case can coordinate the people and completion milestone; a simple **BPMN** subprocess can guide preparation, review and recording what the participant did. **DMN** is a candidate for explicit routing or eligibility rules, not a prerequisite for the first fixed template. These notation choices are execution aids, not new Tender domain facts or a requirement that every tender follow one fixed sequence. The executable subset, client and restart tests belong in the separate build POC, not in this chapter's domain model.
+
+In that POC, **Submission recorded** means a participant recorded an attempted/completed action and any available confirmation in the case history. It is **not** `TenderSubmitted`: the owning Tender context emits that fact only for the exact authorized revision with verifiable delivery receipt, as defined below. A BOBEX lead or quotation request remains source-qualified and does not automatically become a Tender Opportunity. Human Approval and Commercial Offer authority remain independent from task completion.
+
 | Step | Business question and work | Main event(s) | Human responsibility |
 | --- | --- | --- | --- |
 | **1. Discover** | Is there a relevant opportunity on a portal, email, invitation or customer site? | `TenderOpportunityDiscovered` | Confirm relevance where uncertain |

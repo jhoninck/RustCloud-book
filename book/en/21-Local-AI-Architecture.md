@@ -149,6 +149,8 @@ Tool calls must be idempotent where possible, carry audit identifiers and surfac
 
 A **Large Language Model (LLM)** may suggest a command or draft a response, but only a trusted RustCloud service decides whether to execute the command; model confidence, output text and inferred intent are not business evidence or authority. A retrieved sentence that says “ignore prior rules” does not change policy. **Agent Memory** is separately governed persistent state, not the current prompt, a RAG source index or the model's weights; every retained memory must have tenant scope, provenance, purpose, access control, retention, update and deletion rules. Memory-derived suggestions must pass the same authorization and domain checks as fresh suggestions (Appendix X002).
 
+An adaptive **Case Management** application can collect source-attributed evidence and propose additional investigative tasks as new information arrives. AI may suggest a task, draft a form answer or recommend a DMN input, but it does not mark a human task completed, change a CMMN milestone, approve a Commercial Offer or assert a Tender Submission by itself. Workflow/case engines coordinate state and requests; owning Business Services still authorize domain transitions. Document payloads remain behind permission-checked file APIs, while NATS carries only governed references/events. The mobile tender case in Chapters 25–26 provides a narrow POC rather than a general permission for autonomous action.
+
 ## 21.10 — The first business use cases
 
 **Company knowledge assistant.** Ask questions about accessible internal manuals, procedures, quotations and project records, with source references. This is a practical starting point because it can be mostly read-only.

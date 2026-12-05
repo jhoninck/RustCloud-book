@@ -14,6 +14,7 @@ This directory contains **operational build instructions and test evidence requi
 | 2 | [POC index and shared rules](poc/README.md) | Confirm prerequisites, source pinning, safety boundaries and evidence format | Specification only |
 | 3 | [POC 01 — Video, audio and Rust-native mobile](poc/01-video-and-mobile.md) | Evaluate `videocall-rs`, local meetings, NATS media, authorization and mobile SDK behavior | **NOT RUN** |
 | 4 | [POC 02 — Integrated file service](poc/02-file-service.md) | Compare OxiCloud and OpenCloud against Nextcloud/ownCloud; test OIDC and reference-only NATS events | **NOT RUN** |
+| 5 | [POC 03 — Adaptive case management and tender workflows](poc/03-case-workflow-tenders.md) | Evaluate a limited mobile CMMN/BPMN case with optional DMN decision evaluation and guarded submission recording | **NOT RUN** |
 
 **Dependency sequence:** first validate the Ubuntu host. Provision NATS, OIDC, TLS, databases and storage *when an individual POC gate requires them*, following the applicable upstream runbooks and the RustCloud contracts. These services are **not** preinstalled merely because they appear in the architecture or POC plans. The two POCs can be evaluated independently after their prerequisites are satisfied; numbering does not imply one must pass before the other.
 

@@ -844,6 +844,47 @@ terms:
       not automatically confer hardware ownership, software certification,
       technical administration rights, or GDPR controller/processor status.
     source: 29-channel-resellers.md
+  - id: workflow.case_management
+    term: Case Management
+    status: proposed
+    context: Business Applications
+    definition: >-
+      Governed coordination of an evolving business case with an accountable owner,
+      participant tasks, evidence, document-version references, milestones and
+      authorized outcomes. The case may invoke repeatable processes and explicit
+      decision rules; case-task state alone is not authoritative domain approval
+      or verified external submission.
+    source: 20-Application-Architecture.md
+  - id: workflow.cmmn
+    term: Case Management Model and Notation (CMMN)
+    status: established
+    context: Workflow Modeling
+    definition: >-
+      Open notation for adaptive case plans, human and process tasks, milestones
+      and entry or exit conditions. A CMMN model organizes possible case work;
+      the RustCloud case service still needs independently enforced permissions,
+      reliable persistence and mapped business contracts.
+    source: 09-Architecture-layers.md
+  - id: workflow.bpmn
+    term: Business Process Model and Notation (BPMN)
+    status: established
+    context: Workflow Modeling
+    definition: >-
+      Open notation for explicitly modeled process activities and their control
+      flow. BPMN can describe repeatable work within an adaptive case but does
+      not inherently establish a durable runtime, approval authority or a
+      RustCloud business-event contract.
+    source: 09-Architecture-layers.md
+  - id: workflow.dmn
+    term: Decision Model and Notation (DMN)
+    status: established
+    context: Workflow Modeling
+    definition: >-
+      Open notation for explicit decision logic and decision tables, commonly
+      evaluated using FEEL. A DMN result is a decision input or recommendation
+      under the owning Business Service's policy, not an independent authorization
+      to commit a consequential business transition.
+    source: 09-Architecture-layers.md
 machine_identifiers:
   # The strings below are exact identifiers appearing in currently examined
   # chapters. They remain untranslated; inclusion does not mean an API exists.

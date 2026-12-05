@@ -118,6 +118,8 @@ The Chapter 25 workflow remains the backbone. BOBEX adds *adapters and optional 
 
 Each step is **optional or conditional where appropriate**; the workflow is configured by company policy and observed needs, not enforced as a huge fixed ERP procedure. Invariants such as authorization, auditability, provenance, and explicit approval are not optional.
 
+A first mobile POC may start from a manually provided **BOBEX link or source reference** and use a versioned template to assign preparation, review and submission-recording tasks. This does not claim that BOBEX publishes executable models, supports an API or acknowledges a submission. The case reference, its original lead/quotation classification and any external receipt stay attributable to the source. When a real Tender workflow applies, the adapter maps the permitted source data into Chapter 25's independently governed contracts; otherwise the relevant Marketplace context remains responsible (Chapter 27). The case milestone **Submission recorded** must never be republished as `TenderSubmitted` without the separate receipt verification required by Chapter 25. See [POC 03](../../docs/rustcloud-build/poc/03-case-workflow-tenders.md) for the limited implementation experiment.
+
 ## 6. Scraping, Research and Source Access
 
 A BOBEX adapter must use interfaces actually available and permitted for the relevant supplier account and purpose. Email notifications, account exports, documented APIs or webhooks are **candidate** integration mechanisms, not claims that BOBEX provides them. Verify current supplier terms, supported technical methods, permissions, source-data reuse rights and recipient/contact conditions for the actual contract before choosing an interface. Scraping is a fallback **only where access terms, privacy rules, and technical permissions allow it**.
@@ -172,7 +174,7 @@ A BOBEX integration conforms to this architecture when:
 
 - **Chapter 09 — Architecture Layers** defines the three-layer architecture, LEGO model and mandatory Ubiquitous Language.
 - **Chapter 25 — Tender Preparation** defines the generic business capability and canonical workflow.
-- **Chapter 26 — BOBEX Integration** inherits and specializes Chapter 25 using BOBEX-specific adapters and extensions.
+- **Chapter 26 — BOBEX Integration** provides source-specific mappings to the independently governed Tender and Marketplace contexts when applicable; it does not inherit their domain models.
 - **Appendix X001** governs license-aware composition and external integration boundaries.
 
-**Normative summary:** *Define tender preparation once; specialize it for BOBEX and other sources without duplicating or redefining the business domain.*
+**Normative summary:** *Keep Tender Preparation and the Business Marketplace independently governed; connect BOBEX evidence to the appropriate context through explicit, authorized mappings.*

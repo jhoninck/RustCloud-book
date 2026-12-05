@@ -187,6 +187,12 @@ The investigation must include task execution isolation, secrets handling, per-t
 
 An orchestration product is only valuable if it simplifies the business service without becoming a new single point of failure.
 
+### BPMN, CMMN and DMN: separate reusable concerns
+
+For adaptive work, assess [cmmn-rs](https://github.com/yestechgroup/cmmn-rs) as a **Rust CMMN case-model/runtime candidate**, and [BPMN Kit for Rust](https://docs.rs/bpmnkit/latest/bpmnkit/) for BPMN parsing/rendering, DMN 1.3 evaluation and FEEL. The upstream `cmmn-rs` README describes an M1 JSON-based case vertical slice, but explicitly defers durable persistence backends, DMN decision tasks and CMMN XML import to later milestones. BPMN Kit's documented modeling and evaluation modules do **not** by themselves establish a production-grade persistent BPMN executor. Neither is adopted merely because it is written in Rust.
+
+The first integration experiment should keep **case orchestration, process execution and decision evaluation behind separate replaceable ports**. Compare their FEEL behavior, model-version identity, data mapping, license artifacts and error semantics; do not merge sources or fork an engine just to connect DMN. [Flowable OSS](https://github.com/flowable/flowable-engine) is a useful independent BPMN/CMMN/DMN behavior reference under Apache-2.0, not a required Java runtime. All candidates need crash recovery, concurrency, authorization, tenant-isolation and upgrade tests before adoption. The bounded mobile tender POC is specified in [POC 03](../../docs/rustcloud-build/poc/03-case-workflow-tenders.md); Chapter 25 remains authoritative for tender business outcomes.
+
 ## 11.9 Storage: RustFS is not the whole data model
 
 [RustFS](https://github.com/rustfs/rustfs) provides an S3-compatible object-storage approach. That makes it a plausible home for large files, document revisions, attachments and other blob objects.

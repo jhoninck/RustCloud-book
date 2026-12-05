@@ -77,6 +77,8 @@ One reusable implementation candidate is [videocall-rs](https://github.com/secur
 
 Tasks, project boards, workflows, CRM, quotations, accounting integrations, ERP and specialized customer applications expand RustCloud beyond a file-sharing product. These are modular capabilities, not a promise to ship a full ERP in the first release.
 
+**Case Management is a core workplace capability**, particularly when evidence, deadlines or participants change during the work. A user should see an understandable case summary, assigned human tasks, referenced document versions, outstanding decisions and a reliable history—not be forced to operate a process-model editor. Repeatable work can follow a BPMN process within an adaptive CMMN case, with DMN rules evaluated where useful. These notations do not select an execution engine. A first mobile experiment can track one organization's tender participation from preparation through review to **submission recording**; Chapter 25 defines the stricter meaning of verified Tender Submission and Chapter 26 defines BOBEX source mapping. Browser, Android and iOS support must be demonstrated, not assumed from a Rust UI framework.
+
 A documented RustCloud application API and an improvement marketplace should make it possible for customers, integration partners and external developers to extend the workplace safely. The marketplace model described earlier in this book requires testing, review, signed releases and controlled rollout—not arbitrary code installation.
 
 ## 20.4 — The application framework connects everything

@@ -1,8 +1,8 @@
 # RustCloud — Proof-of-Concept Chapters
 
 **Status:** test specifications; not executed on the Ryzen AI Max+ 395.  
-**Architecture baseline:** RustCloud book through commit `812f2b9` (Appendix X003 technical-debt governance).  
-**POC documentation:** added in commit `7678f7e`; neither POC has been executed.  
+**Architecture baseline:** accepted RustCloud book through commit `2d90623`; later changes must preserve Chapters 09, 11, 20, 21, 25 and 26 and Appendix X003.  
+**POC documentation:** POCs 01 and 02 were added in commit `7678f7e`; POC 03 is a proposed new test specification. None has been executed.  
 **Build documentation index:** [RustCloud build guide](../README.md).  
 **Host prerequisite:** [Stage 001 — Ubuntu 26.04.1 LTS on Strix Halo](../001-ubuntu-26.04.1-strix-halo.md).
 
@@ -10,6 +10,7 @@ Read in this order:
 
 1. **[POC 01 — Video, audio and native mobile](01-video-and-mobile.md)** — test `videocall-rs`, its NATS media path and real client behavior.
 2. **[POC 02 — Integrated file service](02-file-service.md)** — evaluate OxiCloud and OpenCloud against Nextcloud/ownCloud file workflows, OIDC and reference-only NATS events.
+3. **[POC 03 — Adaptive case management and tender workflows](03-case-workflow-tenders.md)** — compare CMMN, BPMN and DMN components through a mobile tender-participation scenario; do not treat a recorded submission as verified `TenderSubmitted`.
 
 ## Shared rules
 
